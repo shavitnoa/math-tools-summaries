@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כלים מתמטיים – סיכומים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE everyday study: calm, exact, dense like a good course handout
+   IDEA a graded lecture notebook: navy ink on white graph paper, red pen for what the grader checks
+   PICTURE a question-to-topic map: every part of exercise 1 against the week's topics, filled dots
+   COLOUR white paper, navy ink #14213d, blue ink #2453c7 for structure, red pen #d1262b for warnings
+   TYPE Frank Ruhl Libre headings + Heebo text, KaTeX for math
+   LAYOUT header band with the map beside the verdict; below, one reading column with side nav row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#14213d,#e6ebf5);--mute:light-dark(#55607a,#9aa6bf);--blue:light-dark(#2453c7,#7fa2ff);--red:light-dark(#d1262b,#ff7b7f);--grid:light-dark(#e6ecf7,#1b2336);--panel:light-dark(#f4f7fd,#151c2d);--rule:light-dark(#d5ddeb,#2a3550);--redbg:light-dark(#fff1f1,#2a1518)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Heebo,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.top{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:2px solid var(--ink)}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin:56px 0 14px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:22px;margin:34px 0 10px;color:var(--blue)}
+h4{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:74ch}
+.lede{font-size:18px;max-width:60ch;margin-top:14px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,44px);align-items:start}
+.facts{display:grid;gap:10px;margin-top:20px}
+.fact{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.fact b{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.mapbox{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:14px}
+.mapbox h2{font-size:20px;margin:0 0 4px;border:0;padding:0}
+.mapbox p{font-size:14px;color:var(--mute);margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.map th,.map td{padding:4px 3px;text-align:center;font-size:13px;border-bottom:1px solid var(--grid)}
+.map thead th{font-weight:700;color:var(--blue);vertical-align:bottom}
+.map tbody th{text-align:start;white-space:nowrap;font-weight:500;padding-inline-end:8px}
+.map tr.gap th,.map tr.gap td{border-top:2px solid var(--rule)}
+.d{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.o{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:6px;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel);outline:2px solid var(--blue);outline-offset:-2px}
+main{max-width:860px;margin-inline:auto;padding-inline:max(5vw,16px);padding-bottom:80px}
+.box{border-inline-start:4px solid var(--blue);background:var(--panel);padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0}
+.box>.k{font-weight:700;color:var(--blue);margin-inline-end:6px}
+.box.thm{border-color:var(--ink)}
+.box.thm>.k{color:var(--ink)}
+.box.warn{border-color:var(--red);background:var(--redbg)}
+.box.warn>.k{color:var(--red)}
+.box.mine{border-style:dashed;border-color:var(--mute);background:transparent;border-inline-start-width:3px;border-block:1px dashed var(--rule);border-inline-end:1px dashed var(--rule)}
+.box.mine>.k{color:var(--mute)}
+.proof{margin:8px 0 14px;padding-inline-start:16px;border-inline-start:1px solid var(--rule)}
+.proof>.k{font-style:italic;color:var(--mute);margin-inline-end:6px}
+.src{font-size:13px;color:var(--mute);font-weight:500}
+ol,ul{padding-inline-start:24px;margin:6px 0 12px}
+li{margin-bottom:4px}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.05em}
+.katex-display{direction:ltr;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.q{border:1px solid var(--rule);border-radius:8px;padding:12px 16px;margin:12px 0}
+.q h4{margin:0 0 6px;color:var(--blue)}
+.q .use{font-size:14px;color:var(--mute)}
+a{color:var(--blue)}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-top:48px;padding-top:16px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.map th,.map td{padding:3px 1px;font-size:12px}.d,.o{width:11px;height:11px}h2{margin-top:40px}}
+@page{margin:12mm}@media print{:root{color-scheme:light}main,.band{max-width:none;padding-inline:0}.katex-display{overflow:visible;font-size:.92em}.hero{grid-template-columns:minmax(0,1fr)}.mapbox{break-before:auto}nav.toc{display:none}.top{background-image:none}body{font-size:12pt}.box,.q,.proof,.mapbox,tr,.katex-display{break-inside:avoid}h2,h3,h4{break-after:avoid}a{color:inherit;text-decoration:none}main{padding-bottom:0}}
+.course{background:var(--ink);color:var(--bg)}
+.course .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px max(5vw,16px);max-width:1280px;margin-inline:auto}
+.course .name{font-weight:700;font-size:15px}
+.course .name small{font-weight:400;opacity:.75;margin-inline-start:6px}
+.weeks{display:flex;gap:6px;overflow-x:auto;max-width:100%;margin-inline-start:auto;padding-block:2px}
+.weeks a,.weeks span{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:18px;font-size:14px;text-decoration:none;white-space:nowrap}
+.weeks a{color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 45%,transparent)}
+.weeks a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:700}
+.weeks a:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
+.weeks span{opacity:.5;border:1px dashed color-mix(in srgb,var(--bg) 40%,transparent)}
+.week[hidden]{display:none}
+@media print{.course{display:none}}
+</style>
+</head>
+<body>
+<div class="course"><div class="in"><div class="name">כלים מתמטיים במדעי המחשב<small>67865 · סיכומים לקראת הבוחן (15.12)</small></div>
+<nav class="weeks" aria-label="שבועות"><a href="#week-1" data-w="1" aria-current="page">שבוע 1</a><span title="שבוע 2: יתווסף בהמשך">שבוע 2</span><span title="שבוע 3: יתווסף בהמשך">שבוע 3</span><span title="שבוע 4: יתווסף בהמשך">שבוע 4</span><span title="שבוע 5: יתווסף בהמשך">שבוע 5</span><span title="שבוע 6: יתווסף בהמשך">שבוע 6</span><span title="שבוע 7: יתווסף בהמשך">שבוע 7</span><span title="שבוע 8: יתווסף בהמשך">שבוע 8</span></nav></div></div>
+<section class="week" id="week-1" data-w="1">
+<header class="band top">
+<div class="wrap hero">
+<div>
+<h1>כלים מתמטיים במדעי המחשב — סיכום שבוע 1</h1>
+<p class="lede">כל החומר של השבוע הראשון: הרצאה 1 (13.10) ותרגול 1 (14.10), בלי להשמיט דבר מהחומר הכתוב, ועוד מפה שמראה איזה חומר צריך לכל סעיף בתרגיל 1.</p>
+<div class="facts">
+<div class="fact"><b>החלטת המבנה</b>כאן עדיף לסכם לפי השבוע ולא לפי התרגיל. בתרגיל 1 נכתב במפורש שמותר להשתמש במשפט הספקטרלי, בקיום SVD ובתוצאות על נוסחאות נסיגה מהתרגול, וזה בדיוק החומר של שבוע 1. הרצאה 2 (נורמות, קירוב בדרגה נמוכה, PCA) לא נדרשת לתרגיל 1, ולכן היא שייכת לסיכום של שבוע 2.</div>
+<div class="fact"><b>מה התרגיל מניח בלי שנלמד בכיתה</b>תת־מרחב אינווריאנטי, משלים אורתוגונלי, מטריצה חיובית למחצה, מנת ריילי ונוסחאות נסיגה לא הומוגניות. ריכזתי אותם ב"כלים משלימים", מסומנים בקו מקווקו.</div>
+<div class="fact"><b>הבוחן</b>יום שלישי 15.12, בתחילת השיעור, כחצי שעה. שתי שאלות קצרות, אחת אלגברית ואחת אנליטית, דומות לסעיפים מתרגילי הבית.</div>
+</div>
+</div>
+<div class="mapbox" id="w1-map">
+<h2>מפת התרגיל: סעיף ← חומר</h2>
+<p>עמודות = נושאי השבוע (מספרים לפי הסעיפים למטה).</p>
+<div class="scroll">
+<table class="map">
+<thead><tr><th></th><th title="ערכים עצמיים ולכסון">לכסון<br>§א1</th><th title="מכפלה פנימית ובסיס אורתונורמלי">אורתו׳<br>§א2</th><th title="המשפט הספקטרלי">ספקטרלי<br>§א2</th><th title="פירוק SVD">SVD<br>§א3</th><th title="מרחב הפתרונות והאיזומורפיזם π">π<br>§ב1</th><th title="המטריצה המלווה">מלווה<br>§ב2</th><th title="פולינום אופייני ופתרונות λ^n">שורשים<br>§ב3</th><th title="כלים משלימים">השלמות<br>§ג</th></tr></thead>
+<tbody id="w1-mapbody"></tbody>
+</table>
+</div>
+<div class="legend"><span><i class="d"></i>כלי מרכזי</span><span><i class="o"></i>כלי עזר</span></div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="ניווט">
+<div class="scroll">
+<a href="#w1-lec1">א. הרצאה 1</a><a href="#w1-svd">א3. SVD</a><a href="#w1-rec1">ב. תרגול 1</a><a href="#w1-roots">ב3. שורשים</a><a href="#w1-tools">ג. כלים משלימים</a><a href="#w1-guide">ד. מדריך לתרגיל</a><a href="#w1-notes">ה. הערות על המקורות</a>
+</div>
+</nav>
+
+<main>
+
+<h2 id="w1-lec1">א. הרצאה 1 — אלגברה לינארית: ערכים עצמיים, לכסון אורתוגונלי ו־SVD</h2>
+<p class="src">מקור: סיכום הסטודנט Lecture 1, 13.10.2026</p>
+
+<h3>מבוא לקורס</h3>
+<p>לכל סטודנט לתואר שני במדעי המחשב יש רקע מתמטי אחר, והקורס נועד לוודא שלכולם יש בסיס משותף. הקורס מחולק ל־4 חלקים: <b>אלגברה לינארית</b>, <b>חשבון אינפיניטסימלי</b>, <b>אופטימיזציה</b> ו<b>הסתברות</b>. חוץ מהאופטימיזציה, הכל חומר שכבר נלמד בתואר הראשון. המטרה היא לתת כלים לשימוש במחקר.</p>
+<p>באלגברה לינארית החומר פחות מופשט מבתואר הראשון. עובדים רק מעל השדה <span>$\mathbb{R}$</span>: מטריצות ממשיות ומרחבים וקטוריים ממשיים, לא שדות כלליים. הדגש הוא על מושגים שימושיים.</p>
+
+<h3>§א1. מטריצות, ערכים עצמיים ולכסון</h3>
+<p>תהי <span>$M\in \mathrm{Mat}_{n\times m}(\mathbb{R})$</span>. כל הווקטורים הם <b>וקטורי עמודה</b> (אלא אם נאמר אחרת), <span>$v\in\mathbb{R}^n$</span>.</p>
+<div class="box"><span class="k">הגדרה (שחלוף).</span> <span>$M^T\in\mathrm{Mat}_{m\times n}(\mathbb{R})$</span> מוגדרת ע״י <span>$(M^T)_{i,j}=M_{j,i}$</span>.</div>
+<div class="box"><span class="k">הגדרה (הפיכות).</span> מטריצה ריבועית <span>$M\in\mathrm{Mat}_{n\times n}(\mathbb{R})$</span> נקראת <b>הפיכה</b> אם קיימת <span>$M^{-1}\in M_n(\mathbb{R})$</span> כך ש־<span>$M\cdot M^{-1}=I_n$</span>.</div>
+
+<h4>ערכים עצמיים ווקטורים עצמיים</h4>
+<p>תהי <span>$M\in\mathrm{Mat}_n(\mathbb{R})$</span>.</p>
+<div class="box"><span class="k">הגדרה (ערך עצמי).</span> <span>$\lambda\in\mathbb{R}$</span> הוא <b>ערך עצמי</b> של <span>$M$</span> אם קיים <span>$0\neq v\in\mathbb{R}^n$</span> כך ש־<span>$Mv=\lambda v$</span>. אוסף הערכים העצמיים של מטריצה נקרא ה<b>ספקטרום</b> שלה.</div>
+<div class="box"><span class="k">הגדרה (וקטור עצמי).</span> אם <span>$\lambda$</span> ערך עצמי ו־<span>$Mv=\lambda v$</span> עם <span>$v\neq 0$</span>, אז <span>$v$</span> נקרא <b>וקטור עצמי</b> (המתאים ל־<span>$\lambda$</span>).</div>
+<div class="box"><span class="k">הגדרה (מרחב עצמי).</span> <span>$V_\lambda=\{v\in\mathbb{R}^n : Mv=\lambda v\}$</span>. קל להראות ש־<span>$V_\lambda$</span> הוא תת־מרחב לינארי של <span>$\mathbb{R}^n$</span> (זה הגרעין של <span>$M-\lambda I$</span>). <span>$\dim V_\lambda$</span> נקרא ה<b>ריבוי (הגיאומטרי)</b> של <span>$\lambda$</span>.</div>
+<div class="box thm"><span class="k">עובדה.</span> $$\sum_{\lambda \text{ e.v. of } M}\dim(V_\lambda)\le n.$$</div>
+
+<h4>לכסון</h4>
+<div class="box"><span class="k">הגדרה (לכסינה).</span> <span>$M$</span> <b>לכסינה</b> אם קיימות מטריצה הפיכה <span>$P$</span> ומטריצה אלכסונית <span>$D$</span>, שתיהן ב־<span>$M_n$</span>, כך ש־<span>$M=PDP^{-1}$</span>.</div>
+<p>יהי <span>$v_i$</span> העמודה ה־<span>$i$</span> של <span>$P$</span>. מכיוון ש־<span>$Pe_i=v_i$</span>, מתקיים <span>$P^{-1}v_i=e_i$</span>, ולכן:</p>
+$$M v_i = PDP^{-1}v_i = PDe_i = P\cdot D_{ii}e_i = D_{ii}Pe_i = D_{ii}v_i .$$
+<p>כלומר <span>$D_{ii}$</span> הוא ערך עצמי עם וקטור עצמי <span>$v_i$</span>. מכאן:</p>
+<div class="box thm"><span class="k">משפט.</span> <span>$M$</span> לכסינה <span>$\iff$</span> קיים בסיס <span>$v_1,\dots,v_n$</span> של <span>$\mathbb{R}^n$</span> המורכב מווקטורים עצמיים של <span>$M$</span>. (אז <span>$P=[v_1\cdots v_n]$</span> ו־<span>$D=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$</span>.)</div>
+<div class="box mine"><span class="k">תוספת שלי.</span> בעזרת העובדה שלמעלה: <span>$M$</span> לכסינה אם ורק אם <span>$\sum_\lambda \dim V_\lambda = n$</span>. בנוסף, וקטורים עצמיים של ערכים עצמיים שונים הם בלתי־תלויים לינארית, ולכן <span>$n$</span> ערכים עצמיים שונים מבטיחים לכסינות. בתרגול משתמשים בזה (מסקנה 2.7).</div>
+
+<h3>§א2. לכסון אורתוגונלי והמשפט הספקטרלי</h3>
+<p>יש הרבה מכפלות פנימיות; אנחנו נעבוד עם המכפלה הפנימית <b>הסטנדרטית</b>:</p>
+$$x,y\in\mathbb{R}^n \implies \langle x,y\rangle=\sum_{i=1}^n x_i y_i \;(=x^Ty).$$
+<p>יהיו <span>$0\neq v_1,\dots,v_n\in\mathbb{R}^n$</span>.</p>
+<div class="box"><span class="k">הגדרה (אורתוגונליים).</span> <span>$v_1,\dots,v_n$</span> <b>אורתוגונליים</b> אם <span>$\langle v_i,v_j\rangle=0$</span> לכל <span>$i\neq j$</span>. (תזכורת: <span>$v\perp v' \Rightarrow \langle v,v'\rangle=0$</span>.)</div>
+<div class="box"><span class="k">הגדרה (אורתונורמליים).</span> <span>$v_1,\dots,v_n$</span> <b>אורתונורמליים</b> אם הם אורתוגונליים ובנוסף <span>$\|v_i\|=\sqrt{\langle v_i,v_i\rangle}=1$</span> לכל <span>$i$</span> (וקטורי יחידה).</div>
+<div class="box"><span class="k">הגדרה (מטריצה אורתוגונלית).</span> מטריצה <span>$V$</span> מגודל <span>$n\times n$</span> נקראת <b>אורתוגונלית</b> אם <span>$V^TV=I$</span>. התנאים הבאים שקולים לזה:
+<ol><li>העמודות של <span>$V$</span> אורתונורמליות.</li><li>השורות של <span>$V$</span> אורתונורמליות.</li><li><span>$V^{-1}=V^T$</span>.</li><li>לכל <span>$x\in\mathbb{R}^n$</span>: <span>$\|Vx\|=\|x\|$</span> (שומרת נורמה).</li></ol></div>
+<div class="box"><span class="k">הגדרה (לכסינה אורתוגונלית).</span> <span>$M$</span> <b>לכסינה אורתוגונלית</b> אם קיימות מטריצה אורתוגונלית <span>$V$</span> ומטריצה אלכסונית <span>$D$</span> כך ש־<span>$M=VDV^T$</span>.</div>
+<div class="box thm"><span class="k">משפט (המשפט הספקטרלי למטריצות סימטריות).</span> אם <span>$M$</span> סימטרית (<span>$M=M^T$</span>), אז <span>$M$</span> לכסינה אורתוגונלית. כלומר יש בסיס <b>אורתונורמלי</b> של וקטורים עצמיים, ובמילים אחרות <span>$M=VDV^T$</span> עם <span>$V$</span> אורתוגונלית ו־<span>$D$</span> אלכסונית.</div>
+<div class="box mine"><span class="k">תוספת שלי (הכיוון ההפוך).</span> אם <span>$M=VDV^T$</span> אז <span>$M^T=(VDV^T)^T=VD^TV^T=VDV^T=M$</span>. כלומר <b>לכסינה אורתוגונלית ⟺ סימטרית</b>. מכאן מיד שהמטריצה השנייה בדוגמה הבאה אינה לכסינה אורתוגונלית, כי היא לא סימטרית.</div>
+<h4>דוגמאות</h4>
+<ul>
+<li>אין ערכים עצמיים (מעל <span>$\mathbb{R}$</span>): <span>$\begin{pmatrix}0 & -1\\ 1 & 0\end{pmatrix}$</span>. זה סיבוב ב־90°, ואף וקטור לא נשאר על אותו ישר. הפולינום האופייני הוא <span>$x^2+1$</span>.</li>
+<li>שני ערכים עצמיים: <span>$\begin{pmatrix}1 & 1\\ 0 & 2\end{pmatrix}$</span>, עם <span>$\lambda_1=1$</span>, וקטור עצמי <span>$\binom{1}{0}$</span>, ו־<span>$\lambda_2=2$</span>, וקטור עצמי <span>$\binom{1}{1}$</span>. המטריצה הזו <b>לכסינה, אבל לא לכסינה אורתוגונלית</b>: כל מרחב עצמי חד־ממדי, והווקטורים <span>$\binom10,\binom11$</span> אינם מאונכים.</li>
+</ul>
+<h4>למה אורתונורמליות כל כך שימושית?</h4>
+<p>נניח ש־<span>$v_1,\dots,v_n$</span> בסיס אורתונורמלי של <span>$\mathbb{R}^n$</span>. אז יש דרך יחידה לכתוב כל <span>$x$</span> כצירוף לינארי שלהם:</p>
+$$x=\sum_{i=1}^n\alpha_i v_i,\qquad y=\sum_{i=1}^n\beta_i v_i\implies \langle x,y\rangle=\sum_{i=1}^n\alpha_i\beta_i,\qquad \|x\|^2=\sum_{i=1}^n\alpha_i^2 .$$
+<div class="box mine"><span class="k">תוספת שלי.</span> המקדמים הם בדיוק <span>$\alpha_i=\langle x,v_i\rangle$</span>: מכפילים את <span>$x=\sum_j\alpha_jv_j$</span> ב־<span>$v_i$</span> וכל האיברים מתאפסים חוץ מ־<span>$j=i$</span>. זה הבסיס של תרגיל 1(ב).</div>
+<p>אם בנוסף <span>$v_1,\dots,v_n$</span> הם וקטורים עצמיים של <span>$M$</span> עם ערכים עצמיים <span>$\lambda_1,\dots,\lambda_n$</span>:</p>
+$$Mx=\sum_{i=1}^n\alpha_i\lambda_i v_i,\qquad \|Mx\|^2=\sum_{i=1}^n\alpha_i^2\lambda_i^2 .$$
+
+<h3 id="w1-svd">§א3. פירוק לערכים סינגולריים (SVD)</h3>
+<div class="box"><span class="k">הגדרה (SVD).</span> תהי <span>$M\in M_{n\times m}(\mathbb{R})$</span>. פירוק SVD של <span>$M$</span> הוא <span>$M=U\Sigma V^T$</span> כאשר:
+<ol><li><span>$V$</span> מטריצה אורתוגונלית <span>$m\times m$</span>;</li><li><span>$U$</span> מטריצה אורתוגונלית <span>$n\times n$</span>;</li><li><span>$\Sigma$</span> "אלכסונית" מגודל <span>$n\times m$</span> (לא בהכרח ריבועית): <span>$\Sigma_{i,j}=0$</span> לכל <span>$i\neq j$</span>, ו־<span>$\Sigma_{1,1}\ge\Sigma_{2,2}\ge\dots\ge\Sigma_{k,k}\ge 0$</span> עבור <span>$k=\min(m,n)$</span>.</li></ol>
+מסמנים <span>$\sigma_i=\Sigma_{i,i}$</span> עבור <span>$1\le i\le k$</span>; <span>$\sigma_1,\dots,\sigma_k$</span> נקראים ה<b>ערכים הסינגולריים</b> של <span>$M$</span>.</div>
+<p>יהיו <span>$u_1,\dots,u_n$</span> העמודות של <span>$U$</span> ו־<span>$v_1,\dots,v_m$</span> העמודות של <span>$V$</span>. מכיוון ש־<span>$V^Tv_i=e_i$</span> (אורתונורמליות):</p>
+$$Mv_i=U\Sigma \underbrace{V^Tv_i}_{e_i}=U\Sigma e_i=U\sigma_ie_i=\sigma_iUe_i=\sigma_iu_i .$$
+<div class="box"><span class="k">הערה.</span> אם <span>$m\gt n$</span> ו־<span>$i\gt n$</span>, אז <span>$Mv_i=0$</span> (העמודה ה־<span>$i$</span> של <span>$\Sigma$</span> היא אפס).</div>
+<p>השחלוף: <span>$M^T=(U\Sigma V^T)^T=V\Sigma^TU^T$</span>.</p>
+<div class="box mine"><span class="k">תוספת שלי (מסקנה ישירה).</span> מ־<span>$M^T=V\Sigma^TU^T$</span> מקבלים באותה דרך <span>$M^Tu_i=\sigma_iv_i$</span> לכל <span>$i\le k$</span> (ו־<span>$0$</span> עבור <span>$i\gt k$</span>). זוג הנוסחאות <span>$Mv_i=\sigma_iu_i,\;M^Tu_i=\sigma_iv_i$</span> הוא בדיוק מה שתרגיל 2(א) מבקש עבור <span>$M$</span> סימטרית.</div>
+<div class="box"><span class="k">הגדרה.</span> <span>$u_1,\dots,u_n$</span> ו־<span>$v_1,\dots,v_m$</span> נקראים ה<b>וקטורים הסינגולריים</b> של <span>$M$</span> (השמאליים והימניים).</div>
+
+<h4>נורמת האופרטור</h4>
+<div class="box"><span class="k">הגדרה (נורמת אופרטור).</span> עבור <span>$M\in M_{n\times m}(\mathbb{R})$</span>: <span>$\|M\|_{op}=\max\{\|Mv\| : v\in\mathbb{R}^m,\ \|v\|=1\}$</span>. אפשר לחשוב עליה כעל ה"הגדלה" המקסימלית ש־<span>$M$</span> יכולה לעשות לווקטור.</div>
+<div class="box thm"><span class="k">טענה.</span> <span>$\|M\|_{op}=\sigma_1$</span>, ו־<span>$v_1$</span> הוא וקטור שמשיג את המקסימום.</div>
+<div class="proof"><span class="k">הוכחה.</span> יהי <span>$v\in\mathbb{R}^m$</span> עם <span>$\|v\|=1$</span>, ונכתוב <span>$v=\sum_{i=1}^m\alpha_iv_i$</span>. אז
+$$Mv=\sum_{i=1}^m\alpha_i(Mv_i)=\sum_{i=1}^k\alpha_i\sigma_iu_i,\qquad 1=\|v\|^2=\sum_{i=1}^m\alpha_i^2,$$
+$$\|Mv\|^2=\sum_{i=1}^k\alpha_i^2\sigma_i^2\le\sigma_1^2\sum_{i=1}^k\alpha_i^2\le\sigma_1^2 .$$
+(השוויון הראשון כי <span>$u_i$</span> אורתונורמליים.) לכן <span>$\|Mv\|\le\sigma_1$</span>, והחסם מושג ב־<span>$v=v_1$</span>: <span>$Mv_1=\sigma_1u_1\Rightarrow\|Mv_1\|=\sigma_1$</span>. ∎</div>
+<div class="box"><span class="k">תרגיל (מההרצאה).</span> <span>$\max\{\|Mv\| : v\in\mathbb{R}^m,\ \|v\|=1,\ v\perp v_1\}=\sigma_2$</span>, ו־<span>$v_2$</span> משיג את המקסימום.</div>
+<div class="box mine"><span class="k">פתרון קצר (שלי).</span> אם <span>$v\perp v_1$</span> אז <span>$\alpha_1=\langle v,v_1\rangle=0$</span>. לכן <span>$\|Mv\|^2=\sum_{i=2}^k\alpha_i^2\sigma_i^2\le\sigma_2^2\sum_{i\ge2}\alpha_i^2\le\sigma_2^2$</span>, ו־<span>$v_2\perp v_1$</span> משיג <span>$\|Mv_2\|=\sigma_2$</span>. באינדוקציה, <span>$\sigma_i$</span> הוא המקסימום על וקטורי יחידה המאונכים ל־<span>$v_1,\dots,v_{i-1}$</span>. זה בדיוק הרעיון של ההוכחה הבאה.</div>
+
+<h4>הוכחת קיום ה־SVD</h4>
+<p><b>האסטרטגיה:</b> נבנה בסיס אורתונורמלי <span>$v_1,\dots,v_m$</span> של <span>$\mathbb{R}^m$</span> כך ש־<span>$Mv_1,\dots,Mv_m$</span> אורתוגונליים, כלומר <span>$\langle Mv_i,Mv_j\rangle=0$</span>. הרעיון:</p>
+$$u_1=\frac{Mv_1}{\|Mv_1\|},\quad u_2=\frac{Mv_2}{\|Mv_2\|},\ \dots$$
+<p>כל עוד <span>$Mv_i\neq0$</span>, ואחר כך משלימים לבסיס אורתונורמלי. בפרט <span>$\sigma_i:=\|Mv_i\|$</span>.</p>
+<div class="proof"><span class="k">הוכחה (בנייה רקורסיבית).</span>
+<ol><li>יהי <span>$v_1$</span> וקטור יחידה הממקסם את <span>$\{\|Mv\| : v\in\mathbb{R}^m,\|v\|=1\}$</span>.</li>
+<li>בהינתן <span>$v_1,\dots,v_{i-1}$</span>, יהי <span>$v_i$</span> וקטור יחידה הממקסם את <span>$\{\|Mv\| : v\in\mathbb{R}^m,\|v\|=1,\ v\perp v_1,\dots,v_{i-1}\}$</span>.</li></ol>
+נוכיח ש־<span>$\langle Mv_i,Mv_j\rangle=0$</span> לכל <span>$i\lt j$</span>. נגדיר <span>$f:\mathbb{R}\to\mathbb{R}$</span>, <span>$f(t)=\left\|M\!\left(\frac{v_i+tv_j}{\|v_i+tv_j\|}\right)\right\|^2$</span>.
+<p>נשים לב ש־<span>$t=0$</span> הוא נקודת מקסימום מקומי של <span>$f$</span>: הווקטור <span>$x_t=\frac{v_i+tv_j}{\|v_i+tv_j\|}$</span> הוא וקטור יחידה המאונך ל־<span>$v_1,\dots,v_{i-1}$</span> (כי גם <span>$v_i$</span> וגם <span>$v_j$</span>, <span>$j\gt i$</span>, מאונכים להם). לכן הוא מועמד בבחירה של <span>$v_i$</span>, ו־<span>$\|Mx_t\|^2\le\|Mv_i\|^2=\|Mx_0\|^2$</span>. עכשיו, בעזרת <span>$\|v_i\|=\|v_j\|=1$</span> ו־<span>$\langle v_i,v_j\rangle=0$</span>:</p>
+$$f(t)=\frac{\|M(v_i+tv_j)\|^2}{\|v_i+tv_j\|^2}=\frac{\|Mv_i+tMv_j\|^2}{\|v_i\|^2+2\langle v_i,tv_j\rangle+\|tv_j\|^2}=\frac{\|Mv_i\|^2+2t\langle Mv_i,Mv_j\rangle+t^2\|Mv_j\|^2}{1+0+t^2}$$
+$$f'(t)=\frac{\left(2\langle Mv_i,Mv_j\rangle+2\|Mv_j\|^2t\right)(1+t^2)-2t\,(\dots)}{(1+t^2)^2}\implies f'(0)=2\langle Mv_i,Mv_j\rangle .$$
+<p>ומכיוון ש־<span>$t=0$</span> מקסימום מקומי של פונקציה גזירה, <span>$f'(0)=0$</span>, ולכן <span>$\langle Mv_i,Mv_j\rangle=0$</span>.</p></div>
+<div class="box mine"><span class="k">השלמת ההוכחה (שלי; הסיכום נעצר כאן).</span>
+<ul><li><b>קיום המקסימום:</b> קבוצת וקטורי היחידה בתת־מרחב היא קומפקטית ו־<span>$v\mapsto\|Mv\|$</span> רציפה.</li>
+<li><b>סדר יורד:</b> כל מקסימום נלקח על קבוצה קטנה יותר מהקודם, לכן <span>$\sigma_1\ge\sigma_2\ge\dots\ge0$</span>.</li>
+<li>עבור <span>$\sigma_i\gt0$</span> מגדירים <span>$u_i=Mv_i/\sigma_i$</span>. אלה וקטורי יחידה מאונכים זה לזה, ומשלימים אותם לבסיס אורתונורמלי <span>$u_1,\dots,u_n$</span> של <span>$\mathbb{R}^n$</span>. עבור <span>$\sigma_i=0$</span>, <span>$Mv_i=0$</span>. יש לכל היותר <span>$n$</span> וקטורים שונים מאפס ומאונכים זה לזה ב־<span>$\mathbb{R}^n$</span>, לכן <span>$Mv_i=0$</span> גם לכל <span>$i\gt k$</span>.</li>
+<li>קיבלנו <span>$Mv_i=\sigma_iu_i$</span> לכל <span>$i$</span>, כלומר <span>$MV=U\Sigma$</span>, ולכן <span>$M=U\Sigma V^T$</span>.</li></ul></div>
+
+<h2 id="w1-rec1">ב. תרגול 1 — נוסחאות נסיגה לינאריות (ממ״ל)</h2>
+<p class="src">מקור: Recitation 1 הרשמי מהמודל, ובנוסף סיכום הסטודנט Tutorial 1, 14.10.2026. בכל מקום ששני המקורות שונים, הלכתי לפי הגרסה הרשמית.</p>
+<p>לאורך כל התרגול עובדים מעל <span>$\mathbb{R}$</span>. הבניות והתוצאות העיקריות נכונות גם מעל שדה כללי <span>$\mathbb{F}$</span> (עם ההנחות על שורשים ומאפיין, היכן שצריך).</p>
+
+<h3>§ב1. מרחב הפתרונות והאיזומורפיזם π</h3>
+<div class="box"><span class="k">הגדרה 1.1 (נוסחת נסיגה לינארית).</span> משוואה מהצורה
+$$x_{n+k}=\sum_{i=0}^{k-1}c_i\,x_{n+i}\qquad(*)$$
+כאשר <span>$c_0,\dots,c_{k-1}\in\mathbb{R}$</span> קבועים ו־<span>$k$</span> שלם חיובי, שנקרא <b>הסדר</b> של הנוסחה. <b>פתרון</b> הוא סדרה אינסופית <span>$\bar a=(a_i)_{i=0}^\infty\in\mathbb{R}^{\mathbb{N}}$</span> כך שלכל <span>$n\ge0$</span>: <span>$a_{n+k}=\sum_{j=0}^{k-1}c_ja_{n+j}$</span>.</div>
+<div class="box"><span class="k">דוגמה 1.2 (פיבונאצ׳י).</span> <span>$x_{n+2}=x_{n+1}+x_n$</span> (כלומר <span>$k=2,\ c_0=c_1=1$</span>). שני פתרונות:
+<span>$1,1,2,3,5,8,13,\dots$</span> וגם <span>$1,-1,0,-1,-1,-2,-3,-5,\dots$</span>. באופן כללי יש אינסוף פתרונות, ולמעשה מרחב כל הפתרונות הוא מרחב וקטורי.</div>
+<div class="box thm"><span class="k">טענה 1.3.</span> תהי <span>$S\subseteq\mathbb{R}^{\mathbb{N}}$</span> קבוצת כל הפתרונות של <span>$(*)$</span>. אז <span>$S$</span> תת־מרחב לינארי של <span>$\mathbb{R}^{\mathbb{N}}$</span>.</div>
+<div class="proof"><span class="k">הוכחה.</span>
+<ol><li><span>$0\in S$</span>: הסדרה <span>$0,0,0,\dots$</span> היא תמיד פתרון.</li>
+<li>סגירות לחיבור: אם <span>$\bar a,\bar b\in S$</span>, אז לכל <span>$n\ge0$</span>:
+$$(\bar a+\bar b)_{n+k}=a_{n+k}+b_{n+k}=\sum_{i=0}^{k-1}c_ia_{n+i}+\sum_{i=0}^{k-1}c_ib_{n+i}=\sum_{i=0}^{k-1}c_i(a_{n+i}+b_{n+i})=\sum_{i=0}^{k-1}c_i(\bar a+\bar b)_{n+i}.$$</li>
+<li>סגירות לכפל בסקלר: <span>$\alpha a_{n+k}=\alpha\sum c_ia_{n+i}=\sum c_i(\alpha a_{n+i})$</span>, ולכן <span>$\alpha\bar a\in S$</span>. ∎</li></ol></div>
+<div class="box"><span class="k">הערה 1.4 (אינטואיציה).</span> אף שאיברי <span>$S$</span> הם סדרות אינסופיות, כל פתרון נקבע לגמרי ע״י <span>$k$</span> האיברים הראשונים שלו, <b>תנאי ההתחלה</b> <span>$a_0,\dots,a_{k-1}$</span>. כאן <span>$k$</span> הוא בדיוק הסדר. בפרט <span>$S$</span> ממימד סופי.</div>
+<div class="box thm"><span class="k">משפט 1.5.</span> ההעתקה <span>$\pi:S\to\mathbb{R}^k$</span>, <span>$\pi((a_i))=(a_0,\dots,a_{k-1})^T$</span>, היא <b>איזומורפיזם לינארי</b>. בפרט <span>$\dim S=k$</span>.</div>
+<div class="box"><span class="k">הערה 1.6.</span> <span>$\pi$</span> פשוט "שוכחת" את כל האיברים חוץ מ־<span>$k$</span> הראשונים. <b>חח״ע</b> אומר ששני פתרונות עם אותם תנאי התחלה זהים. <b>על</b> אומר שכל בחירה של <span>$k$</span> ערכי התחלה נותנת פתרון.</div>
+<div class="proof"><span class="k">הוכחה.</span>
+<b>חח״ע:</b> נניח בשלילה ש־<span>$(a_i)\neq(b_i)$</span> פתרונות עם <span>$a_i=b_i$</span> לכל <span>$0\le i\le k-1$</span>. יהי <span>$n\gt k-1$</span> הקטן ביותר כך ש־<span>$a_n\neq b_n$</span>. אז
+<span>$a_n=\sum_{j=0}^{k-1}c_ja_{n-k+j}=\sum_{j=0}^{k-1}c_jb_{n-k+j}=b_n$</span> (כל האינדקסים מימין קטנים מ־<span>$n$</span>), וזו סתירה.<br>
+<b>על:</b> בהינתן <span>$(a_0,\dots,a_{k-1})^T\in\mathbb{R}^k$</span>, מגדירים באינדוקציה <span>$a_n=\sum_{j=0}^{k-1}c_ja_{n-k+j}$</span> לכל <span>$n\ge k$</span>. ברור ש־<span>$\pi((a_i))=(a_0,\dots,a_{k-1})^T$</span>.<br>
+<b>לינאריות:</b>
+$$\pi(\alpha(a_i)+\beta(b_i))=(\alpha a_0+\beta b_0,\dots,\alpha a_{k-1}+\beta b_{k-1})^T=\alpha\,\pi((a_i))+\beta\,\pi((b_i)).\qquad\blacksquare$$</div>
+<p><b>בסיס ל־<span>$S$</span>:</b> אם <span>$v_1,\dots,v_k$</span> בסיס של <span>$\mathbb{R}^k$</span>, אז <span>$\pi^{-1}(v_1),\dots,\pi^{-1}(v_k)$</span> בסיס של <span>$S$</span>. עם הבסיס הסטנדרטי <span>$e_1,\dots,e_k$</span>, הפתרון עם תנאי ההתחלה <span>$a_0,\dots,a_{k-1}$</span> הוא</p>
+$$(a_i)=\sum_{i=0}^{k-1}a_i\,\pi^{-1}(e_{i+1}).$$
+<div class="box"><span class="k">דוגמה 1.7.</span> בפיבונאצ׳י (<span>$x_n=x_{n-1}+x_{n-2}$</span>), <span>$\pi:S\to\mathbb{R}^2$</span>:
+$$\pi^{-1}(e_1)=(1,0,1,1,2,3,5,8,13,\dots),\qquad \pi^{-1}(e_2)=(0,1,1,2,3,5,8,13,21,\dots).$$
+<span>$\pi^{-1}(e_2)=(F_i)$</span> היא סדרת פיבונאצ׳י הרגילה. הפתרון עם <span>$a_0=a_1=1$</span> הוא <span>$\pi^{-1}(e_1)+\pi^{-1}(e_2)=(1,1,2,3,5,8,13,21,34,\dots)$</span>.</div>
+
+<h3>§ב2. צורה מטריציונית — המטריצה המלווה</h3>
+<p>ה<b>מטריצה המלווה</b> (companion matrix) של <span>$x_{n+k}=\sum_{i=0}^{k-1}c_ix_{n+i}$</span> היא מטריצה <span>$k\times k$</span>:</p>
+$$A=\begin{pmatrix}0 & 1 & 0 & \cdots & 0\\ 0 & 0 & 1 & \cdots & 0\\ \vdots & \vdots & \vdots & \ddots & \vdots\\ 0 & 0 & 0 & \cdots & 1\\ c_0 & c_1 & c_2 & \cdots & c_{k-1}\end{pmatrix},\qquad X_n=\begin{pmatrix}x_n & \cdots & x_{n+k-2} & x_{n+k-1}\end{pmatrix}^T .$$
+<p>אז הנוסחה נכתבת כ־<span>$X_{n+1}=AX_n$</span>: השורות העליונות "מזיזות" את החלון באחד, והשורה האחרונה מחשבת <span>$\sum c_ix_{n+i}=x_{n+k}$</span>.</p>
+<div class="box"><span class="k">הערה 2.1 (נקודת מבט של מרחב מצבים).</span> <span>$X_n$</span> שומר את <span>$k$</span> הערכים העוקבים הנוכחיים, ואותה מטריצה <span>$A$</span> מקדמת את המצב בצעד אחד. כך האבולוציה סוף־ממדית, אף שהפתרון הוא סדרה אינסופית.</div>
+<p>לכן <span>$X_{n+2}=AX_{n+1}=A^2X_n$</span>, ובאופן כללי <span>$X_n=A^nX_0$</span>, כאשר <span>$X_0$</span> הוא וקטור תנאי ההתחלה. אם אפשר ללכסן, <span>$A=PDP^{-1}$</span> (<span>$D$</span> אלכסונית עם הערכים העצמיים, ועמודות <span>$P$</span> הן הווקטורים העצמיים), מקבלים
+$$X_n=(PDP^{-1})^nX_0=PD^nP^{-1}X_0 .$$
+(בסיכום הסטודנט: <span>$X_{n+l}=A^lX_n=A^{l+n}X_0=PD^{l+n}P^{-1}X_0$</span>.) מתי <span>$A$</span> לכסינה? בשביל זה לומדים את התכונות הספקטרליות שלה.</p>
+<div class="box"><span class="k">הערה 2.2.</span> כדי לקבל את האיבר ה־<span>$n$</span> מספיק לחשב את <span>$A^n$</span>. חזקה <span>$n$</span> של מטריצה <span>$k\times k$</span> מחושבת ב־<span>$O(k^3\log n)$</span> (בהעלאה בריבוע חוזרת: <span>$O(\log n)$</span> כפלים, כל אחד <span>$O(k^3)$</span>). בפרט, עבור <span>$k$</span> קבוע זה לוגריתמי ב־<span>$n$</span>.</div>
+
+<h3 id="w1-roots">§ב3. הפולינום האופייני ופתרונות מהצורה λⁿ</h3>
+<div class="box"><span class="k">הערה 2.3 / הגדרה.</span> הפולינום האופייני <span>$p_A(x)=\det(xI-A)$</span>. השורשים שלו הם בדיוק הערכים העצמיים: ל־<span>$Av=\lambda v$</span> יש פתרון <span>$v\neq0$</span> בדיוק כש־<span>$\det(\lambda I-A)=0$</span>. אם <span>$A$</span> לכסינה, באלכסון של <span>$D$</span> נמצאים הערכים העצמיים.</div>
+<div class="box thm"><span class="k">טענה 2.4.</span> הפולינום האופייני של המטריצה המלווה הוא $$p(x)=x^k-\sum_{i=0}^{k-1}c_ix^i .$$</div>
+<div class="proof"><span class="k">הוכחה (אינדוקציה).</span> עבור <span>$k=2$</span>: <span>$\det(xI-A)=\det\begin{pmatrix}x & -1\\ -c_0 & x-c_1\end{pmatrix}=x^2-c_1x-c_0$</span>. עבור <span>$k\gt2$</span> מפתחים לפי העמודה הראשונה:
+$$\det(xI-A)=\det\begin{pmatrix}x & -1 & 0 & \cdots & 0\\ 0 & x & -1 & \cdots & 0\\ \vdots & & & \ddots & \vdots\\ 0 & 0 & 0 & \cdots & -1\\ -c_0 & -c_1 & -c_2 & \cdots & x-c_{k-1}\end{pmatrix}$$
+$$=x\det\begin{pmatrix}x & -1 & \cdots & 0\\ \vdots & & \ddots & \vdots\\ 0 & 0 & \cdots & -1\\ -c_1 & -c_2 & \cdots & x-c_{k-1}\end{pmatrix}+(-1)^kc_0\det\begin{pmatrix}-1 & 0 & \cdots & 0 & 0\\ x & -1 & \cdots & 0 & 0\\ \vdots & & \ddots & & \vdots\\ 0 & 0 & \cdots & x & -1\end{pmatrix}$$
+המינור הראשון הוא המטריצה המלווה של הנוסחה מסדר <span>$k-1$</span> עם המקדמים <span>$c_1,\dots,c_{k-1}$</span> (הנחת האינדוקציה). המינור השני משולשי עם <span>$-1$</span> באלכסון, ולכן הדטרמיננטה שלו <span>$(-1)^{k-1}$</span>:
+$$=x\Big(x^{k-1}-\sum_{i=1}^{k-1}c_ix^{i-1}\Big)+(-1)^kc_0(-1)^{k-1}=x^k-\sum_{i=0}^{k-1}c_ix^i.\qquad\blacksquare$$</div>
+<p><span>$p(x)$</span> נקרא גם <b>הפולינום האופייני של נוסחת הנסיגה</b>. מעבירים הכל לאגף אחד ומחליפים <span>$x_{n+i}\to x^i$</span>. שימו לב: לפולינום עם מקדמים ממשיים לא בהכרח יש את כל השורשים ב־<span>$\mathbb{R}$</span>. בשורשים לא ממשיים מטפלים מעל <span>$\mathbb{C}$</span>. התוצאות כאן מניחות שורשים ממשיים, ותוצאת הבסיס מניחה <span>$k$</span> שורשים ממשיים <b>שונים</b>.</p>
+<div class="box thm"><span class="k">טענה 2.5.</span> יהי <span>$\lambda\in\mathbb{R}$</span> שורש של <span>$p(x)$</span>, עם המוסכמה <span>$\lambda^0=1$</span> (גם כש־<span>$\lambda=0$</span>). אז:
+<ol><li><span>$v_\lambda=(1,\lambda,\dots,\lambda^{k-2},\lambda^{k-1})^T$</span> הוא וקטור עצמי של <span>$A$</span> עם ערך עצמי <span>$\lambda$</span>;</li>
+<li><span>$\bar\lambda=(\lambda^i)_{i=0}^\infty$</span> הוא פתרון של <span>$x_{n+k}=\sum_{i=0}^{k-1}c_ix_{n+i}$</span>;</li>
+<li><span>$\bar\lambda=\pi^{-1}(v_\lambda)$</span>, כאשר <span>$\pi$</span> האיזומורפיזם ממשפט 1.5.</li></ol></div>
+<div class="box"><span class="k">הערה 2.6 (נקודת מפתח).</span> כל שורש אופייני <span>$\lambda$</span> נותן פתרון <b>גיאומטרי</b> <span>$a_n=\lambda^n$</span>, עם מצב התחלתי <span>$(1,\lambda,\dots,\lambda^{k-1})^T$</span>. זה <b>לא</b> אומר שכל פתרון גיאומטרי. כשיש <span>$k$</span> שורשים שונים, כל פתרון הוא צירוף לינארי של הפתרונות הגיאומטריים.</div>
+<div class="proof"><span class="k">הוכחה.</span> (1) עבור <span>$1\le i\le k-1$</span>, הכניסה ה־<span>$i$</span> של <span>$Av_\lambda$</span> היא הכניסה ה־<span>$i+1$</span> של <span>$v_\lambda$</span>: <span>$(Av_\lambda)_i=\lambda^i=\lambda\cdot\lambda^{i-1}=\lambda(v_\lambda)_i$</span>. עבור <span>$i=k$</span>: כיוון ש־<span>$\lambda$</span> שורש, <span>$0=p(\lambda)=\lambda^k-\sum_{i=0}^{k-1}c_i\lambda^i$</span>, ולכן
+<span>$(Av_\lambda)_k=\sum_{i=0}^{k-1}c_i\lambda^i=\lambda^k=\lambda(v_\lambda)_k$</span>. מכאן <span>$Av_\lambda=\lambda v_\lambda$</span>.<br>
+(2) עבור <span>$n\ge k$</span>: <span>$\lambda^n=\lambda^{n-k}\lambda^k=\lambda^{n-k}\sum_{i=0}^{k-1}c_i\lambda^i=\sum_{i=0}^{k-1}c_i\lambda^{n-k+i}$</span>, כלומר <span>$\bar\lambda$</span> פתרון.<br>
+(3) נובע מההגדרה של <span>$\pi$</span>: <span>$k$</span> האיברים הראשונים של <span>$\bar\lambda$</span> הם <span>$v_\lambda$</span>. ∎</div>
+<div class="box thm"><span class="k">מסקנה 2.7.</span> אם <span>$\lambda_1,\dots,\lambda_k\in\mathbb{R}$</span> שורשים <b>שונים</b> של <span>$p(x)$</span>, אז <span>$\{\bar\lambda_1,\dots,\bar\lambda_k\}$</span> בסיס של <span>$S$</span>. כלומר כל פתרון הוא מהצורה
+$$a_n=\alpha_1\lambda_1^n+\dots+\alpha_k\lambda_k^n,\qquad \alpha_1,\dots,\alpha_k\in\mathbb{R}.$$</div>
+<div class="proof"><span class="k">הוכחה.</span> ראינו ש־<span>$\bar\lambda_i\in S$</span> ו־<span>$\bar\lambda_i=\pi^{-1}(v_{\lambda_i})$</span>, ולכן מספיק להראות ש־<span>$v_{\lambda_1},\dots,v_{\lambda_k}$</span> בסיס של <span>$\mathbb{R}^k$</span>. אכן, וקטורים עצמיים של ערכים עצמיים שונים בלתי־תלויים, ו־<span>$k$</span> וקטורים בלתי־תלויים ב־<span>$\mathbb{R}^k$</span> הם בסיס. לחלופין, אפשר להראות ישירות שמטריצת <b>ונדרמונדה</b> הפיכה:
+$$V(\lambda_1,\dots,\lambda_k)=\begin{bmatrix}1 & 1 & \cdots & 1\\ \lambda_1 & \lambda_2 & \cdots & \lambda_k\\ \lambda_1^2 & \lambda_2^2 & \cdots & \lambda_k^2\\ \vdots & \vdots & & \vdots\\ \lambda_1^{k-1} & \lambda_2^{k-1} & \cdots & \lambda_k^{k-1}\end{bmatrix}$$
+(בתרגול כתוב "תוכיחו בתרגיל". זה לא מופיע בתרגיל 1.) ∎</div>
+<p>מכאן: אם לפולינום האופייני יש <span>$k$</span> ערכים עצמיים שונים, אז <span>$A$</span> לכסינה, <span>$A=PDP^{-1}$</span>, עם <span>$D=\mathrm{diag}(\lambda_1,\dots,\lambda_k)$</span> ו־<span>$P=V(\lambda_1,\dots,\lambda_k)$</span>. <b>במטריצות מלוות גם הכיוון ההפוך נכון</b>: אם <span>$A$</span> לכסינה מעל <span>$\mathbb{R}$</span>, אז ל־<span>$p(x)$</span> יש <span>$k$</span> שורשים ממשיים שונים. (במטריצות כלליות זה לא בהכרח נכון.)</p>
+<div class="box mine"><span class="k">למה הכיוון ההפוך נכון (שלי).</span> במטריצה מלווה, אם <span>$Av=\lambda v$</span> אז השורות העליונות נותנות <span>$v_{i+1}=\lambda v_i$</span>, ולכן <span>$v=v_1(1,\lambda,\dots,\lambda^{k-1})^T$</span>. כלומר כל מרחב עצמי חד־ממדי. לכסינות דורשת <span>$\sum\dim V_\lambda=k$</span>, ולכן צריך <span>$k$</span> ערכים עצמיים שונים.</div>
+<p>מסקנה 2.7 פחות שימושית לחישוב מדויק של פתרונות, אבל שימושית מאוד כדי להבין <b>התנהגות אסימפטוטית</b>. כדי למצוא את המקדמים <span>$v_\alpha=(\alpha_1,\dots,\alpha_k)^T$</span> מתנאי ההתחלה <span>$v_a=(a_0,\dots,a_{k-1})$</span>, פותרים את המערכת <span>$v_a=Pv_\alpha$</span> (שוב <span>$P=V(\lambda_1,\dots,\lambda_k)$</span>), או מחשבים ישירות <span>$PD^nP^{-1}v_a$</span>.</p>
+
+<h4>דוגמה 2.8 — חזרה לפיבונאצ׳י</h4>
+$$A=\begin{pmatrix}0 & 1\\ 1 & 1\end{pmatrix},\qquad p(x)=x^2-x-1,\qquad \varphi=\frac{1+\sqrt5}{2},\quad -\varphi^{-1}=\frac{1-\sqrt5}{2}.$$
+<div class="box"><span class="k">הערה 2.9 (מאיפה מגיעה P?).</span> פתרון <span>$A(x,y)^T=\lambda(x,y)^T$</span> נותן <span>$y=\lambda x$</span>, אז אפשר לבחור <span>$v_\lambda=(1,\lambda)^T$</span>. עמודות <span>$P$</span> הן <span>$v_\varphi$</span> ו־<span>$v_{-\varphi^{-1}}$</span>:
+$$P=V(\varphi,-\varphi^{-1})=\begin{pmatrix}1 & 1\\ \varphi & -\varphi^{-1}\end{pmatrix},\qquad P^{-1}=\frac{1}{\sqrt5}\begin{pmatrix}\varphi^{-1} & 1\\ \varphi & -1\end{pmatrix}.$$</div>
+<div class="box"><span class="k">הערה 2.10 (בדיקת ההופכית).</span> עבור <span>$2\times2$</span>: <span>$\begin{pmatrix}a & b\\ c & d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d & -b\\ -c & a\end{pmatrix}$</span>. כאן <span>$\det P=-\varphi^{-1}-\varphi=-\sqrt5$</span>, וזה נותן את <span>$P^{-1}$</span> שלמעלה.</div>
+$$A^n=\begin{pmatrix}1 & 1\\ \varphi & -\varphi^{-1}\end{pmatrix}\begin{pmatrix}\varphi^n & 0\\ 0 & (-1)^n\varphi^{-n}\end{pmatrix}\frac{1}{\sqrt5}\begin{pmatrix}\varphi^{-1} & 1\\ \varphi & -1\end{pmatrix}=\begin{pmatrix}F_{n-1} & F_n\\ F_n & F_{n+1}\end{pmatrix}$$
+<p>כאשר <span>$F_n=\big(\varphi^n-(-\varphi^{-1})^n\big)/\sqrt5$</span> עבור <span>$n\ge0$</span> (ו־<span>$F_{-1}=1$</span>). אם <span>$(a_i)$</span> פתרון כלשהו של הנוסחה, אז
+$$a_n=a_0F_{n-1}+a_1F_n .$$
+בפרט, לסדרת פיבונאצ׳י <span>$F_0=0,F_1=1$</span>:</p>
+$$F_n=\frac{\varphi^n-(-\varphi)^{-n}}{\sqrt5}.$$
+
+<h4>שורשים מרובים (ללא הוכחה)</h4>
+<div class="box thm"><span class="k">משפט 2.11.</span> נניח שלפולינום <span>$p(x)$</span> יש רק שורשים ממשיים <b>שונים מאפס</b> (עם ריבוי). יהיו <span>$\lambda_1,\dots,\lambda_t\in\mathbb{R}$</span> השורשים השונים, עם ריבויים <span>$r_1,\dots,r_t$</span>. אז כל פתרון <span>$(a_i)\in S$</span> הוא מהצורה
+$$a_n=\sum_{s=1}^{t}\big(\alpha_{s,0}+\alpha_{s,1}n+\dots+\alpha_{s,r_s-1}n^{r_s-1}\big)\lambda_s^n,\qquad \alpha_{s,j}\in\mathbb{R}.$$
+ההוכחה מסובכת יותר מזו של טענה 2.5. אפשר להוכיח, למשל, בעזרת צורת ז׳ורדן ווקטורים עצמיים מוכללים.</div>
+
+<h2 id="w1-tools">ג. כלים משלימים שתרגיל 1 מניח</h2>
+<p>אלה דברים מאלגברה לינארית 1–2 שהתרגיל משתמש בהם, אבל הם לא מופיעים בסיכומי השבוע. הם כאן כדי שתוכלי לפתור לבד, ולכן אין כאן פתרונות לסעיפים.</p>
+<div class="box mine"><span class="k">ג1. שחלוף ומכפלה פנימית.</span> <span>$\langle x,y\rangle=x^Ty$</span> ו־<span>$\langle Ax,y\rangle=\langle x,A^Ty\rangle$</span>. אם <span>$A$</span> סימטרית: <span>$\langle Ax,y\rangle=\langle x,Ay\rangle$</span>. ערכים עצמיים של מטריצה סימטרית ממשית הם ממשיים.</div>
+<div class="box mine"><span class="k">ג2. משלים אורתוגונלי ותת־מרחב אינווריאנטי.</span> <span>$W^\perp=\{y : \langle y,w\rangle=0\ \forall w\in W\}$</span> הוא תת־מרחב, <span>$\dim W+\dim W^\perp=n$</span>, <span>$\mathbb{R}^n=W\oplus W^\perp$</span>. <span>$W$</span> נקרא <b><span>$A$</span>־אינווריאנטי</b> אם <span>$AW\subseteq W$</span>. כדי להראות ש־<span>$y\in W^\perp$</span>, מספיק לבדוק <span>$\langle y,w\rangle=0$</span> לכל <span>$w\in W$</span>.</div>
+<div class="box mine"><span class="k">ג3. מכפלה חיצונית.</span> עבור <span>$q\in\mathbb{R}^n$</span>, <span>$qq^T$</span> היא מטריצה <span>$n\times n$</span> מדרגה 1, ו־<span>$(qq^T)x=q(q^Tx)=\langle q,x\rangle q$</span>. אם <span>$\|q\|=1$</span>, זו ההטלה על <span>$\mathrm{span}\{q\}$</span>. מכפלת מטריצות כסכום של מכפלות חיצוניות: <span>$XY=\sum_i(\text{col}_iX)(\text{row}_iY)$</span>.</div>
+<div class="box mine"><span class="k">ג4. חיובית למחצה / חיובית.</span> <span>$A$</span> סימטרית היא <b>חיובית למחצה (PSD)</b> אם <span>$x^TAx\ge0$</span> לכל <span>$x$</span>, ו<b>חיובית (PD)</b> אם <span>$x^TAx\gt0$</span> לכל <span>$x\neq0$</span>. בתרגיל 2(ב) ההגדרה של "positive definite" ניתנת דרך ערכים עצמיים חיוביים ממש.</div>
+<div class="box mine"><span class="k">ג5. פונקציות של מטריצה לכסינה אורתוגונלית.</span> אם <span>$A=Q\Lambda Q^T$</span>, אז <span>$A^2=Q\Lambda^2Q^T$</span> (כי <span>$Q^TQ=I$</span>), ובאופן כללי <span>$A^p=Q\Lambda^pQ^T$</span>. בנוסף <span>$A+cI=Q(\Lambda+cI)Q^T$</span>: לאותם וקטורים עצמיים יש ערכים עצמיים מוזזים ב־<span>$c$</span>. כל מטריצה מהצורה <span>$QDQ^T$</span> סימטרית.</div>
+<div class="box mine"><span class="k">ג6. SVD ומטריצות סימטריות.</span> <span>$M^TM=V\Sigma^T\Sigma V^T$</span> ו־<span>$MM^T=U\Sigma\Sigma^TU^T$</span>, כלומר <span>$\sigma_i^2$</span> הם ערכים עצמיים של <span>$M^TM$</span>, ו־<span>$v_i$</span> הם וקטורים עצמיים שלה. הערכים הסינגולריים נקבעים ביחידות, אבל הווקטורים הסינגולריים לא: כשיש ערך סינגולרי חוזר, יש חופש בבחירת <span>$U,V$</span>.</div>
+<div class="box mine"><span class="k">ג7. טכניקה לאפיון שוויון.</span> אם <span>$\sum_i w_i t_i\ge0$</span> עם <span>$w_i\ge0$</span> ו־<span>$t_i\ge0$</span>, אז שוויון לאפס מתקיים <b>אם ורק אם</b> <span>$t_i=0$</span> לכל <span>$i$</span> שבו <span>$w_i\gt0$</span>. כשמבקשים "אפיינו את כל הווקטורים שמשיגים את הקיצון", צריך להוכיח שני כיוונים: כל וקטור בקבוצה משיג אותו, <b>וגם</b> רק הם משיגים אותו. בדיוק על זה ירדו נקודות בבדיקה של 1(ה).</div>
+<div class="box mine"><span class="k">ג8. נוסחאות נסיגה לא הומוגניות.</span> <span>$a_{n+k}=b+\sum_jc_ja_{n+j}$</span>. ההפרש של שני פתרונות של הנוסחה הלא הומוגנית הוא פתרון של ההומוגנית (<span>$b=0$</span>). <b>מרחב אפיני</b> הוא הזזה של תת־מרחב לינארי, <span>$\alpha+S_0$</span>, והמימד שלו הוא המימד של <span>$S_0$</span>. כדי למצוא פתרון קבוע, מציבים <span>$a_n\equiv c$</span> ופותרים עבור <span>$c$</span>.</div>
+<div class="box mine"><span class="k">ג9. אסימפטוטיקה.</span> עבור <span>$|\lambda|\gt1$</span>: <span>$|\lambda^n|\to\infty$</span>. עבור <span>$|\lambda|\lt1$</span>: <span>$\lambda^n\to0$</span>. <span>$\lambda=1$</span> קבוע, ו־<span>$\lambda=-1$</span> מתנודד וחסום. כש־<span>$a_n=\alpha\lambda_1^n+\beta\lambda_2^n+\gamma$</span> ו־<span>$|\lambda_1|$</span> הכי גדול, מחלקים ב־<span>$\lambda_1^n$</span> ובודקים לאן כל איבר שואף. <span>$\limsup|a_n|=\infty$</span> פירושו שהסדרה לא חסומה.</div>
+<div class="box mine"><span class="k">ג10. מתכון לערכים עצמיים של 2×2.</span> <span>$p(x)=x^2-\mathrm{tr}(A)x+\det A$</span>. וקטור עצמי מוצאים מ־<span>$(A-\lambda I)v=0$</span>, ובמטריצה מלווה פשוט <span>$v_\lambda=(1,\lambda)^T$</span>. בדקו תמיד ע״י הכפלה <span>$Av=\lambda v$</span>.</div>
+
+<h2 id="w1-guide">ד. מדריך לתרגיל 1 — מה צריך לכל סעיף</h2>
+<p>לכל סעיף: מה צריך לזכור, ורמז קצר לכיוון. אין כאן פתרונות מלאים, כדי שתוכלי לפתור מחדש.</p>
+<div id="w1-qlist"></div>
+<div class="box warn"><span class="k">על מה הבודקים הורידו נקודות (1ה, ‎−6).</span> לא מספיק לטעון שהשוויון מתקבל בדיוק כש־x במרחב העצמי. צריך להוכיח את זה: שהקיצון אכן מושג, ושרק וקטורי היחידה במרחב העצמי משיגים אותו. בפתרון: (1) הראי שהערך מושג, (2) שכל וקטור יחידה במרחב העצמי של <span>$\lambda_{\min}$</span> (או <span>$\lambda_{\max}$</span>) משיג אותו, (3) ושאף וקטור אחר לא משיג אותו. ראי ג7.</div>
+
+<h2 id="w1-notes">ה. הערות על המקורות</h2>
+<ul>
+<li><b>אינדקסים של π:</b> בסיכום הסטודנט <span>$\pi((a_i))=(a_1,\dots,a_k)^T$</span>. בתרגול הרשמי <span>$(a_0,\dots,a_{k-1})^T$</span>, ואיתו גם התרגיל עובד (<span>$a_0,a_1$</span>).</li>
+<li><b>טעות בנוסחת פיבונאצ׳י בסיכום הסטודנט:</b> כתוב שם <span>$F_n=\frac{\varphi^n-(-\varphi)^n}{\sqrt5}$</span>. הנכון הוא <span>$F_n=\frac{\varphi^n-(-\varphi)^{-n}}{\sqrt5}=\frac{\varphi^n-(-\varphi^{-1})^n}{\sqrt5}$</span>. בדיקה: עבור <span>$n=1$</span> הנוסחה השגויה נותנת <span>$2\varphi/\sqrt5\neq1$</span>.</li>
+<li><b>"vector field":</b> בסיכום הסטודנט כתוב ש־<span>$S$</span> הוא "vector field". הכוונה למרחב וקטורי (vector space).</li>
+<li><b>חח״ע בסיכום הסטודנט:</b> מופיעה שם המילה "No" באמצע ההוכחה. היא מתייחסת להנחת השלילה. ההעתקה <b>כן</b> חח״ע, כמו בתרגול הרשמי.</li>
+<li><b>בהוכחה ש־<span>$\|M\|_{op}=\sigma_1$</span></b> כתוב <span>$\|Mv\|=\sum\alpha_i^2\sigma_i^2$</span>. צריך להיות <span>$\|Mv\|^2$</span> (תוקן למעלה).</li>
+<li><b>מועד תרגיל 1:</b> בקובץ כתוב 24.10. ההגשה נדחתה ל־27.10 בהודעה בפורום (24.10).</li>
+<li><b>מה לא נכלל:</b> הרצאה 2 (20.10) — עקבה, נורמות של מטריצות, נורמת פרובניוס, קירוב בדרגה נמוכה, משפט מינ־מקס, שזירה של ערכים סינגולריים ו־PCA — שייכת לשבוע 2 ולתרגיל 2.</li>
+</ul>
+<footer>מקורות: מודל הקורס 67865 (Recitation 1, Exercise 1, הנחיות הקורס, פורום ההודעות) וסיכומי הסטודנט ב־mathematical-tools.pages.dev (Lecture 1, Tutorial 1). קטעים בקו מקווקו הם תוספות שלי ולא חלק מחומר הקורס.</footer>
+</main>
+
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const D=2,O=1;
+const rows=[
+["1א",[0,O,D,0,0,0,0,D]],["1ב",[0,D,D,0,0,0,0,D]],["1ג",[O,O,D,0,0,0,0,O]],["1ד",[0,0,D,0,0,0,0,D]],["1ה",[0,D,D,0,0,0,0,D]],
+["2א",[O,0,0,D,0,0,0,O]],["2ב",[O,O,D,D,0,0,0,O]],["2ג",[0,0,O,D,0,0,0,D]],["2ד",[O,0,D,D,0,0,0,D]],
+["3א",[0,0,0,0,D,0,0,0]],["3ב",[0,0,0,0,O,D,0,0]],["3ג",[D,0,0,0,O,D,D,O]],["3ד",[0,0,0,0,0,0,D,D]],
+["4א",[0,0,0,0,D,0,0,D]],["4ב",[0,0,0,0,O,0,0,D]],["4ג",[0,0,0,0,O,0,D,D]],["4ד",[0,0,0,0,0,0,D,D]]];
+const mark=v=>v===D?'<i class="d" aria-label="מרכזי"></i>':v===O?'<i class="o" aria-label="עזר"></i>':'';
+document.getElementById('w1-mapbody').innerHTML=rows.map((r,i)=>`<tr class="${i&&r[0][0]!==rows[i-1][0][0]?'gap':''}"><th>${r[0]}</th>${r[1].map(v=>`<td>${mark(v)}</td>`).join('')}</tr>`).join('');
+
+const qs=[
+["שאלה 1 — תת־מרחבים אינווריאנטיים ופירוק ספקטרלי",[
+["(א) W אינווריאנטי ⇒ W⊥ אינווריאנטי","§א2, ג1, ג2","קחי $y\\in W^\\perp$ ו־$w\\in W$, ובדקי את $\\langle Ay,w\\rangle$. העבירי את $A$ לצד השני בעזרת הסימטריה."],
+["(ב) $A=\\sum\\lambda_iq_iq_i^T$ ונוסחאות ל־$Ax$ ו־$x^TAx$","§א2 (פירוק לפי בסיס אורתונורמלי), ג3","כתבי $Q\\Lambda Q^T$ כמכפלת עמודות בשורות. אחר כך $q_iq_i^Tx=\\langle q_i,x\\rangle q_i$."],
+["(ג) PSD ⟺ כל הערכים העצמיים אי־שליליים","1(ב), §א1","כיוון אחד: הציבי $x=q_i$. הכיוון השני: הנוסחה מ־(ב) היא סכום עם מקדמים $\\lambda_i$."],
+["(ד) קיום B סימטרית PSD עם $B^2=A$","§א2, ג5","חשבי מה עושה העלאה בריבוע ל־$QDQ^T$. איזו $D$ תיתן $\\Lambda$? למה היא מוגדרת?"],
+["(ה) מנת ריילי ואפיון הווקטורים הקיצוניים","1(ב), §א2 ($\\sum\\langle q_i,x\\rangle^2=\\|x\\|^2$), ג7","השווי את $x^TAx$ ל־$\\lambda_{\\min}\\|x\\|^2$ כסכום עם מקדמים $(\\lambda_i-\\lambda_{\\min})$. לאפיון: מתי כל איבר מתאפס? כולל ריבוי גדול מ־1."]]],
+["שאלה 2 — מה SVD אומר ומה לא",[
+["(א) $Av_i=\\sigma_iu_i,\\ Au_i=\\sigma_iv_i$; $u_i\\pm v_i$ וקטורים עצמיים","§א3 ($M^T=V\\Sigma^TU^T$)","$A=A^T$, אז השתמשי בשני הפירוקים של אותה מטריצה."],
+["(ב) A חיובית ⇒ $U=V$ בכל SVD","(א), §א2, ג4","אם $u_i\\neq v_i$ עבור $\\sigma_i\\gt0$, מה (א) אומר על הערך העצמי $-\\sigma_i$? (שימי לב: כש־A חיובית, אין $\\sigma_i=0$.)"],
+["(ג) דוגמה 2×2 שבה $U^TAU$ לא אלכסונית","§א3, ג6","חפשי מטריצה סימטרית עם ערך סינגולרי חוזר וערכים עצמיים בסימנים שונים, כך שיש חופש בבחירת $U$. ודאי בהכפלה מלאה."],
+["(ד) המשפט הספקטרלי מקיום SVD","(ב), ג5","בחרי $c$ כך ש־$A+cI$ חיובית (רמז: נורמת האופרטור, §א3), הפעילי את (ב), ואז החסירי $cI$."]]],
+["שאלה 3 — מנוסחת נסיגה למטריצה",[
+["(א) $\\dim S=2$ והאיזומורפיזם π","§ב1 (משפט 1.5)","כתבי במפורש את $\\pi$, ואת $c_0,c_1$ של הנוסחה הזו."],
+["(ב) המטריצה C ו־$X_n$","§ב2","השורה העליונה מזיזה, השורה התחתונה היא הנוסחה. $X_n=C^nX_0$."],
+["(ג) ערכים עצמיים, בסיס ווקטורים עצמיים, נוסחה מפורשת","§ב3 (טענה 2.4, טענה 2.5, מסקנה 2.7)","$p(x)=x^2-3x+2$. וקטורים עצמיים $(1,\\lambda)^T$. את $\\alpha_1,\\alpha_2$ מוצאים מ־$a_0,a_1$."],
+["(ד) אילו תנאי התחלה נותנים סדרה חסומה","(ג), ג9","איזה איבר בנוסחה גדל? מתי המקדם שלו מתאפס?"]]],
+["שאלה 4 — נוסחאות לא הומוגניות והתנהגות ארוכת טווח",[
+["(א) $S_b=\\alpha+S_0$, קיום, מרחב אפיני ממימד k","§ב1 (הוכחת \"על\"), ג8","שני כיוונים של הכלה, דרך הפרש של פתרונות. לקיום, אותה בנייה אינדוקטיבית כמו בהוכחת ה\"על\"."],
+["(ב) פתרון קבוע כש־$\\sum c_j\\neq1$","ג8","הציבי $a_n\\equiv c$."],
+["(ג) הצורה של כל הפתרונות של $a_{n+2}=2a_{n+1}+a_n+b$","(א), (ב), §ב3","פתרון קבוע ועוד הפתרון הכללי של ההומוגנית. השורשים של $x^2-2x-1$."],
+["(ד) $a_n\\neq0$ ממקום מסוים, וגבול היחס","(ג), ג9","אם הסדרה לא חסומה, איזה מקדם בהכרח שונה מאפס? חלקי ב־$(1+\\sqrt2)^n$."]]]];
+document.getElementById('w1-qlist').innerHTML=qs.map(([t,items])=>`<h3>${t}</h3>`+items.map(([h,use,hint])=>`<div class="q"><h4>${h}</h4><div class="use">חומר: ${use}</div><p>${hint}</p></div>`).join('')).join('');
+
+const done=new Set();
+const render=sec=>{if(!sec||done.has(sec)||!window.renderMathInElement)return;done.add(sec);renderMathInElement(sec,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});};
+const weeks=[...document.querySelectorAll('section.week')];
+const show=()=>{
+  const h=decodeURIComponent(location.hash.slice(1));
+  const t=h?document.getElementById(h):null;
+  const sec=(t&&t.closest('section.week'))||weeks[0];
+  weeks.forEach(w=>{w.hidden=w!==sec});
+  document.querySelectorAll('.weeks a').forEach(a=>{if(a.dataset.w===sec.dataset.w)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  render(sec);
+  if(t&&t!==sec)t.scrollIntoView();else if(t)window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',show);
+if(document.readyState==='complete')show();else window.addEventListener('load',show);
+}
+</script>
+</body>
+</html>
