@@ -75,6 +75,19 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){body{font-size:16px}.map th,.map td{padding:3px 1px;font-size:12px}.d,.o{width:11px;height:11px}h2{margin-top:40px}}
 @page{margin:12mm}@media print{:root{color-scheme:light}main,.band{max-width:none;padding-inline:0}.katex-display{overflow:visible;font-size:.92em}.hero{grid-template-columns:minmax(0,1fr)}.mapbox{break-before:auto}nav.toc{display:none}.top{background-image:none}body{font-size:12pt}.box,.q,.proof,.mapbox,tr,.katex-display{break-inside:avoid}h2,h3,h4{break-after:avoid}a{color:inherit;text-decoration:none}main{padding-bottom:0}}
+.fig2{margin:16px auto;max-width:300px;text-align:center}
+.fig2.wide{max-width:460px}
+.fig2 svg{width:100%;height:auto;display:block;direction:ltr}
+.fig2 .ax{stroke:var(--mute);stroke-width:1}
+.fig2 .l1{fill:none;stroke:var(--blue);stroke-width:2.5}
+.fig2 .l2{fill:none;stroke:#2e9b57;stroke-width:2.5}
+.fig2 .linf{fill:none;stroke:var(--red);stroke-width:2.5}
+.fig2 .vec{stroke:var(--blue);stroke-width:2.5}
+.fig2 .head{fill:var(--mute)}
+.fig2 .tk{fill:var(--ink);font-size:12px;font-family:Heebo,Arial,sans-serif}
+.fig2 figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.sw{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-inline:4px}
+.sw.l1{border-color:var(--blue)}.sw.l2{border-color:#2e9b57}.sw.linf{border-color:var(--red)}
 .course{background:var(--ink);color:var(--bg)}
 .course .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px max(5vw,16px);max-width:1280px;margin-inline:auto}
 .course .name{font-weight:700;font-size:15px}
@@ -91,7 +104,7 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-
 </head>
 <body>
 <div class="course"><div class="in"><div class="name">כלים מתמטיים במדעי המחשב<small>67865 · סיכומים לקראת הבוחן (15.12)</small></div>
-<nav class="weeks" aria-label="שבועות"><a href="#week-1" data-w="1" aria-current="page">שבוע 1</a><span title="שבוע 2: יתווסף בהמשך">שבוע 2</span><span title="שבוע 3: יתווסף בהמשך">שבוע 3</span><span title="שבוע 4: יתווסף בהמשך">שבוע 4</span><span title="שבוע 5: יתווסף בהמשך">שבוע 5</span><span title="שבוע 6: יתווסף בהמשך">שבוע 6</span><span title="שבוע 7: יתווסף בהמשך">שבוע 7</span><span title="שבוע 8: יתווסף בהמשך">שבוע 8</span></nav></div></div>
+<nav class="weeks" aria-label="שבועות"><a href="#week-1" data-w="1" aria-current="page">שבוע 1</a><a href="#week-2" data-w="2">שבוע 2</a><span title="שבוע 3: יתווסף בהמשך">שבוע 3</span><span title="שבוע 4: יתווסף בהמשך">שבוע 4</span><span title="שבוע 5: יתווסף בהמשך">שבוע 5</span><span title="שבוע 6: יתווסף בהמשך">שבוע 6</span><span title="שבוע 7: יתווסף בהמשך">שבוע 7</span><span title="שבוע 8: יתווסף בהמשך">שבוע 8</span></nav></div></div>
 <section class="week" id="week-1" data-w="1">
 <header class="band top">
 <div class="wrap hero">
@@ -330,6 +343,254 @@ $$a_n=\sum_{s=1}^{t}\big(\alpha_{s,0}+\alpha_{s,1}n+\dots+\alpha_{s,r_s-1}n^{r_s
 <footer>מקורות: מודל הקורס 67865 (Recitation 1, Exercise 1, הנחיות הקורס, פורום ההודעות) וסיכומי הסטודנט ב־mathematical-tools.pages.dev (Lecture 1, Tutorial 1). קטעים בקו מקווקו הם תוספות שלי ולא חלק מחומר הקורס.</footer>
 </main>
 
+</section>
+<section class="week" id="week-2" data-w="2" hidden>
+<header class="band top">
+<div class="wrap hero">
+<div>
+<h1>כלים מתמטיים במדעי המחשב — סיכום שבוע 2</h1>
+<p class="lede">כל החומר של השבוע השני: הרצאה 2 (20.10, נורמות של מטריצות וקירוב בדרגה נמוכה) ותרגול 2 (גבולות, נורמות, נורמת אופרטור ו־SVD), בלי להשמיט דבר מהחומר הכתוב, ועוד מפה שמראה איזה חומר צריך לכל סעיף בתרגיל 2.</p>
+<div class="facts">
+<div class="fact"><b>מה תרגיל 2 באמת צריך</b>תרגיל 2 ("Norms and SVD") נשען כמעט כולו על <strong>תרגול 2</strong>: נורמות, שקילות נורמות, גבולות, נורמת אופרטור ו־<span>$\|A\|_{op}=\sigma_1$</span>. מההרצאה (נורמת פרובניוס, קירוב בדרגה נמוכה, min-max, שזירה, PCA) הוא משתמש רק ברעיון של min-max בסעיף 4.2. ההרצאה מסוכמת כאן במלואה בכל זאת, כי היא חומר הבוחן.</div>
+<div class="fact"><b>מה התרגיל מניח בלי שנלמד בכיתה</b>איך מוכיחים שקבוע הוא "הטוב ביותר", כלים להערכת גבולות, הטלה על ישר, מינימיזציה של מרחק <span>$\ell^1$</span>, והקשר בין ערכים עצמיים לערכים סינגולריים. ריכזתי אותם ב"כלים משלימים", מסומנים בקו מקווקו.</div>
+<div class="fact"><b>תאריכים</b>תרגיל 2 נפתח ב־25.10, ההגשה עד 3.11. הבוחן: יום שלישי 15.12, בתחילת השיעור.</div>
+</div>
+</div>
+<div class="mapbox" id="w2-map">
+<h2>מפת התרגיל: סעיף ← חומר</h2>
+<p>עמודות = נושאי השבוע (מספרים לפי הסעיפים למטה).</p>
+<div class="scroll">
+<table class="map">
+<thead><tr><th></th><th title="גבולות של פונקציות">גבולות<br>§ב1</th><th title="נורמות: הגדרה ודוגמאות">נורמות<br>§ב2</th><th title="שקילות נורמות">שקילות<br>§ב2</th><th title="נורמת אופרטור">אופרטור<br>§ב3</th><th title="SVD ו־‖A‖=σ₁">σ₁<br>§ב4</th><th title="נורמה המושרית ממטריצה (דוגמה 2.11)">2.11<br>§ב4</th><th title="משפט min-max">min-max<br>§א4</th><th title="כלים משלימים">השלמות<br>§ג</th></tr></thead>
+<tbody id="w2-mapbody"></tbody>
+</table>
+</div>
+<div class="legend"><span><i class="d"></i>כלי מרכזי</span><span><i class="o"></i>כלי עזר</span></div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="ניווט שבוע 2">
+<div class="scroll">
+<a href="#w2-lec2">א. הרצאה 2</a><a href="#w2-lowrank">א3. דרגה נמוכה</a><a href="#w2-minmax">א4. min-max</a><a href="#w2-rec2">ב. תרגול 2</a><a href="#w2-norms">ב2. נורמות</a><a href="#w2-op">ב3. נורמת אופרטור</a><a href="#w2-tools">ג. כלים משלימים</a><a href="#w2-guide">ד. מדריך לתרגיל</a><a href="#w2-notes">ה. הערות על המקורות</a>
+</div>
+</nav>
+
+<main>
+
+<h2 id="w2-lec2">א. הרצאה 2 — נורמות של מטריצות וקירוב בדרגה נמוכה</h2>
+<p class="src">מקור: סיכום הסטודנט Lecture 2, 20.10.2026</p>
+
+<h3>§א1. תזכורת</h3>
+<div class="box"><span class="k">הגדרה (SVD).</span> תהי <span>$M\in\mathbb{M}_{n\times m}(\mathbb{R})$</span>. פירוק ה־SVD שלה הוא <span>$M=U\Sigma V^T$</span>, כאשר <span>$U,V$</span> אורתוגונליות. העמודות <span>$u_1,\dots,u_n$</span> של <span>$U$</span> הן בסיס אורתונורמלי של <span>$\mathbb{R}^n$</span>, והעמודות <span>$v_1,\dots,v_m$</span> של <span>$V$</span> הן בסיס אורתונורמלי של <span>$\mathbb{R}^m$</span>. <span>$\Sigma$</span> אלכסונית (<span>$\Sigma_{ij}=0$</span> לכל <span>$i\neq j$</span>), לא בהכרח ריבועית, והערכים על האלכסון הם <span>$\sigma_1\ge\sigma_2\ge\dots\ge\sigma_k$</span>, כאשר <span>$k=\min(m,n)$</span>.</div>
+<div class="box"><span class="k">הגדרה (עקבה).</span> $$\operatorname{tr}(A)=\sum_{i=1}^nA_{i,i},\qquad \operatorname{tr}(AB)=\operatorname{tr}(BA).$$</div>
+<div class="box thm"><span class="k">נוסחת המימדים.</span> אם <span>$E,F\subseteq\mathbb{R}^m$</span> תת־מרחבים, אז <span>$\dim(E+F)=\dim E+\dim F-\dim(E\cap F)$</span>, כאשר <span>$E+F=\operatorname{span}(E\cup F)$</span>. מכיוון ש־<span>$\dim(E+F)\le m$</span>, נובע <span>$\dim(E\cap F)\ge\dim E+\dim F-m$</span>. (בסיכום זה נקרא IEP.)</div>
+<div class="box thm"><span class="k">משפט המימדים (דרגה ואפסות).</span> עבור <span>$B:\mathbb{R}^m\to\mathbb{R}^n$</span>: <span>$\dim\ker(B)+\operatorname{rk}(B)=m$</span>.</div>
+
+<h3>§א2. נורמות של מטריצות</h3>
+<div class="box"><span class="k">הגדרה (נורמה).</span> נורמה על מרחב וקטורי ממשי <span>$V$</span> היא פונקציה <span>$\|\cdot\|:V\to[0,\infty)$</span> כך ש:
+<ol><li><span>$\|x\|=0\iff x=0$</span> לכל <span>$x\in V$</span>.</li><li>אי־שוויון המשולש: <span>$\|x+y\|\le\|x\|+\|y\|$</span> לכל <span>$x,y\in V$</span>.</li><li><span>$\|\alpha x\|=|\alpha|\,\|x\|$</span> לכל <span>$x\in V,\ \alpha\in\mathbb{R}$</span>.</li></ol></div>
+<h4>דוגמאות על <span>$V=\mathbb{R}^n$</span></h4>
+$$\|x\|=\|x\|_2=\sqrt{\sum_{i=1}^nx_i^2},\qquad 1\le p\lt\infty:\ \|x\|_p=\Big(\sum_{i=1}^n|x_i|^p\Big)^{1/p},\qquad \|x\|_\infty=\max_{i\in\{1,\dots,n\}}|x_i|.$$
+<h4>נורמות של מטריצות</h4>
+<p>"נורמה של מטריצה" היא פשוט נורמה על המרחב הווקטורי <span>$V=\mathbb{M}_{n\times m}(\mathbb{R})\cong\mathbb{R}^{n\cdot m}$</span>. שתי דוגמאות מרכזיות, עבור <span>$M\in V$</span>:</p>
+<div class="box"><span class="k">הגדרה (נורמת אופרטור / נורמה ספקטרלית).</span> מודדת עד כמה <span>$M$</span> יכולה להגדיל וקטור: $$\|M\|_{op}=\max\{\|Mv\| : v\in\mathbb{R}^m,\ \|v\|=1\}.$$ זכרו ש־<span>$\|M\|_{op}=\sigma_1$</span>, הערך הסינגולרי הגדול ביותר של <span>$M$</span> (הוכח בשבוע 1 ובתרגול 2, טענה 2.9).</div>
+<div class="box"><span class="k">הגדרה (נורמת פרובניוס).</span> $$\|M\|_F=\Big(\sum_{i=1}^n\sum_{j=1}^mM_{ij}^2\Big)^{1/2}.$$ (זו נורמת <span>$\ell^2$</span> הרגילה, כשחושבים על המטריצה כווקטור באורך <span>$nm$</span>.)</div>
+<div class="box thm"><span class="k">טענה.</span> <span>$\|M\|_F^2=\operatorname{tr}(MM^T)$</span>.</div>
+<div class="proof"><span class="k">הוכחה.</span> $$(MM^T)_{ii}=\sum_{j=1}^mM_{ij}(M^T)_{ji}=\sum_{j=1}^mM_{ij}^2,$$ ומסכמים על <span>$i$</span>. <span>$\blacksquare$</span></div>
+<div class="box thm"><span class="k">טענה.</span> <span>$\|M\|_F=\Big(\sum_{i=1}^k\sigma_i^2\Big)^{1/2}$</span>.</div>
+<div class="proof"><span class="k">הוכחה.</span> $$\|M\|_F^2=\operatorname{tr}(MM^T)=\operatorname{tr}\big(U\Sigma V^T\cdot V\Sigma^TU^T\big)=\operatorname{tr}\big(\underbrace{U\Sigma\Sigma^T}_{A}\underbrace{U^T}_{B}\big)=\operatorname{tr}(U^TU\Sigma\Sigma^T)=\operatorname{tr}(\Sigma\Sigma^T)=\|\Sigma\|_F^2=\sum_{i=1}^k\sigma_i^2.$$ (השתמשנו ב־<span>$V^TV=I$</span>, ב־<span>$\operatorname{tr}(AB)=\operatorname{tr}(BA)$</span> וב־<span>$U^TU=I$</span>.) <span>$\blacksquare$</span></div>
+<div class="box mine"><span class="k">תוספת שלי.</span> משתי הנוסחאות: <span>$\|M\|_{op}=\sigma_1\le\sqrt{\sum\sigma_i^2}=\|M\|_F\le\sqrt{k}\,\sigma_1$</span>. כלומר <span>$\|M\|_{op}\le\|M\|_F\le\sqrt{k}\,\|M\|_{op}$</span>, מקרה מפורש של שקילות נורמות (§ב2). בדיקה שימושית למטריצה <span>$2\times2$</span>: <span>$\sigma_1^2+\sigma_2^2=\|A\|_F^2$</span> ו־<span>$\sigma_1\sigma_2=|\det A|$</span> (כי <span>$\det(A^TA)=\det(A)^2$</span>).</div>
+
+<h3 id="w2-lowrank">§א3. דרגה וקירוב בדרגה נמוכה</h3>
+<div class="box"><span class="k">הגדרה (דרגה).</span> <span>$\operatorname{rk}(M)=\operatorname{rank}(M)=\dim(\operatorname{Im}(M))$</span>.</div>
+<div class="box thm"><span class="k">טענה.</span> תהי <span>$M\in\mathbb{M}_{n\times m}(\mathbb{R})$</span>. הדרגה של <span>$M$</span> היא המספר <span>$r$</span> הקטן ביותר כך שקיימות <span>$A\in\mathbb{M}_{n\times r}(\mathbb{R})$</span> ו־<span>$B\in\mathbb{M}_{r\times m}(\mathbb{R})$</span> עם <span>$M=A\cdot B$</span>.</div>
+<p>ברור ש־<span>$\operatorname{rk}(A)\le r$</span> ו־<span>$\operatorname{rk}(AB)\le\operatorname{rk}(A)\le r$</span>. לכן אם <span>$M=AB$</span> אז <span>$\operatorname{rk}(M)\le r$</span>.</p>
+<div class="box mine"><span class="k">השלמת הכיוון השני (שלי).</span> אם <span>$\operatorname{rk}(M)=r$</span>, ניקח בסיס <span>$a_1,\dots,a_r$</span> של <span>$\operatorname{Im}(M)$</span> ונשים אותו בעמודות של <span>$A\in\mathbb{M}_{n\times r}$</span>. כל עמודה <span>$Me_j$</span> של <span>$M$</span> נמצאת ב־<span>$\operatorname{Im}(M)$</span>, ולכן <span>$Me_j=Ab_j$</span> עבור וקטור מקדמים <span>$b_j\in\mathbb{R}^r$</span>. עם <span>$B=[b_1\cdots b_m]$</span> מקבלים <span>$M=AB$</span>. לכן המינימום מושג בדיוק ב־<span>$r=\operatorname{rk}(M)$</span>.</div>
+<div class="box thm"><span class="k">טענה.</span> אם הערכים הסינגולריים של <span>$M$</span> הם <span>$\sigma_1\ge\dots\ge\sigma_k\ge0$</span>, אז <span>$\operatorname{rk}(M)$</span> הוא מספר הערכים הסינגולריים השונים מאפס: <span>$\operatorname{rk}(M)=\max\{i\le k:\sigma_i\gt0\}$</span> (ו־<span>$0$</span> אם כולם אפס).</div>
+<div class="proof"><span class="k">הוכחה.</span> <span>$M=U\Sigma V^T$</span>, ולכן $$Mv_i=\begin{cases}\sigma_iu_i & 1\le i\le k\\ 0 & i\gt k.\end{cases}$$ מכיוון ש־<span>$v_1,\dots,v_m$</span> בסיס, <span>$\operatorname{Im}(M)$</span> נפרש על ידי <span>$\{u_i:\sigma_i\gt0\}$</span>, שהם אורתונורמליים ולכן בלתי־תלויים. <span>$\blacksquare$</span></div>
+<p><b>שאלה.</b> בהינתן <span>$M\in\mathbb{M}_{n\times m}(\mathbb{R})$</span>, למצוא <span>$B\in\mathbb{M}_{n\times m}(\mathbb{R})$</span> מדרגה <span>$\le r$</span> שממזערת את <span>$\|M-B\|_{op}$</span> ואת <span>$\|M-B\|_F$</span>.</p>
+<div class="box"><span class="k">הגדרה (<span>$\Sigma_{(r)}$</span>).</span> בהינתן <span>$\Sigma$</span> אלכסונית ו־<span>$r\le k$</span>, <span>$\Sigma_{(r)}$</span> מתקבלת מ־<span>$\Sigma$</span> על ידי החלפת <span>$k-r$</span> הערכים הסינגולריים האחרונים באפס. כך <span>$U\Sigma_{(r)}V^T=\sum_{i=1}^r\sigma_iu_iv_i^T$</span>, וזו מטריצה מדרגה <span>$\le r$</span>.</div>
+<div class="box thm"><span class="k">משפט (קירוב בדרגה נמוכה).</span> לכל מטריצה <span>$B$</span> מדרגה <span>$\le r$</span>, גם בנורמת פרובניוס וגם בנורמת האופרטור: $$\|M-B\|_F\ \ge\ \big\|M-U\Sigma_{(r)}V^T\big\|_F=\Big(\sum_{i=r+1}^k\sigma_i^2\Big)^{1/2},\qquad \|M-B\|_{op}\ \ge\ \big\|M-U\Sigma_{(r)}V^T\big\|_{op}=\sigma_{r+1}.$$ כלומר הקטימה של ה־SVD אחרי <span>$r$</span> ערכים היא הקירוב הטוב ביותר מדרגה <span>$\le r$</span>. ההוכחה נשענת על משפט min-max ועל השזירה, ומופיעה ב־§א6.</div>
+
+<h3 id="w2-minmax">§א4. משפט min-max לערכים סינגולריים</h3>
+<div class="box thm"><span class="k">משפט (min-max).</span> תהי <span>$M\in\mathbb{M}_{n\times m}(\mathbb{R})$</span> עם SVD <span>$M=U\Sigma V^T$</span>. לכל <span>$1\le i\le k=\min(m,n)$</span>: $$\sigma_i=\max_{\substack{E\subseteq\mathbb{R}^m\\ \dim E=i}}\ \min_{\substack{v\in E\\ \|v\|=1}}\|Mv\| \;=\; \min_{\substack{E\subseteq\mathbb{R}^m\\ \dim E=m-i+1}}\ \max_{\substack{v\in E\\ \|v\|=1}}\|Mv\|.$$ השוויון השני לא הוכח בהרצאה, והושאר כתרגיל (הוכחה ב"תוספת" למטה).</div>
+<p><b>הוכחת השוויון הראשון.</b> צריך להראות שני דברים:</p>
+<ol><li>יש <span>$E\subseteq\mathbb{R}^m$</span> עם <span>$\dim E=i$</span> כך ש־<span>$\min_{v\in E,\|v\|=1}\|Mv\|=\sigma_i$</span>.</li><li>לכל <span>$E$</span> עם <span>$\dim E=i$</span>: <span>$\min_{v\in E,\|v\|=1}\|Mv\|\le\sigma_i$</span>. כלומר יש <span>$v\in E$</span> עם <span>$\|v\|=1$</span> ו־<span>$\|Mv\|\le\sigma_i$</span>.</li></ol>
+<div class="proof"><span class="k">הוכחה של 1.</span> נבחר <span>$E=\operatorname{sp}\{v_1,\dots,v_i\}$</span>, אז <span>$\dim E=i$</span>. יהי <span>$v\in E$</span> עם <span>$\|v\|=1$</span>, ונכתוב <span>$v=\sum_{j=1}^i\alpha_jv_j$</span>. אז <span>$1=\|v\|^2=\sum_{j=1}^i\alpha_j^2$</span>, ו־ $$Mv=\sum_{j=1}^i\alpha_jMv_j=\sum_{j=1}^i\alpha_j\sigma_ju_j\ \Longrightarrow\ \|Mv\|^2=\sum_{j=1}^i\alpha_j^2\sigma_j^2\ \ge\ \sigma_i^2\sum_{j=1}^i\alpha_j^2=\sigma_i^2.$$ כלומר <span>$\|Mv\|\ge\sigma_i$</span> לכל וקטור יחידה ב־<span>$E$</span>, והבחירה <span>$v=v_i$</span> נותנת <span>$\|Mv_i\|=\|\sigma_iu_i\|=\sigma_i$</span>. לכן המינימום על <span>$E$</span> הוא בדיוק <span>$\sigma_i$</span>.</div>
+<div class="proof"><span class="k">הוכחה של 2.</span> כאן <span>$E$</span> נתון, וצריך למצוא בו וקטור. יהי <span>$E\subseteq\mathbb{R}^m$</span> עם <span>$\dim E=i$</span>, ונגדיר <span>$F=\operatorname{sp}\{v_i,v_{i+1},\dots,v_m\}$</span>, כך ש־<span>$\dim F=m-i+1$</span>. אז <span>$\dim E+\dim F=m+1$</span>, ולפי נוסחת המימדים <span>$\dim(E\cap F)\gt0$</span>. יהי <span>$v\in E\cap F$</span> עם <span>$\|v\|=1$</span>. מכיוון ש־<span>$v\in F$</span>, <span>$v=\sum_{j=i}^m\alpha_jv_j$</span> עם <span>$\sum_{j=i}^m\alpha_j^2=1$</span>, ו־ $$Mv=\sum_{j=i}^m\alpha_jMv_j=\sum_{j=i}^k\alpha_j\sigma_ju_j\ \Longrightarrow\ \|Mv\|^2=\sum_{j=i}^k\alpha_j^2\sigma_j^2\ \le\ \sigma_i^2\underbrace{\sum_{j=i}^k\alpha_j^2}_{\le\|v\|^2=1}\ \le\ \sigma_i^2.\qquad\blacksquare$$</div>
+<div class="box mine"><span class="k">הוכחת השוויון השני (שלי).</span> (1) עבור <span>$E=\operatorname{sp}\{v_i,\dots,v_m\}$</span>, שמימדו <span>$m-i+1$</span>, החישוב בהוכחה של 2 מראה <span>$\|Mv\|\le\sigma_i$</span> לכל וקטור יחידה, ו־<span>$v_i$</span> משיג שוויון. לכן המקסימום על <span>$E$</span> הוא <span>$\sigma_i$</span>. (2) לכל <span>$E$</span> שמימדו <span>$m-i+1$</span>, החיתוך עם <span>$\operatorname{sp}\{v_1,\dots,v_i\}$</span> לא טריוויאלי (סכום המימדים <span>$m+1$</span>). בווקטור יחידה בחיתוך, החישוב בהוכחה של 1 נותן <span>$\|Mv\|\ge\sigma_i$</span>, ולכן המקסימום על <span>$E$</span> הוא לפחות <span>$\sigma_i$</span>.</div>
+<div class="box mine"><span class="k">מקרה פרטי חשוב (שלי).</span> עבור <span>$i=1$</span> הצורה השנייה נותנת <span>$\sigma_1=\max_{\|v\|=1}\|Mv\|=\|M\|_{op}$</span>. עבור <span>$i=k=m$</span> (כש־<span>$m\le n$</span>) הצורה הראשונה נותנת <span>$\sigma_m=\min_{\|v\|=1}\|Mv\|$</span>. יחד: <span>$\sigma_m\|x\|\le\|Mx\|\le\sigma_1\|x\|$</span> עם שוויון ב־<span>$v_m$</span> וב־<span>$v_1$</span>. זה בדיוק תרגיל 2, שאלה 4.2, ודוגמה 2.11 בתרגול.</div>
+
+<h3>§א5. שזירה של ערכים סינגולריים</h3>
+<div class="box thm"><span class="k">משפט (שזירה, Interlacing).</span> נסמן ב־<span>$\sigma_i(M)$</span> את הערך הסינגולרי ה־<span>$i$</span> של <span>$M$</span>. יהיו <span>$M,B\in\mathbb{M}_{n\times m}(\mathbb{R})$</span> עם <span>$\operatorname{rk}(B)\le r$</span>. אז $$\sigma_{i-r}(M)\ \underset{(i\gt r)}{\ge}\ \sigma_i(M+B)\ \ge\ \sigma_{i+r}(M).$$ (מוסכמה: <span>$\sigma_j=0$</span> עבור <span>$j\gt k$</span>.)</div>
+<div class="proof"><span class="k">הוכחה (של אי־השוויון השני, בעזרת min-max).</span> נבנה <span>$E\subseteq\mathbb{R}^m$</span> עם <span>$\dim E\ge i$</span> כך שלכל <span>$v\in E$</span> עם <span>$\|v\|=1$</span>: <span>$\|(M+B)v\|\ge\sigma_{i+r}(M)$</span>. נשים לב ש־<span>$\dim\ker(B)\ge m-r$</span>, כאשר <span>$\ker(B)=\{v:Bv=0\}$</span>. ניקח $$F=\operatorname{sp}\{v_1,\dots,v_{i+r}\},\qquad E=F\cap\ker(B),$$ $$\dim E\ \ge\ \dim F+\dim\ker(B)-m\ \ge\ (i+r)+(m-r)-m=i.$$ עכשיו לכל <span>$v\in E$</span> עם <span>$\|v\|=1$</span>:
+<ul><li><span>$(M+B)v=Mv$</span>, כי <span>$v\in E\subseteq\ker(B)$</span>.</li><li><span>$\|Mv\|\ge\sigma_{i+r}(M)$</span>, כי <span>$v\in\operatorname{sp}\{v_1,\dots,v_{i+r}\}$</span> (החישוב בהוכחה של 1 ב־§א4).</li></ul>
+לפי min-max (הצורה הראשונה, עם תת־מרחב ממימד <span>$i$</span> בתוך <span>$E$</span>): <span>$\sigma_i(M+B)\ge\sigma_{i+r}(M)$</span>. <span>$\blacksquare$</span></div>
+<div class="box mine"><span class="k">אי־השוויון הראשון (שלי).</span> נפעיל את אי־השוויון השני על <span>$M'=M+B$</span> ועל <span>$B'=-B$</span> (גם היא מדרגה <span>$\le r$</span>): <span>$\sigma_j(M'+B')\ge\sigma_{j+r}(M')$</span>, כלומר <span>$\sigma_j(M)\ge\sigma_{j+r}(M+B)$</span>. הצבת <span>$j=i-r$</span> נותנת <span>$\sigma_{i-r}(M)\ge\sigma_i(M+B)$</span>.</div>
+
+<h3>§א6. הוכחת משפט הקירוב בדרגה נמוכה</h3>
+<p>תהי <span>$M=U\Sigma V^T$</span> ו־<span>$B$</span> מדרגה <span>$\le r$</span>. מהשזירה, עם <span>$-B$</span> במקום <span>$B$</span>: <span>$\sigma_i(M-B)\ge\sigma_{i+r}(M)$</span>. לכן:</p>
+$$\|M-B\|_{op}=\sigma_1(M-B)\ \ge\ \sigma_{r+1}(M),$$ $$\|M-B\|_F^2=\sum_{i=1}^k\sigma_i(M-B)^2\ \ge\ \sum_{i=1}^{k-r}\sigma_{i+r}(M)^2=\sum_{i=r+1}^k\sigma_i^2.\qquad\blacksquare$$
+<p>שני אי־השוויונות הדוקים: יש <span>$B$</span> שמשיגה שוויון, והיא <span>$B=U\Sigma_{(r)}V^T$</span> (הושאר כתרגיל).</p>
+<div class="box mine"><span class="k">ההדיקות (שלי).</span> <span>$M-U\Sigma_{(r)}V^T=U(\Sigma-\Sigma_{(r)})V^T$</span>, וזה כבר SVD: על האלכסון יש <span>$0,\dots,0,\sigma_{r+1},\dots,\sigma_k$</span>. לכן נורמת האופרטור שלה <span>$\sigma_{r+1}$</span> ונורמת פרובניוס שלה <span>$\big(\sum_{i\gt r}\sigma_i^2\big)^{1/2}$</span>, לפי שתי הטענות ב־§א2.</div>
+
+<h3>§א7. PCA לינארי</h3>
+<p>יהיו וקטורים <span>$x_1,\dots,x_m\in\mathbb{R}^n$</span> והעתקות לינאריות <span>$B:\mathbb{R}^n\to\mathbb{R}^r$</span> ("דחיסה") ו־<span>$A:\mathbb{R}^r\to\mathbb{R}^n$</span> ("שחזור"). רוצים למצוא <span>$A,B$</span> שממזערות את שגיאת השחזור $$\sum_{i=1}^m\|ABx_i-x_i\|^2.$$ הדרך הטובה ביותר היא SVD של הנתונים. נגדיר את <span>$X=(x_1\ \cdots\ x_m)=U\Sigma V^T$</span>, המטריצה שהעמודה ה־<span>$i$</span> שלה היא <span>$x_i$</span>, ונסמן <span>$P=AB$</span>, מטריצה מדרגה <span>$\le r$</span>. אז $$\sum_{i=1}^m\|ABx_i-x_i\|^2=\|X-PX\|_F^2.$$ <span>$PX$</span> מדרגה <span>$\le r$</span>, ולכן לפי משפט הקירוב הפתרון הוא <span>$PX=U\Sigma_{(r)}V^T$</span>:</p>
+$$PU\Sigma V^T=U\Sigma_{(r)}V^T\ \Rightarrow\ PU\Sigma=U\Sigma_{(r)}\ \Rightarrow\ U^TPU\Sigma=\Sigma_{(r)}\ \Rightarrow\ U^TABU\Sigma=\Sigma_{(r)},$$ $$\Longrightarrow\quad A=(u_1\ \cdots\ u_r),\qquad B=\begin{pmatrix}u_1^T\\ \vdots\\ u_r^T\end{pmatrix},\qquad P=AB=(u_1\ \cdots\ u_r)\begin{pmatrix}u_1^T\\ \vdots\\ u_r^T\end{pmatrix},$$
+<p>וזו ההטלה האורתוגונלית על <span>$\operatorname{sp}\{u_1,\dots,u_r\}$</span>: דוחסים כל נקודה ל־<span>$r$</span> הקואורדינטות שלה בכיוונים <span>$u_1,\dots,u_r$</span>.</p>
+<div class="box mine"><span class="k">בדיקה (שלי).</span> הבחירה הזו אכן עובדת: <span>$PX=\sum_{j\le r}u_ju_j^T\cdot\sum_i\sigma_iu_iv_i^T=\sum_{i\le r}\sigma_iu_iv_i^T=U\Sigma_{(r)}V^T$</span>, כי <span>$u_j^Tu_i=\delta_{ij}$</span>. השרשרת בסיכום מראה שהבחירה מתאימה, לא שהיא היחידה.</div>
+
+<h2 id="w2-rec2">ב. תרגול 2 — גבולות, נורמות, נורמת אופרטור ו־SVD</h2>
+<p class="src">מקור: הקובץ הרשמי Recitation 2 מהמודל. אין סיכום סטודנט לתרגול הזה, ולכן הסעיף מבוסס רק על הקובץ הרשמי.</p>
+
+<h3>§ב1. גבולות של פונקציות</h3>
+<p>קודם כמה יסודות על גבולות של פונקציות, שמכלילים את המקרה החד־ממדי המוכר מעל <span>$\mathbb{R}$</span>.</p>
+<div class="box"><span class="k">הגדרה 1.1 (נקודה מבודדת).</span> נקודה <span>$a\in\mathbb{R}^d$</span> <b>מבודדת</b> מ־<span>$A\subseteq\mathbb{R}^d$</span> אם קיים <span>$r\gt0$</span> כך ש־<span>$B_r(a)\cap A$</span> הוא <span>$\{a\}$</span> או הקבוצה הריקה.</div>
+<p>שימו לב: <span>$a$</span> יכולה להיות ב־<span>$A$</span> ויכולה שלא. מגדירים גבול של <span>$f:A\to\mathbb{R}^k$</span> בנקודה <span>$a$</span> שאינה מבודדת מ־<span>$A$</span>.</p>
+<div class="box thm"><span class="k">טענה 1.2.</span> יהיו <span>$A\subseteq\mathbb{R}^d$</span>, <span>$f:A\to\mathbb{R}^k$</span>, נקודה <span>$a\in\mathbb{R}^d$</span> שאינה מבודדת מ־<span>$A$</span>, ו־<span>$L\in\mathbb{R}^k$</span>. התנאים הבאים שקולים:
+<ol><li>(היינה) לכל סדרה <span>$x_n\in A\setminus\{a\}$</span> המתכנסת ל־<span>$a$</span>: <span>$f(x_n)\to L$</span>.</li><li>(קושי) לכל <span>$\varepsilon\gt0$</span> יש <span>$\delta\gt0$</span> כך שלכל <span>$y\in A$</span>: <span>$0\lt\|y-a\|_2\lt\delta\ \Longrightarrow\ \|f(y)-L\|_2\lt\varepsilon$</span>.</li></ol></div>
+<div class="proof"><span class="k">הוכחה.</span> נניח (2), ותהי <span>$x_n\in A\setminus\{a\}$</span> המתכנסת ל־<span>$a$</span>. בהינתן <span>$\varepsilon\gt0$</span> נבחר <span>$\delta$</span> כמו ב־(2). יש <span>$N$</span> כך ש־<span>$0\lt\|x_n-a\|_2\lt\delta$</span> לכל <span>$n\ge N$</span>, ולכן <span>$\|f(x_n)-L\|_2\lt\varepsilon$</span>. זה (1).<br>
+בכיוון השני, נניח ש־(2) לא מתקיים. אז יש <span>$\varepsilon_0\gt0$</span> כך שלכל <span>$\delta\gt0$</span> יש <span>$x\in A$</span> עם <span>$0\lt\|x-a\|_2\lt\delta$</span> ו־<span>$\|f(x)-L\|_2\ge\varepsilon_0$</span>. לכל <span>$n\ge1$</span> נבחר נקודה כזו <span>$x_n$</span> עם <span>$\delta=1/n$</span>. אז <span>$x_n\to a$</span> אבל <span>$f(x_n)\not\to L$</span>, בסתירה ל־(1). <span>$\blacksquare$</span></div>
+<div class="box"><span class="k">הגדרה 1.3.</span> בתנאים האלה כותבים <span>$\lim_{x\to a}f(x)=L$</span> אם אחד מהתנאים בטענה 1.2 מתקיים (ולכן שניהם).</div>
+<div class="box"><span class="k">דוגמה 1.4.</span> <span>$f:\mathbb{R}^2\setminus\{0\}\to\mathbb{R}$</span>, <span>$f(x_1,x_2)=\dfrac{x_1x_2}{x_1^2+x_2^2}$</span>. לאורך <span>$x_n=(1/n,0)$</span>: <span>$f(x_n)=0$</span>. לאורך <span>$y_n=(1/n,1/n)$</span>: <span>$f(y_n)=1/2$</span>. שתי הסדרות מתכנסות ל־<span>$0$</span>, ולכן הגבול ב־<span>$0$</span> לא קיים.</div>
+
+<h3 id="w2-norms">§ב2. נורמות ושקילות נורמות</h3>
+<h4>2.1 הגדרה ודוגמאות</h4>
+<div class="box"><span class="k">הגדרה (נורמה).</span> נורמה על מרחב וקטורי ממשי <span>$V$</span> היא פונקציה <span>$\|\cdot\|:V\to\mathbb{R}_{\ge0}$</span> כך שלכל <span>$x,y\in V$</span> ו־<span>$a\in\mathbb{R}$</span>:
+<ol type="i"><li>(חיוביות) <span>$\|x\|\ge0$</span>, ו־<span>$\|x\|=0$</span> אם ורק אם <span>$x=0$</span>.</li><li>(הומוגניות) <span>$\|ax\|=|a|\,\|x\|$</span>.</li><li>(אי־שוויון המשולש) <span>$\|x+y\|\le\|x\|+\|y\|$</span>.</li></ol></div>
+<p>דוגמאות חשובות על <span>$\mathbb{R}^d$</span>:</p>
+<ol><li>הנורמה האוקלידית (<span>$\ell^2$</span>): <span>$\|x\|_2=\big(\sum_{i=1}^dx_i^2\big)^{1/2}$</span>.</li><li>נורמת מנהטן (<span>$\ell^1$</span>): <span>$\|x\|_1=\sum_{i=1}^d|x_i|$</span>.</li><li>נורמת המקסימום (<span>$\ell^\infty$</span>): <span>$\|x\|_\infty=\max_{1\le i\le d}|x_i|$</span>.</li><li>באופן כללי, עבור <span>$1\le p\lt\infty$</span>: <span>$\|x\|_p=\big(\sum_{i=1}^d|x_i|^p\big)^{1/p}$</span> (את אי־שוויון המשולש לנורמות האלה לא מוכיחים).</li></ol>
+<figure class="fig2">
+<svg viewBox="-130 -130 260 260" role="img" aria-label="ספירות היחידה הדו־ממדיות של ℓ1, ℓ2 ו־ℓ∞">
+<line x1="-125" y1="0" x2="125" y2="0" class="ax"/><line x1="0" y1="-125" x2="0" y2="125" class="ax"/>
+<rect x="-100" y="-100" width="200" height="200" class="linf"/>
+<circle r="100" class="l2"/>
+<polygon points="100,0 0,-100 -100,0 0,100" class="l1"/>
+<text x="104" y="16" class="tk">1</text><text x="-114" y="16" class="tk">−1</text><text x="6" y="-104" class="tk">1</text><text x="6" y="114" class="tk">−1</text>
+</svg>
+<figcaption><span class="sw l1"></span><span>$\|x\|_1=1$</span>&nbsp;&nbsp;<span class="sw l2"></span><span>$\|x\|_2=1$</span>&nbsp;&nbsp;<span class="sw linf"></span><span>$\|x\|_\infty=1$</span><br>איור 1: ספירות היחידה הדו־ממדיות של שלוש הנורמות (יהלום, עיגול, ריבוע).</figcaption>
+</figure>
+<p>הצורות שונות. האם סדרה מתכנסת באחת הנורמות בדיוק כשהיא מתכנסת באחרות? קודם עונים על זה, ואחר כך עוברים לנורמות של העתקות לינאריות.</p>
+<div class="box"><span class="k">הגדרה 2.1.</span> תהי <span>$\|\cdot\|$</span> נורמה על <span>$V$</span>. ביחס לנורמה הזו:
+<ol><li>סדרה <span>$(x_n)$</span> <b>מתכנסת</b> ל־<span>$x$</span> אם <span>$\|x_n-x\|\to0$</span>.</li><li>קבוצה <span>$S\subseteq V$</span> <b>סגורה</b> אם היא מכילה את הגבולות של כל הסדרות המתכנסות ב־<span>$S$</span>.</li><li>קבוצה <span>$S\subseteq V$</span> <b>פתוחה</b> אם לכל <span>$x\in S$</span> יש <span>$\varepsilon\gt0$</span> כך ש־<span>$B_\varepsilon(x)\subseteq S$</span>, כאשר <span>$B_\varepsilon(x)=\{y\in V:\|y-x\|\lt\varepsilon\}$</span>.</li></ol></div>
+
+<h4>2.2 שקילות נורמות</h4>
+<p>לספירות היחידה באיור 1 צורות שונות, אבל הן מגדירות אותו מושג התכנסות. הסיבה: הנורמות שולטות זו בזו עד כדי קבועים כפליים.</p>
+<div class="box"><span class="k">הגדרה 2.2 (נורמות שקולות).</span> שתי נורמות <span>$\|\cdot\|_a$</span> ו־<span>$\|\cdot\|_b$</span> על <span>$V$</span> <b>שקולות</b> אם יש קבועים <span>$0\lt C_1\le C_2$</span> כך שלכל <span>$x\in V$</span>: $$C_1\|x\|_b\le\|x\|_a\le C_2\|x\|_b.$$ ההגדרה סימטרית ב־<span>$a,b$</span>: לוקחים את ההופכיים של הקבועים בכיוון השני.</div>
+<div class="box thm"><span class="k">אי־שוויון קושי־שוורץ.</span> לכל <span>$x,y\in\mathbb{R}^d$</span>: <span>$|\langle x,y\rangle|\le\|x\|_2\|y\|_2$</span>.</div>
+<div class="proof"><span class="k">הוכחה.</span> אם <span>$y=0$</span> זה ברור. אחרת, האי־שליליות של <span>$\|x-ty\|_2^2$</span> עבור <span>$t=\langle x,y\rangle/\|y\|_2^2$</span> נותנת $$0\le\|x\|_2^2-\frac{\langle x,y\rangle^2}{\|y\|_2^2}.$$ מסדרים ומוציאים שורש. <span>$\blacksquare$</span></div>
+<div class="box thm"><span class="k">טענה 2.3.</span> לכל <span>$x\in\mathbb{R}^d$</span>: $$\|x\|_\infty\le\|x\|_2\le\|x\|_1,\qquad \|x\|_1\le\sqrt d\,\|x\|_2\le d\,\|x\|_\infty.$$</div>
+<div class="proof"><span class="k">הוכחה.</span> <span>$\|x\|_\infty\le\|x\|_2\le\|x\|_1$</span> נובע ישירות מההגדרות. לפי קושי־שוורץ (עם הווקטור <span>$(\pm1,\dots,\pm1)$</span>), <span>$\|x\|_1=\sum_i|x_i|\le\sqrt d\,\|x\|_2$</span>. וגם <span>$\|x\|_2\le\sqrt d\,\|x\|_\infty$</span>. <span>$\blacksquare$</span></div>
+<div class="box mine"><span class="k">תוספת שלי: מתי יש שוויון.</span> <span>$\|x\|_2=\|x\|_1$</span> ו־<span>$\|x\|_\infty=\|x\|_2$</span> כשיש ל־<span>$x$</span> קואורדינטה אחת שונה מאפס (למשל <span>$e_1$</span>). <span>$\|x\|_1=\sqrt d\|x\|_2$</span> ו־<span>$\|x\|_2=\sqrt d\|x\|_\infty$</span> כשכל ה־<span>$|x_i|$</span> שווים (למשל <span>$(1,\dots,1)$</span>). לכן כל הקבועים בטענה 2.3 הם הטובים ביותר. זה בדיוק סוג הנימוק שתרגיל 2 (שאלה 1.1) מבקש.</div>
+<div class="box thm"><span class="k">משפט 2.4.</span> כל הנורמות על <span>$\mathbb{R}^d$</span> שקולות.</div>
+<div class="proof"><span class="k">הוכחה.</span> מספיק להראות שכל נורמה <span>$\|\cdot\|$</span> על <span>$\mathbb{R}^d$</span> שקולה לנורמה האוקלידית. נכתוב <span>$x=\sum_{i=1}^dx_ie_i$</span>, כאשר <span>$e_1,\dots,e_d$</span> הבסיס הסטנדרטי. לפי אי־שוויון המשולש וקושי־שוורץ: $$\|x\|\le\sum_{i=1}^d|x_i|\,\|e_i\|\le\Big(\sum_{i=1}^dx_i^2\Big)^{1/2}\Big(\sum_{i=1}^d\|e_i\|^2\Big)^{1/2}=M\|x\|_2,\qquad M=\Big(\sum_{i=1}^d\|e_i\|^2\Big)^{1/2}.$$ אי־שוויון המשולש ההפוך נותן <span>$\big|\|x\|-\|y\|\big|\le\|x-y\|\le M\|x-y\|_2$</span>, ולכן <span>$x\mapsto\|x\|$</span> רציפה ביחס לנורמה האוקלידית.<br>
+ספירת היחידה האוקלידית <span>$S^{d-1}=\{x\in\mathbb{R}^d:\|x\|_2=1\}$</span> קומפקטית. מכיוון ש־<span>$\|\cdot\|$</span> רציפה וחיובית ממש על <span>$S^{d-1}$</span>, היא מקבלת עליה מינימום חיובי <span>$m=\min_{x\in S^{d-1}}\|x\|\gt0$</span>. עבור <span>$x\neq0$</span> הווקטור <span>$x/\|x\|_2$</span> ב־<span>$S^{d-1}$</span>, ולכן מהומוגניות $$\|x\|=\|x\|_2\Big\|\frac{x}{\|x\|_2}\Big\|\ge m\|x\|_2.$$ אותו אי־שוויון ברור עבור <span>$x=0$</span>. קיבלנו <span>$m\|x\|_2\le\|x\|\le M\|x\|_2$</span> לכל <span>$x\in\mathbb{R}^d$</span>. <span>$\blacksquare$</span></div>
+<p>מסקנה חשובה: התכנסות של סדרות ב־<span>$\mathbb{R}^d$</span> לא תלויה בנורמה שבוחרים. בפרט, כשמוכיחים התכנסות אפשר להשתמש בנורמה הנוחה ביותר. באופן כללי יותר, הטענה הבאה קושרת שקילות נורמות לטופולוגיה שהן משרות.</p>
+<div class="box thm"><span class="k">טענה 2.5.</span> יהיו <span>$\|\cdot\|_a,\|\cdot\|_b$</span> נורמות על <span>$V$</span>. התנאים הבאים שקולים:
+<ol type="a"><li>הנורמות שקולות.</li><li>סדרה מתכנסת ביחס ל־<span>$\|\cdot\|_a$</span> אם ורק אם היא מתכנסת ביחס ל־<span>$\|\cdot\|_b$</span>, לאותו גבול.</li><li>שתי הנורמות משרות את אותן קבוצות סגורות.</li><li>שתי הנורמות משרות את אותן קבוצות פתוחות.</li></ol></div>
+<div class="proof"><span class="k">רעיון ההוכחה.</span> (a)⇒(b) נובע מאי־שוויונות ההשוואה. (b)⇒(c) נובע מהאפיון הסדרתי של קבוצות סגורות, ו־(c)⇔(d) מעבר למשלים. עבור (d)⇒(a): כדור היחידה הפתוח של <span>$\|\cdot\|_a$</span> מכיל כדור של <span>$\|\cdot\|_b$</span> ברדיוס <span>$\delta\gt0$</span>. מהומוגניות, הפעלת ההכלה על <span>$\delta x/(2\|x\|_b)$</span> עבור <span>$x\neq0$</span> נותנת <span>$\|x\|_a\le\frac2\delta\|x\|_b$</span>. החלפת תפקידי הנורמות נותנת את ההשוואה ההפוכה, וזה (a). <span>$\blacksquare$</span></div>
+
+<h3 id="w2-op">§ב3. נורמות אופרטור</h3>
+<p>אחרי שראינו שכל הנורמות על מרחב סוף־ממדי שקולות, שואלים שאלה אחרת: איך מודדים את ה"גודל" של העתקה לינארית? התשובה מכמתת עד כמה היא יכולה למתוח שגיאות בקלט.</p>
+<p>יהי <span>$\mathbb{M}_{n\times m}$</span> מרחב המטריצות הממשיות <span>$n\times m$</span>, ותהי <span>$A\in\mathbb{M}_{n\times m}$</span>. להפרעה <span>$v$</span> בקלט מתאימה הפרעה <span>$Av$</span> בפלט. עובדים עם הנורמה האוקלידית בתחום ובטווח.</p>
+<div class="box"><span class="k">הגדרה 2.6 (נורמת אופרטור).</span> $$\|A\|_{op}=\sup_{\substack{v\in\mathbb{R}^m\\ \|v\|_2=1}}\|Av\|_2=\sup_{v\neq0}\frac{\|Av\|_2}{\|v\|_2}.$$</div>
+<p>הסופרימום סופי. אכן, אם <span>$A=(a_{ij})$</span>, קושי־שוורץ על כל שורה נותן $$\|Av\|_2^2=\sum_{i=1}^n\Big(\sum_{j=1}^ma_{ij}v_j\Big)^2\le\Big(\sum_{i=1}^n\sum_{j=1}^ma_{ij}^2\Big)\|v\|_2^2.$$ (כלומר <span>$\|A\|_{op}\le\|A\|_F$</span>.) בנוסף, <span>$A\mapsto\|A\|_{op}$</span> היא נורמה על המרחב הווקטורי <span>$\mathbb{M}_{n\times m}$</span> (לבדוק את האקסיומות).</p>
+<div class="box thm"><span class="k">טענה 2.7.</span> לכל <span>$v\in\mathbb{R}^m$</span>: <span>$\|Av\|_2\le\|A\|_{op}\|v\|_2$</span>. בפרט <span>$\|Ax-Ay\|_2\le\|A\|_{op}\|x-y\|_2$</span>.</div>
+<div class="proof"><span class="k">הוכחה.</span> עבור <span>$v=0$</span> זה מיידי. אחרת <span>$v/\|v\|_2$</span> וקטור יחידה, ו־ $$\|Av\|_2=\|v\|_2\Big\|A\frac{v}{\|v\|_2}\Big\|_2\le\|A\|_{op}\|v\|_2.$$ מציבים <span>$v=x-y$</span> כדי לקבל את השני. <span>$\blacksquare$</span></div>
+<p>מסקנה מיידית, שקושרת לסעיף הראשון: אם <span>$x_n\to x$</span> אז <span>$\|Ax_n-Ax\|_2\le\|A\|_{op}\|x_n-x\|_2\to0$</span>. כלומר <b>כל העתקה לינארית בין מרחבים אוקלידיים רציפה</b>. נורמת האופרטור אומרת עד כמה היא יכולה להגדיל שגיאה בקלט. אם <span>$B\in\mathbb{M}_{k\times n}$</span>, אותה הערכה נותנת <span>$\|BA\|_{op}\le\|B\|_{op}\|A\|_{op}$</span> (לבדוק).</p>
+<p>באופן כללי יותר, עבור נורמה <span>$\|\cdot\|_a$</span> על <span>$\mathbb{R}^m$</span> ונורמה <span>$\|\cdot\|_b$</span> על <span>$\mathbb{R}^n$</span> מגדירים <span>$\|A\|_{a\to b}=\sup_{\|v\|_a=1}\|Av\|_b$</span>. הגודל הזה סופי בזכות שקילות הנורמות, ומתקיימת ההערכה המתאימה <span>$\|Av\|_b\le\|A\|_{a\to b}\|v\|_a$</span>. חוזרים לנורמות אוקלידיות, שבהן SVD נותן נוסחה מדויקת.</p>
+
+<h3>§ב4. פירוק לערכים סינגולריים</h3>
+<p>אפשר לחשב את <span>$\|A\|_{op}$</span> בדיוק, ולא רק לחסום? למטריצה אלכסונית <span>$D$</span> אנחנו יודעים: מקדם המתיחה הגדול ביותר הוא הערך המוחלט הגדול ביותר על האלכסון. בנוסף, מטריצות אורתוגונליות שומרות על הנורמה האוקלידית. SVD משלב את שתי התצפיות.</p>
+<div class="box"><span class="k">הגדרה 2.8 (ערכים סינגולריים).</span> תהי <span>$A\in\mathbb{M}_{n\times m}$</span>. המטריצה <span>$A^TA\in\mathbb{M}_{m\times m}$</span> סימטרית וחיובית למחצה, כי <span>$x^TA^TAx=\|Ax\|_2^2\ge0$</span>. לכן הערכים העצמיים שלה (עם ריבוי) ממשיים ואי־שליליים. נסדר אותם <span>$\lambda_1\ge\dots\ge\lambda_m\ge0$</span> ונסמן <span>$r=\min\{m,n\}$</span>. הערכים הסינגולריים של <span>$A$</span> הם $$\boxed{\sigma_i(A)=\sqrt{\lambda_i(A^TA)},\qquad 1\le i\le r.}$$ כך <span>$\sigma_1\ge\dots\ge\sigma_r\ge0$</span>. כש־<span>$m\gt n$</span>, שאר <span>$m-n$</span> הערכים העצמיים של <span>$A^TA$</span> הם אפס. בפרט, ערכים סינגולריים הם שורשים אי־שליליים של ערכים עצמיים של <span>$A^TA$</span>, ובאופן כללי <b>אינם</b> ערכים עצמיים של <span>$A$</span>.</div>
+<p>פירוק ה־SVD אומר שלכל מטריצה כזו יש פירוק <span>$A=U\Sigma V^T$</span>, כאשר <span>$U\in\mathbb{M}_{n\times n}$</span> ו־<span>$V\in\mathbb{M}_{m\times m}$</span> אורתוגונליות, ו־<span>$\Sigma\in\mathbb{M}_{n\times m}$</span> אלכסונית (אולי מלבנית) עם <span>$\sigma_1,\dots,\sigma_r$</span> על האלכסון ואפסים בשאר המקומות. אם <span>$v_i,u_i$</span> העמודות המתאימות של <span>$V,U$</span>, אז <span>$Av_i=\sigma_iu_i$</span> (<span>$1\le i\le r$</span>). גיאומטרית: <span>$V^T$</span> מחליפה קואורדינטות בקלט, <span>$\Sigma$</span> מותחת בכיוונים הניצבים המתאימים, ו־<span>$U$</span> מחזירה לקואורדינטות של הפלט.</p>
+<div class="proof"><span class="k">רעיון ההוכחה לקיום SVD.</span> מלכסנים את המטריצה הסימטרית <span>$A^TA$</span> בבסיס עצמי אורתונורמלי <span>$v_i$</span>. אז <span>$\langle Av_i,Av_j\rangle=\lambda_j\delta_{ij}$</span>. לכל <span>$\sigma_i\gt0$</span> הווקטורים <span>$u_i=Av_i/\sigma_i$</span> אורתונורמליים. משלימים אותם לבסיס אורתונורמלי של <span>$\mathbb{R}^n$</span> ומקבלים את <span>$U$</span>. היחסים שהתקבלו נותנים <span>$A=U\Sigma V^T$</span>. (זו הוכחה שונה מזו שבהרצאה 1, שבנתה את <span>$v_i$</span> במקסימיזציה רקורסיבית.)</div>
+<div class="box thm"><span class="k">טענה 2.9.</span> לנורמת האופרטור האוקלידית: $$\boxed{\|A\|_{op}=\sigma_1(A)=\sqrt{\lambda_{\max}(A^TA)}.}$$</div>
+<div class="proof"><span class="k">הוכחה.</span> יהי <span>$v\in\mathbb{R}^m$</span> עם <span>$\|v\|_2=1$</span> ונסמן <span>$w=V^Tv$</span>. מכיוון ש־<span>$U,V$</span> אורתוגונליות, <span>$\|w\|_2=1$</span> ו־<span>$\|U\Sigma w\|_2=\|\Sigma w\|_2$</span> (כי <span>$U^TU=I$</span>). לכן $$\|Av\|_2^2=\|U\Sigma w\|_2^2=\|\Sigma w\|_2^2=\sum_{i=1}^r\sigma_i^2w_i^2\le\sigma_1^2\sum_{i=1}^mw_i^2=\sigma_1^2.$$ שוויון מתקבל ב־<span>$v=v_1$</span>, כי <span>$Av_1=\sigma_1u_1$</span>. לבסוף, <span>$A^TA=V\Sigma^T\Sigma V^T$</span>, שהערך העצמי הגדול ביותר שלה <span>$\sigma_1^2$</span>. <span>$\blacksquare$</span></div>
+<div class="box"><span class="k">דוגמה 2.10.</span> $$A=\begin{pmatrix}0&3\\1&0\end{pmatrix},\qquad A^TA=\begin{pmatrix}1&0\\0&9\end{pmatrix}.$$ הערכים הסינגולריים הם <span>$3$</span> ו־<span>$1$</span>, ולכן <span>$\|A\|_{op}=3$</span>. אכן <span>$Ae_2=3e_1$</span> ו־<span>$Ae_1=e_2$</span>: כיוון אחד נמתח פי 3, והכיוון הניצב לא נמתח. SVD מפורש: $$A=\underbrace{\begin{pmatrix}1&0\\0&1\end{pmatrix}}_{U}\underbrace{\begin{pmatrix}3&0\\0&1\end{pmatrix}}_{\Sigma}\underbrace{\begin{pmatrix}0&1\\1&0\end{pmatrix}}_{V^T}.$$ התמונה של מעגל היחידה האוקלידי היא אליפסה עם חצאי צירים באורכים 3 ו־1.
+<figure class="fig2 wide">
+<svg viewBox="0 0 420 150" role="img" aria-label="מעגל היחידה עובר תחת A לאליפסה עם חצאי צירים 3 ו־1">
+<g transform="translate(70,75)"><line x1="-55" y1="0" x2="55" y2="0" class="ax"/><line x1="0" y1="-55" x2="0" y2="55" class="ax"/><circle r="35" class="l2"/><line x1="0" y1="0" x2="0" y2="-35" class="vec"/><text x="6" y="-38" class="tk">e₂</text></g>
+<g transform="translate(150,75)"><line x1="0" y1="0" x2="50" y2="0" class="ax"/><text x="18" y="-8" class="tk">A</text><polygon points="50,0 43,-4 43,4" class="head"/></g>
+<g transform="translate(320,75)"><line x1="-115" y1="0" x2="115" y2="0" class="ax"/><line x1="0" y1="-55" x2="0" y2="55" class="ax"/><ellipse rx="105" ry="35" class="linf"/><line x1="0" y1="0" x2="105" y2="0" class="vec"/><text x="52" y="-12" class="tk" text-anchor="middle">Ae₂ = 3e₁</text></g>
+</svg>
+<figcaption>איור 2: נורמת האופרטור היא המרחק הגדול ביותר מהראשית שמגיעה אליו התמונה של ספירת היחידה.</figcaption>
+</figure></div>
+<div class="box"><span class="k">דוגמה 2.11 (נורמות המושרות ממטריצות הפיכות).</span> תהי <span>$A\in\mathbb{M}_{d\times d}$</span> הפיכה, ונגדיר <span>$\|x\|_A:=\|Ax\|_2$</span>. זו נורמה על <span>$\mathbb{R}^d$</span>: הומוגניות ואי־שוויון המשולש עוברים מ־<span>$\|\cdot\|_2$</span>, וההפיכות מבטיחה ש־<span>$\|Ax\|_2=0$</span> רק כש־<span>$x=0$</span>. לכן לפי משפט 2.4, <span>$\|\cdot\|_A$</span> שקולה לנורמה האוקלידית.<br>
+במקרה הזה SVD נותן את קבועי ההשוואה <b>האופטימליים</b>. עם <span>$A=U\Sigma V^T$</span> ו־<span>$w=V^Tx$</span>: $$\sigma_d^2\|x\|_2^2\le\sum_{i=1}^d\sigma_i^2w_i^2=\|Ax\|_2^2\le\sigma_1^2\|x\|_2^2,\qquad\text{ולכן}\qquad \boxed{\sigma_d(A)\|x\|_2\le\|x\|_A\le\sigma_1(A)\|x\|_2.}$$ שני הקבועים מושגים בווקטורים הסינגולריים הימניים המתאימים (<span>$v_d$</span> ו־<span>$v_1$</span>). עבור המטריצה מדוגמה 2.10 זה אומר <span>$\|x\|_2\le\sqrt{x_1^2+9x_2^2}\le3\|x\|_2$</span>. כך SVD הופך את הקבועים במקרה הזה של משפט השקילות למפורשים.</div>
+<div class="box thm"><span class="k">סיכום התרגול.</span> כל נורמה על <span>$\mathbb{R}^d$</span> נותנת את אותו מושג התכנסות, אבל נורמות שונות מודדות גדלים אחרת. נורמת האופרטור מודדת את המתיחה הגדולה ביותר האפשרית של העתקה לינארית, ובנורמות אוקלידיות היא הערך הסינגולרי הגדול ביותר. הערכים הסינגולריים הקטן והגדול ביותר נותנים השוואות הדוקות עבור הנורמות <span>$\|x\|_A=\|Ax\|_2$</span>.</div>
+
+<h3>§ב5. חומר נוסף (לעיון; לא חלק מ־45 הדקות בכיתה)</h3>
+<div class="proof"><span class="k">הוכחה נוספת של (b)⇒(a) בטענה 2.5.</span> טיעון סדרתי ישיר. נניח שהנורמות לא שקולות. בלי הגבלת הכלליות <span>$\sup_{x\neq0}\frac{\|x\|_a}{\|x\|_b}=\infty$</span>. נבחר <span>$x_n\neq0$</span> עם <span>$\|x_n\|_a\gt n\|x_n\|_b$</span> ונגדיר <span>$y_n=x_n/\|x_n\|_a$</span>. אז <span>$\|y_n\|_a=1$</span> בעוד <span>$\|y_n\|_b\lt1/n$</span>. כלומר <span>$y_n\to0$</span> בנורמה אחת ולא בשנייה, בסתירה ל־(b). <span>$\blacksquare$</span></div>
+<div class="box"><span class="k">הערה 2.12 (ממד אינסופי).</span> המסקנה של משפט 2.4 לא חייבת להתקיים בממד אינסופי. למשל על <span>$C([0,1])$</span> ניקח <span>$\|f\|_\infty=\sup_{t\in[0,1]}|f(t)|$</span> ו־<span>$\|f\|_2=\big(\int_0^1|f(t)|^2dt\big)^{1/2}$</span>. עבור <span>$f_n(t)=e^{-nt}$</span>: <span>$\|f_n\|_\infty=1$</span> אבל <span>$\|f_n\|_2^2=(1-e^{-2n})/(2n)\to0$</span>.</div>
+<div class="box"><span class="k">הערה 2.13 (קירוב טוב ביותר).</span> נורמות שקולות לא בהכרח נותנות את אותו קירוב טוב ביותר. עבור <span>$A\in\mathbb{M}_{n\times m}$</span> ו־<span>$b\in\mathbb{R}^n$</span>, הממזערים של <span>$\|Ax-b\|_2$</span> ושל <span>$\|Ax-b\|_1$</span> יכולים להיות שונים. שקילות שומרת על התכנסות, לא על הערך המספרי של מרחק.</div>
+<div class="box"><span class="k">תרגילים.</span> לבדוק ש־<span>$\|BA\|_{op}\le\|B\|_{op}\|A\|_{op}$</span> למטריצות מתאימות, ולהבין למה <span>$x\mapsto\|Ax\|_2$</span> אינה נורמה כש־<span>$A$</span> סינגולרית.</div>
+<div class="box mine"><span class="k">תשובה קצרה לשאלה השנייה (שלי).</span> אם <span>$A$</span> סינגולרית יש <span>$x\neq0$</span> עם <span>$Ax=0$</span>, ואז <span>$\|x\|_A=0$</span>. אקסיומת החיוביות נכשלת. (הומוגניות ואי־שוויון המשולש עדיין מתקיימים, ולכן זו "סמי־נורמה".)</div>
+
+<h2 id="w2-tools">ג. כלים משלימים שתרגיל 2 מניח</h2>
+<p>הכלים כאן לא נלמדו במפורש השבוע, אבל תרגיל 2 משתמש בהם. כולם תוספות שלי.</p>
+<div class="box mine"><span class="k">ג1. איך מוכיחים שקבוע הוא "הטוב ביותר".</span> הקבועים הטובים ביותר ב־<span>$c\|x\|_b\le\|x\|_a\le C\|x\|_b$</span> הם <span>$c^*=\inf_{x\neq0}\frac{\|x\|_a}{\|x\|_b}$</span> ו־<span>$C^*=\sup_{x\neq0}\frac{\|x\|_a}{\|x\|_b}$</span>. מהומוגניות מספיק לבדוק וקטורים עם <span>$\|x\|_b=1$</span>. ההוכחה תמיד בשני חלקים: (1) <b>אי־השוויון</b> מתקיים לכל <span>$x$</span>; (2) <b>אי אפשר לשפר</b>: מציגים <span>$x\neq0$</span> ספציפי שבו יש שוויון (או סדרה שהיחס שלה שואף לקבוע). בלי חלק (2) הוכחתם רק "קבועים שעובדים", לא "הטובים ביותר".</div>
+<div class="box mine"><span class="k">ג2. הערכת גבולות ב־<span>$\mathbb{R}^d$</span>.</span> כדי להראות <span>$\lim_{x\to0}f(x)=0$</span>: מוצאים הערכה <span>$|f(x)|\le g(\|x\|_2)$</span> שתקפה לכל <span>$x\neq0$</span>, עם <span>$g(t)\to0$</span>. אז לכל <span>$\varepsilon$</span> בוחרים <span>$\delta$</span> כך ש־<span>$g\lt\varepsilon$</span> על <span>$(0,\delta)$</span> (תנאי (2) בטענה 1.2). אי־שוויונות שימושיים: <span>$|x_i|\le\|x\|_2$</span>; <span>$\frac{x_i^2}{x_1^2+x_2^2}\le1$</span>; <span>$|x_1x_2|\le\frac{x_1^2+x_2^2}{2}$</span>. דרך נוספת: קואורדינטות קוטביות <span>$x=\rho(\cos\theta,\sin\theta)$</span>; אם <span>$|f|\le h(\rho)$</span> בלי תלות ב־<span>$\theta$</span> ו־<span>$h(\rho)\to0$</span>, הגבול 0. כדי להראות שגבול <b>לא</b> קיים: שתי סדרות עם גבולות שונים (דוגמה 1.4).</div>
+<div class="box mine"><span class="k">ג3. הנקודה הקרובה ביותר על ישר בנורמת <span>$\ell^2$</span>.</span> עבור <span>$L=\{td:t\in\mathbb{R}\}$</span> ו־<span>$b$</span> נתון: <span>$\|b-td\|_2^2=\|b\|^2-2t\langle b,d\rangle+t^2\|d\|^2$</span> הוא פולינום ריבועי ב־<span>$t$</span>, שהמינימום שלו ב־<span>$t^*=\frac{\langle b,d\rangle}{\|d\|_2^2}$</span>. זו ההטלה האורתוגונלית, ו־<span>$b-t^*d\perp d$</span>. המינימום יחיד.</div>
+<div class="box mine"><span class="k">ג4. מינימום של מרחק <span>$\ell^1$</span> במשתנה אחד.</span> <span>$g(t)=\sum_i|\alpha_it-\beta_i|$</span> היא פונקציה קמורה ולינארית למקוטעין. נקודות השבירה הן <span>$t=\beta_i/\alpha_i$</span>. בין נקודות שבירה השיפוע קבוע, ולכן המינימום מתקבל בנקודת שבירה (או על קטע שלם, אם יש קטע עם שיפוע 0). שיטה: לחשב את <span>$g$</span> בכל נקודות השבירה, או לבדוק איפה השיפוע מחליף סימן. שימו לב שהממזער ב־<span>$\ell^1$</span> לא חייב להיות יחיד.</div>
+<div class="box mine"><span class="k">ג5. מבט עמודות על <span>$Av$</span>.</span> אם <span>$a_1,\dots,a_m$</span> העמודות של <span>$A$</span>, אז <span>$Av=\sum_{j=1}^mv_ja_j$</span>. עם אי־שוויון המשולש בכל נורמה: <span>$\|Av\|\le\sum_j|v_j|\,\|a_j\|$</span>. וגם <span>$Ae_j=a_j$</span>: וקטור בסיס סטנדרטי "שולף" עמודה.</div>
+<div class="box mine"><span class="k">ג6. ערכים עצמיים לעומת ערכים סינגולריים.</span> אם <span>$Av=\lambda v$</span> עם <span>$v\neq0$</span>, אז <span>$|\lambda|\,\|v\|=\|Av\|\le\|A\|_{op}\|v\|$</span>, ולכן <b><span>$|\lambda|\le\sigma_1$</span> תמיד</b>. שוויון לא מובטח, כי הווקטור העצמי לא בהכרח בכיוון המתיחה המקסימלית. למטריצה סימטרית יש שוויון: <span>$\sigma_i=|\lambda_i|$</span> (שבוע 1). עובדות שימושיות למטריצה <span>$2\times2$</span>: הפולינום האופייני <span>$\lambda^2-\operatorname{tr}(A)\lambda+\det(A)$</span>; למטריצה משולשית הערכים העצמיים הם איברי האלכסון; <span>$\sigma_1\sigma_2=|\det A|$</span> ו־<span>$\sigma_1^2+\sigma_2^2=\|A\|_F^2$</span>.</div>
+<div class="box mine"><span class="k">ג7. דעיכה גיאומטרית.</span> אם <span>$\|x_{k+1}\|\le q\|x_k\|$</span> לכל <span>$k$</span>, אז באינדוקציה <span>$\|x_k\|\le q^k\|x_0\|$</span>. עבור <span>$0\lt q\lt1$</span>, <span>$q^k\to0$</span>, ולכן <span>$\|x_k\|\to0$</span>, כלומר <span>$x_k\to0$</span> (בכל נורמה, לפי משפט 2.4).</div>
+<div class="box mine"><span class="k">ג8. מרחבים אינסופיים־ממדיים.</span> המרחב <span>$V$</span> של סדרות ממשיות בעלות תומך סופי (רק מספר סופי של איברים שונים מאפס) הוא מרחב וקטורי אינסופי־ממדי, ו־<span>$\|x\|_1=\sum|x_i|$</span>, <span>$\|x\|_2=(\sum x_i^2)^{1/2}$</span> מוגדרות עליו. ההוכחה של משפט 2.4 משתמשת בקומפקטיות של ספירת היחידה, וזה נכשל בממד אינסופי. כדי להראות אי־שקילות משתמשים בטענה 2.5: מספיק סדרה שמתכנסת ל־0 בנורמה אחת ולא בשנייה (כמו בהוכחה הנוספת ב־§ב5 ובהערה 2.12).</div>
+
+<h2 id="w2-guide">ד. מדריך לתרגיל 2 — מה צריך לכל סעיף</h2>
+<p>לכל סעיף: איזה חומר צריך, ורמז קצר. בלי פתרונות מלאים, כדי שיהיה אפשר לפתור לבד.</p>
+<div id="w2-qlist"></div>
+<div class="box warn"><span class="k">על מה הבודקים הורידו נקודות (1.1, ‎−2).</span> הוכחת החסמים בלי להצדיק שהקבועים הם הטובים ביותר. "הטוב ביותר" דורש גם להראות שאי אפשר לשפר: להציג <span>$x$</span> שבו יש שוויון בכל אחד מהצדדים (ג1). אותו עיקרון בדיוק נדרש בשאלה 4.2 ("Exhibit a nonzero vector attaining equality"), וגם בשבוע 1 (1ה) הורידו נקודות על השגת הקיצון.</div>
+
+<h2 id="w2-notes">ה. הערות על המקורות</h2>
+<ul>
+<li><b>מקורות השבוע:</b> הרצאה 2 מסוכמת מסיכום הסטודנט (אין קובץ רשמי להרצאה). תרגול 2 מסוכם מהקובץ הרשמי במודל; באתר הסיכומים יש סיכום תרגול רק לתרגול 1.</li>
+<li><b>תיקונים לסיכום ההרצאה:</b>
+<ul>
+<li>משפט המימדים כתוב "<span>$\dim(\ker(B)+\operatorname{rk}(B))=m$</span>". הכוונה <span>$\dim\ker(B)+\operatorname{rk}(B)=m$</span>.</li>
+<li>הנוסחה לדרגה כתובה עם <span>$i\lt k$</span>. צריך <span>$i\le k$</span> (אחרת דרגה מלאה לא נספרת).</li>
+<li>בהוכחה של 2 ב־min-max כתוב <span>$\alpha_i\sigma_ju_j$</span>. צריך <span>$\alpha_j\sigma_ju_j$</span>.</li>
+<li>בהוכחת השזירה כתוב "<span>$(M_B)v=Mv$</span>" ו־"<span>$\sigma_{i+r}(m)$</span>". הכוונה <span>$(M+B)v=Mv$</span> ו־<span>$\sigma_{i+r}(M)$</span>. בנוסף, המימד של <span>$E$</span> יוצא <span>$\ge i$</span>, ולכן לוקחים תת־מרחב ממימד <span>$i$</span> בתוכו לפני שמפעילים את min-max.</li>
+<li>במשפט הקירוב כתוב שאי־השוויונות "sharp (... such that they are equivalent)". הכוונה: יש <span>$B$</span> שמשיגה <b>שוויון</b>.</li>
+<li>ב־PCA כתוב <span>$x_1,\dots,x_n\in\mathbb{R}^n$</span> ופונקציית מטרה בלי ריבוע. צריך <span>$x_1,\dots,x_m$</span>, וסכום של <b>ריבועי</b> הנורמות (רק כך הוא שווה ל־<span>$\|X-PX\|_F^2$</span>).</li>
+<li>בנורמת פרובניוס כתוב <span>$\mathbb{M}_{ij}$</span>; הכוונה לאיבר <span>$M_{ij}$</span> של המטריצה.</li>
+</ul></li>
+<li><b>מה הוספתי:</b> הכיוון השני של אפיון הדרגה כפירוק, ההוכחה של השוויון השני ב־min-max, אי־השוויון הראשון בשזירה, ההדיקות של משפט הקירוב, והבדיקה של PCA. כולם מסומנים "שלי".</li>
+<li><b>תרגיל 2:</b> נפתח 25.10, הגשה עד 3.11. כותרתו "Norms and SVD". שאלת הרשות (נורמות על סדרות בעלות תומך סופי) לא להגשה.</li>
+</ul>
+<footer>מקורות: מודל הקורס 67865 (Recitation 2, Homework 2) וסיכום הסטודנט להרצאה 2 (mathematical-tools.pages.dev).</footer>
+</main>
+<script>
+{
+const D=2,O=1;
+const rows=[
+["1.1",[0,D,D,0,0,0,0,D]],["1.2",[D,O,0,0,0,0,0,D]],
+["2.1",[0,D,D,0,0,0,0,D]],["2 רשות",[0,O,D,0,0,0,0,D]],
+["3.1",[0,O,0,D,0,0,0,D]],["3.2",[0,0,0,D,0,0,0,0]],["3.3",[O,0,0,D,D,0,0,D]],
+["4.1",[0,0,0,O,D,0,0,O]],["4.2",[0,0,O,O,D,D,O,D]],["4.3",[0,0,0,D,D,0,0,D]]];
+const mark=v=>v===D?'<i class="d" aria-label="מרכזי"></i>':v===O?'<i class="o" aria-label="עזר"></i>':'';
+document.getElementById('w2-mapbody').innerHTML=rows.map((r,i)=>`<tr class="${i&&r[0][0]!==rows[i-1][0][0]?'gap':''}"><th>${r[0]}</th>${r[1].map(v=>`<td>${mark(v)}</td>`).join('')}</tr>`).join('');
+
+const qs=[
+["שאלה 1 — גבולות ונורמות",[
+["(1) $\\|x\\|_w=\\sum w_i|x_i|$ היא נורמה; הקבועים הטובים ביותר מול $\\|\\cdot\\|_1$","§ב2 (הגדרה, טענה 2.3 והתוספת אחריה), ג1","האקסיומות: חיוביות דורשת $w_i\\gt0$; אי־שוויון המשולש עובר מ־$|a+b|\\le|a|+|b|$ בכל קואורדינטה. לקבועים: להשוות כל $w_i$ ל־$\\min_jw_j$ ול־$\\max_jw_j$. ואז ג1: להציג וקטור שמשיג שוויון בכל צד. איזה וקטור בסיס סטנדרטי מתאים?"],
+["(2) $\\lim_{x\\to0}\\frac{x_1^2x_2}{x_1^2+x_2^2}=0$ בעזרת הערכה לכל $x\\neq0$","§ב1 (טענה 1.2, דוגמה 1.4), ג2","לחסום את השבר $\\frac{x_1^2}{x_1^2+x_2^2}$ במספר קבוע, ואז את מה שנשאר ב־$\\|x\\|_2$. מכאן $\\delta$ מפורש לכל $\\varepsilon$. להשוות לדוגמה 1.4: מה שונה כאן, שמאפשר הערכה כזו?"]]],
+["שאלה 2 — נורמות שקולות, גיאומטריה שונה",[
+["(1) הנקודה ב־$L=\\{(t,2t)\\}$ הקרובה ביותר ל־$b=(0,2)$, ב־$\\ell^2$ וב־$\\ell^1$","§ב2 (שקילות, טענה 2.5), הערה 2.13, ג3, ג4","$\\ell^2$: הטלה אורתוגונלית עם $d=(1,2)$ (ג3). $\\ell^1$: לכתוב את $\\|b-(t,2t)\\|_1$ כפונקציה של $t$ ולמצוא מינימום של פונקציה לינארית למקוטעין (ג4). למה זה לא סותר שקילות: מה שקילות מבטיחה (טענה 2.5), ומה היא לא מבטיחה (הערה 2.13)?"],
+["רשות: $\\ell^1$ ו־$\\ell^2$ לא שקולות על סדרות בעלות תומך סופי","§ב2 (טענה 2.5), §ב5 (הוכחה נוספת, הערה 2.12), ג8","לחפש סדרת וקטורים שה״מסה״ שלהם מתפזרת על יותר ויותר קואורדינטות שוות. לחשב את שתי הנורמות שלהם, ולבדוק את היחס."]]],
+["שאלה 3 — נורמות אופרטור ודינמיקה לינארית",[
+["(1) $\\|A\\|_{1\\to1}=\\max_j\\sum_i|a_{ij}|$","§ב3 ($\\|A\\|_{a\\to b}$), ג5","חסם עליון: לכתוב $Av=\\sum_jv_ja_j$ ולהשתמש באי־שוויון המשולש ב־$\\ell^1$ (ג5). השגה: כמו ברמז בתרגיל, וקטור בסיס סטנדרטי בעמודה עם הסכום הגדול ביותר."],
+["(2) $\\|BA\\|_{op}\\le\\|B\\|_{op}\\|A\\|_{op}$","§ב3 (טענה 2.7)","להפעיל את טענה 2.7 פעמיים על וקטור יחידה $v$, ואז לקחת סופרימום."],
+["(3) $\\|x_k\\|_2\\le q^k\\|x_0\\|_2$, $x_k\\to0$, ותנאי על הערכים הסינגולריים","§ב3 (טענה 2.7), §ב4 (טענה 2.9), ג7","אינדוקציה עם טענה 2.7. לתנאי: איזה ערך סינגולרי שווה ל־$\\|A\\|_{op}$, ומה צריך להתקיים עליו כדי שיהיה $q\\lt1$ מתאים?"]]],
+["שאלה 4 — ערכים סינגולריים ומתיחה אופטימלית",[
+["(1) $A^TA$, ערכיה העצמיים, הערכים הסינגולריים ו־$\\|A\\|_{op}$","§ב4 (הגדרה 2.8, טענה 2.9), ג6","הפולינום האופייני של $2\\times2$ (ג6). לבדוק אם השורשים הם ריבועים של משהו בצורה $a+b\\sqrt2$. בדיקה: $\\sigma_1\\sigma_2=|\\det A|$ ו־$\\sigma_1^2+\\sigma_2^2=\\|A\\|_F^2$."],
+["(2) הקבועים הטובים ביותר ב־$c\\|x\\|\\le\\|Ax\\|\\le C\\|x\\|$, ווקטורים שמשיגים שוויון","§ב4 (דוגמה 2.11), §א4 (המקרה הפרטי), ג1","זו בדיוק דוגמה 2.11. הווקטורים: הווקטורים העצמיים של $A^TA$ (הסינגולריים הימניים). חובה להציג אותם במפורש ולבדוק שוויון (ג1)."],
+["(3) הערכים העצמיים של $A$ מול הערכים הסינגולריים; האם $\\|A\\|_{op}=\\max|\\lambda|$?","§ב4 (הגדרה 2.8), ג6","$A$ משולשית (ג6). להשוות למה שיצא ב־(1). ג6 אומר שתמיד $|\\lambda|\\le\\sigma_1$; מה הדוגמה הזו מראה על שוויון? ומה שונה במטריצה סימטרית?"]]]];
+document.getElementById('w2-qlist').innerHTML=qs.map(([t,items])=>`<h3>${t}</h3>`+items.map(([h,use,hint])=>`<div class="q"><h4>${h}</h4><div class="use">חומר: ${use}</div><p>${hint}</p></div>`).join('')).join('');
+}
+</script>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
