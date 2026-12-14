@@ -104,7 +104,7 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-
 </head>
 <body>
 <div class="course"><div class="in"><div class="name">כלים מתמטיים במדעי המחשב<small>67865 · סיכומים לקראת הבוחן (15.12)</small></div>
-<nav class="weeks" aria-label="שבועות"><a href="#week-1" data-w="1" aria-current="page">שבוע 1</a><a href="#week-2" data-w="2">שבוע 2</a><a href="#week-3" data-w="3">שבוע 3</a><a href="#week-4" data-w="4">שבוע 4</a><a href="#week-5" data-w="5">שבוע 5</a><span title="שבוע 6: יתווסף בהמשך">שבוע 6</span><span title="שבוע 7: יתווסף בהמשך">שבוע 7</span><span title="שבוע 8: יתווסף בהמשך">שבוע 8</span></nav></div></div>
+<nav class="weeks" aria-label="שבועות"><a href="#week-1" data-w="1" aria-current="page">שבוע 1</a><a href="#week-2" data-w="2">שבוע 2</a><a href="#week-3" data-w="3">שבוע 3</a><a href="#week-4" data-w="4">שבוע 4</a><a href="#week-5" data-w="5">שבוע 5</a><a href="#week-6" data-w="6">שבוע 6</a><span title="שבוע 7: יתווסף בהמשך">שבוע 7</span><span title="שבוע 8: יתווסף בהמשך">שבוע 8</span></nav></div></div>
 <section class="week" id="week-1" data-w="1">
 <header class="band top">
 <div class="wrap hero">
@@ -1318,6 +1318,214 @@ const qs=[
 ["(a) קיום $R_a$ עם $R_a(x)/\\|x-a\\|^2\\to0$","§ב2 (טענה 2.5), ג6, ג7","להגדיר את $R_a(x)$ כהפרש בין שני האגפים; נשאר רק הגבול. בכדור סביב $a$: $g(t)=f(a+t(x-a))$, טיילור (ג6) עם $g'(0)$ ו־$g''(\\theta)$ מטענה 2.5. אז $R_a(x)$ הוא תבנית ריבועית של הפרש שני הסיאנים, וחוסמים עם ג7."],
 ["(b)* $\\nabla f(a)=0$ ו־$u^T\\nabla^2f(a)u\\lt0$ ⇒ $a$ לא מינימום מקומי","(a), ג8","להציב $x=a+tu$ ב־(a). מה נשאר מסדר ראשון? מה הסימן של האיבר הריבועי, ולמה השארית לא יכולה לשנות אותו עבור $t$ קטן (ג8)?"]]]];
 document.getElementById('w5-qlist').innerHTML=qs.map(([t,items])=>`<h3>${t}</h3>`+items.map(([h,use,hint])=>`<div class="q"><h4>${h}</h4><div class="use">חומר: ${use}</div><p>${hint}</p></div>`).join('')).join('');
+}
+</script>
+</section>
+<section class="week" id="week-6" data-w="6" hidden>
+<header class="band top">
+<div class="wrap hero">
+<div>
+<h1>כלים מתמטיים במדעי המחשב — סיכום שבוע 6</h1>
+<p class="lede">כל החומר של השבוע השישי: הרצאה 6 (24.11, על־מישור תומך, פונקציות קמורות, תת־גרדיאנטים ותחילת האופטימיזציה), בלי להשמיט דבר מהחומר הכתוב, השלמה על היטלים במקום התרגול שבוטל, ומפה שמראה איזה חומר צריך לכל סעיף בתרגיל 6.</p>
+<div class="facts">
+<div class="fact"><b>מה מהשבוע הזה נכנס לבוחן</b>לפי הודעת המתרגל (9.12) <strong>לא תופיע בבוחן שאלה על קמירות</strong>. כמעט כל השבוע הזה עוסק בקמירות, ולכן לפי הפרשנות שלי <strong>אפשר לדחות אותו לאחרי הבוחן</strong>. החלק היחיד ששווה מבט לפני כן הוא חישוב הגרדיאנט בדוגמה שב־§א7: הוא תרגול טוב לגזירה כמו בשאלה 2(e) בתרגיל 5.</div>
+<div class="fact"><b>מה תרגיל 6 באמת צריך</b>תרגיל 6 כולו על <strong>היטלים</strong>, ונשען על <a href="#w5-char">אפיון ההיטל מהרצאה 5</a> ולא על הרצאה 6. האפיון נתון בתחילת התרגיל ומותר להשתמש בו בלי הוכחה. מה שחסר מרוכז ב־§ב ו־§ג.</div>
+<div class="fact"><b>תאריכים</b>ההגשה של תרגיל 6: עד 28.11. התרגול של 18.11 בוטל, ולכן <strong>אין תרגול 6</strong>. הבוחן: יום שלישי 15.12, בתחילת השיעור.</div>
+</div>
+</div>
+<div class="mapbox" id="w6-map">
+<h2>מפת התרגיל: סעיף ← חומר</h2>
+<p>עמודות = נושאי השבוע (מספרים לפי הסעיפים למטה).</p>
+<div class="scroll">
+<table class="map">
+<thead><tr><th></th><th title="y הוא ההיטל אם ורק אם המכפלה הפנימית אי־חיובית לכל z ב־C">אפיון<br>§ב1</th><th title="דוגמה פתורה: היטל על חצי מרחב">דוגמה<br>§ב2</th><th title="מזעור כל קואורדינטה לבד">קואורדינטות<br>ג1</th><th title="מינימום של פרבולה על קטע סגור">פרבולה<br>ג2</th><th title="הצגת ישר או קטע בעזרת פרמטר">פרמטר<br>ג3</th></tr></thead>
+<tbody id="w6-mapbody"></tbody>
+</table>
+</div>
+<div class="legend"><span><i class="d"></i>כלי מרכזי</span><span><i class="o"></i>כלי עזר</span></div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="ניווט שבוע 6">
+<div class="scroll">
+<a href="#w6-lec6">א. הרצאה 6</a><a href="#w6-supp">א3. על־מישור תומך</a><a href="#w6-func">א4. פונקציות קמורות</a><a href="#w6-cont">א5. רציפות</a><a href="#w6-sub">א6. תת־גרדיאנט</a><a href="#w6-opt">א7. אופטימיזציה</a><a href="#w6-projx">ב. היטלים בפועל</a><a href="#w6-tools">ג. כלים משלימים</a><a href="#w6-guide">ד. מדריך לתרגיל</a><a href="#w6-notes">ה. הערות על המקורות</a>
+</div>
+</nav>
+
+<main>
+
+<h2 id="w6-lec6">א. הרצאה 6 — פונקציות קמורות ותת־גרדיאנטים</h2>
+<p class="src">מקור: סיכום הסטודנט Lecture 6, 24.11.2026</p>
+
+<h3 id="w6-rh">§א1. העשרה: השערת רימן <span class="qz">לא חלק מהקורס</span></h3>
+<p>ההרצאה נפתחה בנושא שאינו חלק מהקורס. גאוס הגדיר <span>$\pi(n)=|\{p\le n:p\text{ ראשוני}\}|$</span>, חישב ערכים רבים ושם לב ש־<span>$\pi(n)\approx\frac{n}{\ln n}$</span>. הוא לא הצליח להוכיח את זה, וגם רימן לא. היום זה <em>משפט המספרים הראשוניים</em>: $$\pi(n)=(1+o(1))\cdot\frac{n}{\ln n},\qquad\text{או בצורה שמראה את האינטואיציה:}\qquad\pi(n)=\sum_{k=2}^n\frac{1}{\ln k}+o\Big(\frac{n}{\ln n}\Big).$$</p>
+<p><strong>מודל צעצוע לראשוניים.</strong> בוחרים קבוצה אקראית <span>$R\subseteq\mathbb{N}$</span>: כל <span>$k\ge2$</span> נכנס אליה באופן בלתי תלוי בהסתברות <span>$\frac{1}{\ln k}$</span>. אז <span>$|R\cap[n]|$</span> הוא סכום של משתני ברנולי בלתי תלויים, ובהסתברות גבוהה: $$|R\cap[n]|=\sum_{k=2}^n\mathrm{Ber}\Big(\frac1{\ln k}\Big)=\sum_{k=2}^n\frac1{\ln k}+\begin{cases}o\big(\frac{n}{\ln n}\big)&\text{חוק המספרים הגדולים}\\[4pt]O\big(n^{1/2}\cdot\mathrm{polylog}(n)\big)&\text{שונות ואי־שוויון צ׳בישב}\end{cases}$$</p>
+<div class="box"><span class="k">השערת רימן (ניסוח שקול).</span> גם הראשוניים האמיתיים מתנהגים כך: $$\pi(n)=\sum_{k=2}^n\frac1{\ln k}+O\big(n^{1/2}\cdot\mathrm{polylog}(n)\big).$$</div>
+<div class="box mine"><span class="k">הערות שלי.</span> (1) עבור <span>$k=2$</span> מתקיים <span>$\frac1{\ln2}\gt1$</span>, ולכן המודל מוגדר היטב רק מ־<span>$k=3$</span>; זה לא משנה את החישוב. (2) <strong>למה שורש:</strong> השונות של הסכום היא לכל היותר <span>$\sum_k\frac{1}{\ln k}\le Cn$</span>, ולכן סטיית התקן היא מסדר <span>$\sqrt n$</span> לכל היותר, וצ׳בישב נותן סטייה של <span>$\sqrt n\ln n$</span> בהסתברות ששואפת ל־1. (3) בסיכום ההרצאה כתוב שההשערה נפתרה לאחרונה. <strong>לא אימתתי את זה</strong>, ולכן היא מופיעה כאן כהשערה.</div>
+
+<h3>§א2. תזכורת מהרצאה 5</h3>
+<ol>
+<li><span>$C\subseteq\mathbb{R}^d$</span> <strong>קמורה</strong> אם <span>$x,y\in C\Rightarrow\lambda x+(1-\lambda)y\in C$</span> לכל <span>$\lambda\in[0,1]$</span>.</li>
+<li><strong>היטל:</strong> אם <span>$C$</span> קמורה וסגורה ו־<span>$x\notin C$</span>, יש נקודה יחידה <span>$P_C(x)\in C$</span> עם <span>$\|x-P_C(x)\|\le\|x-y\|$</span> לכל <span>$y\in C$</span> (<a href="#w5-proj">שבוע 5, §א5</a>).</li>
+<li><strong>הפרדה:</strong> אם <span>$C$</span> קמורה וסגורה ו־<span>$x\notin C$</span>, יש <span>$u\in S^{d-1}$</span> כך ש־<span>$\langle y,u\rangle\lt\langle x,u\rangle$</span> לכל <span>$y\in C$</span>. יתר על כן יש <span>$\alpha\in\mathbb{R}$</span> עם $$x\in H^+_{u,\alpha}=\{v:\langle v,u\rangle\gt\alpha\},\qquad C\subseteq H^-_{u,\alpha}=\{v:\langle v,u\rangle\lt\alpha\}.$$ כלומר <span>$x$</span> בצד החיובי של העל־מישור, ו־<span>$C$</span> כולה בצד השלילי (<a href="#w5-sep">שבוע 5, §א7</a>).</li>
+</ol>
+
+<h3 id="w6-supp">§א3. על־מישור תומך <span class="qz">קמירות: לא בבוחן</span></h3>
+<p>ההפרדה עוסקת בנקודה <em>מחוץ</em> ל־<span>$C$</span>. מה קורה כשהנקודה על השפה? אי אפשר להפריד אותה ממש, אבל אפשר להעביר דרכה על־מישור ש־<span>$C$</span> כולה בצד אחד שלו.</p>
+<div class="box thm"><span class="k">משפט (על־מישור תומך).</span> תהי <span>$C\subseteq\mathbb{R}^d$</span> קמורה וסגורה (ולא ריקה), ותהי <span>$x\in\partial C$</span> נקודת שפה. אז יש <span>$u\in S^{d-1}$</span> ו־<span>$\alpha\in\mathbb{R}$</span> כך ש־ $$x\in H_{u,\alpha}=\{v:\langle v,u\rangle=\alpha\}\qquad\text{וגם}\qquad C\subseteq H^-_{u,\alpha}\cup H_{u,\alpha}=\{v:\langle v,u\rangle\le\alpha\}.$$ בניסוח קצר ונוח יותר: $$\boxed{\forall y\in C:\quad\langle y,u\rangle\le\langle x,u\rangle.}$$</div>
+<p><span>$x$</span> לא חייבת להיות הנקודה היחידה של <span>$C$</span> על העל־מישור. במצולע, למשל, העל־מישור יכול להכיל צלע שלמה.</p>
+<figure class="fig2 wide">
+<svg viewBox="0 0 400 185" role="img" aria-label="מצולע קמור. ישר תומך אדום מכיל צלע שלמה, ודרך קודקוד אחר עוברים שני ישרים תומכים שונים">
+<polygon class="cset" points="110,60 220,40 280,115 150,150"/>
+<line class="lim" x1="50" y1="70.9" x2="300" y2="25.5"/>
+<line class="vec" x1="280" y1="30" x2="280" y2="175"/><line class="l2" x1="242" y1="39" x2="310" y2="175"/>
+<circle class="pt" cx="165" cy="50" r="4"/><circle class="pt" cx="280" cy="115" r="4"/>
+<text class="tk ttl" x="160" y="38">x</text><text class="tk ttl" x="291" y="112">x′</text><text class="tk ttl" x="180" y="105">C</text>
+</svg>
+<figcaption>איור 1: דרך <span>$x$</span> שעל צלע עובר ישר תומך אחד (אדום), והוא מכיל את כל הצלע. דרך הקודקוד <span>$x'$</span> עוברים הרבה ישרים תומכים (כחול וירוק הם שתי דוגמאות).</figcaption>
+</figure>
+<div class="proof"><span class="k">הוכחה.</span> <strong>רעיון:</strong> מתקרבים ל־<span>$x$</span> מבחוץ, מפרידים בכל צעד, ולוקחים גבול. <span>$x\in\partial C$</span>, ולכן יש סדרה <span>$x_n\to x$</span> עם <span>$x_n\notin C$</span>. לפי משפט ההפרדה, לכל <span>$n$</span> יש <span>$u_n\in S^{d-1}$</span> עם $$\langle y,u_n\rangle\lt\langle x_n,u_n\rangle\qquad\forall y\in C.$$ הספירה <span>$S^{d-1}$</span> <strong>קומפקטית</strong>, ולכן יש תת־סדרה מתכנסת <span>$u_{n_k}\to u\in S^{d-1}$</span>. לכל <span>$y\in C$</span> קבוע: $$\langle y,u_{n_k}\rangle\to\langle y,u\rangle,\qquad\langle x_{n_k},u_{n_k}\rangle\to\langle x,u\rangle.$$ אי־שוויון חלש נשמר בגבול, ולכן <span>$\langle y,u\rangle\le\langle x,u\rangle$</span> לכל <span>$y\in C$</span>. בוחרים <span>$\alpha=\langle x,u\rangle$</span>. <span>$\blacksquare$</span></div>
+<div class="box mine"><span class="k">השלמות שלי.</span> (1) <strong>הגבול השני</strong>, שבו שני הגורמים משתנים: $$|\langle x_n,u_n\rangle-\langle x,u\rangle|\le|\langle x_n-x,u_n\rangle|+|\langle x,u_n-u\rangle|\le\|x_n-x\|+\|x\|\,\|u_n-u\|\to0.$$ (2) <strong>למה צריך <span>$u\in S^{d-1}$</span>:</strong> עם <span>$u=0$</span> הטענה נכונה תמיד וחסרת תוכן. הקומפקטיות של הספירה מבטיחה שהגבול לא מתנוון ל־0. (3) <strong>אי־השוויון החזק הופך לחלש</strong> בגבול, וזה הכרחי: <span>$x$</span> עצמה ב־<span>$C$</span>.</div>
+
+<h3 id="w6-func">§א4. פונקציות קמורות <span class="qz">קמירות: לא בבוחן</span></h3>
+<div class="box"><span class="k">הגדרה (פונקציה קמורה).</span> תהי <span>$C\subseteq\mathbb{R}^d$</span> קמורה. <span>$f:C\to\mathbb{R}$</span> קמורה אם $$\forall x,y\in C,\ \lambda\in[0,1]:\qquad f(\lambda x+(1-\lambda)y)\le\lambda f(x)+(1-\lambda)f(y).$$</div>
+<p><strong>גאומטרית:</strong> הקטע שמחבר את <span>$(x,f(x))$</span> ואת <span>$(y,f(y))$</span> נמצא <em>מעל</em> הגרף של <span>$f$</span> (או עליו) בין <span>$x$</span> ל־<span>$y$</span>.</p>
+<div class="box thm"><span class="k">טענה (אי־שוויון ינסן).</span> אם <span>$f:C\to\mathbb{R}$</span> קמורה, <span>$x_1,\dots,x_n\in C$</span>, <span>$\lambda_i\in[0,1]$</span> ו־<span>$\sum_{i=1}^n\lambda_i=1$</span>, אז $$f\Big(\sum_{i=1}^n\lambda_ix_i\Big)\le\sum_{i=1}^n\lambda_if(x_i).$$</div>
+<div class="proof"><span class="k">הוכחה (שלי; בהרצאה הושארה כתרגיל באינדוקציה).</span> <strong>בסיס:</strong> <span>$n=1$</span> ברור, ו־<span>$n=2$</span> הוא ההגדרה. <strong>צעד:</strong> נניח עבור <span>$n-1$</span>. אם <span>$\lambda_n=1$</span>, כל שאר המקדמים 0 ויש שוויון. אחרת נסמן <span>$y=\sum_{i=1}^{n-1}\frac{\lambda_i}{1-\lambda_n}x_i$</span>. זה צירוף קמור, ולכן <span>$y\in C$</span>, ו־<span>$\sum_{i=1}^n\lambda_ix_i=(1-\lambda_n)y+\lambda_nx_n$</span>. קודם ההגדרה, ואחר כך הנחת האינדוקציה על <span>$f(y)$</span>: $$f\big((1-\lambda_n)y+\lambda_nx_n\big)\le(1-\lambda_n)f(y)+\lambda_nf(x_n)\le\sum_{i=1}^{n-1}\lambda_if(x_i)+\lambda_nf(x_n).\ \blacksquare$$</div>
+<h4>דוגמאות</h4>
+<ol>
+<li><span>$f:\mathbb{R}\to\mathbb{R}$</span> גזירה פעמיים עם <span>$f''(x)\ge0$</span> לכל <span>$x$</span>.</li>
+<li>פונקציה לינארית: <span>$f(x)=\langle x,w\rangle$</span>.</li>
+<li>אם <span>$f,g:C\to\mathbb{R}$</span> קמורות ו־<span>$\alpha,\beta\gt0$</span>, גם <span>$\alpha f+\beta g$</span> קמורה.</li>
+<li>כל נורמה <span>$\|\cdot\|:\mathbb{R}^d\to\mathbb{R}$</span>.</li>
+</ol>
+<div class="box mine"><span class="k">למה (שלי).</span> <strong>(1)</strong> טענה 3.4 ב<a href="#w5-conv">שבוע 5, §ב3</a> (שם עם <span>$g\in C^2$</span>). <strong>(2)</strong> מלינאריות יש <em>שוויון</em> בהגדרה, ולכן <span>$f$</span> גם קמורה וגם קעורה. <strong>(3)</strong> כופלים את שני אי־השוויונות ב־<span>$\alpha,\beta\gt0$</span> ומחברים. עם מקדם שלילי זה נשבר. <strong>(4)</strong> אי־שוויון המשולש והומוגניות: $$\|\lambda x+(1-\lambda)y\|\le\lambda\|x\|+(1-\lambda)\|y\|.$$</div>
+
+<h3 id="w6-cont">§א5. פונקציה קמורה רציפה בפנים התחום <span class="qz">קמירות: לא בבוחן</span></h3>
+<p><strong>סימון:</strong> <span>$C^\circ$</span> הוא <em>הפנים</em> של <span>$C$</span>: הנקודות <span>$x$</span> שיש להן קבוצה פתוחה <span>$U\subseteq C$</span> עם <span>$x\in U$</span>. (לא לבלבל עם <span>$C^0(U)$</span>, מרחב הפונקציות הרציפות.)</p>
+<div class="box thm"><span class="k">משפט.</span> אם <span>$f:C\to\mathbb{R}$</span> קמורה ו־<span>$x\in C^\circ$</span>, אז <span>$f$</span> רציפה ב־<span>$x$</span>.</div>
+<p><strong>הרעיון:</strong> כל <span>$y$</span> בכדור <span>$\ell^1$</span> קטן סביב <span>$x$</span> הוא צירוף קמור של <span>$x$</span> ושל קודקודי הכדור <span>$x\pm re_i$</span>. יש רק <span>$2d$</span> קודקודים, ולכן הערכים שם חסומים, וקמירות מעבירה את החסם ל־<span>$y$</span>.</p>
+<figure class="fig2">
+<svg viewBox="0 0 300 190" role="img" aria-label="כדור ℓ1 סביב x בצורת מעוין, נקודה y בתוכו, והנקודה הנגדית y′">
+<polygon class="cset" points="150,20 225,95 150,170 75,95"/>
+<polygon class="l1" points="150,95 225,95 150,20"/>
+<line class="grd" x1="122" y1="117" x2="178" y2="73"/>
+<circle class="pt" cx="150" cy="95" r="4"/><circle class="pt" cx="178" cy="73" r="4"/><circle class="pt" cx="122" cy="117" r="4"/><circle class="pt" cx="225" cy="95" r="4"/><circle class="pt" cx="150" cy="20" r="4"/>
+<text class="tk ttl" x="136" y="90">x</text><text class="tk ttl" x="183" y="86">y</text><text class="tk ttl" x="126" y="134">y′</text><text class="tk" x="232" y="99">x + r·e₁</text><text class="tk" x="158" y="18">x + r·e₂</text>
+</svg>
+<figcaption>איור 2: <span>$y$</span> נמצאת במשולש (כחול) שקודקודיו הם <span>${x,\ x+re_1,\ x+re_2}$</span>. הנקודה <span>$y'$</span> היא השיקוף של <span>$y$</span> דרך <span>$x$</span>.</figcaption>
+</figure>
+<div class="proof"><span class="k">הוכחה.</span> <span>$x\in C^\circ$</span>, ולכן יש <span>$r\gt0$</span> קטן כך ש־<span>$x\pm re_i\in C$</span> לכל <span>$i\in[d]$</span>.
+<br><strong>שלב 1: <span>$y$</span> כצירוף קמור.</strong> תהי <span>$y$</span> עם <span>$\|y-x\|_1\lt r$</span>, ונכתוב <span>$y-x=\sum_{i=1}^d\alpha_ie_i$</span>. אז $$y=x+\sum_{i=1}^d\frac{|\alpha_i|}{r}\cdot r\,\mathrm{sign}(\alpha_i)e_i=\Big(1-\sum_{i=1}^d\frac{|\alpha_i|}{r}\Big)x+\sum_{i=1}^d\frac{|\alpha_i|}{r}\big(x+r\,\mathrm{sign}(\alpha_i)e_i\big).$$ סכום המקדמים 1, והם אי־שליליים כי <span>$\sum_i|\alpha_i|=\|y-x\|_1\lt r$</span>. זה צירוף קמור של נקודות ב־<span>$C$</span>, ובפרט <span>$y\in C$</span>.
+<br><strong>שלב 2: חסם מלמעלה.</strong> לפי ינסן, ואחרי העברת <span>$f(x)$</span> אגף: $$f(y)-f(x)\le\sum_{i=1}^d\frac{|\alpha_i|}{r}\Big(f\big(x+r\,\mathrm{sign}(\alpha_i)e_i\big)-f(x)\Big).$$ נסמן <span>$M=\max_{i,\pm}\{f(x\pm re_i)-f(x)\}$</span>, מקסימום של <span>$2d$</span> מספרים. אז $$f(y)-f(x)\le\frac Mr\|y-x\|_1.$$
+<strong>שלב 3: חסם מלמטה.</strong> נסמן <span>$v=y-x$</span> ו־<span>$y'=x-v$</span>. גם <span>$\|y'-x\|_1=\|y-x\|_1\lt r$</span>, ולכן שלב 2 נותן <span>$f(y')-f(x)\le\frac Mr\|y-x\|_1$</span>. מכיוון ש־<span>$x=\frac{y+y'}2$</span>, מקמירות <span>$f(x)\le\frac{f(y)+f(y')}{2}$</span>, כלומר $$f(x)-f(y')\le f(y)-f(x).$$ לכן $$-\frac Mr\|y-x\|_1\le f(x)-f(y')\le f(y)-f(x).$$
+<strong>סיום:</strong> $$\boxed{|f(y)-f(x)|\le\frac Mr\|y-x\|_1}\quad\Rightarrow\quad\lim_{y\to x}f(y)=f(x).\ \blacksquare$$</div>
+<div class="box mine"><span class="k">הערות שלי.</span> (1) <strong>הפנים הכרחי:</strong> על <span>$C=[0,1]$</span>, הפונקציה שהיא 0 ב־<span>$[0,1)$</span> ו־1 בנקודה 1 קמורה, אבל לא רציפה ב־1. (2) <strong>למה דווקא <span>$\ell^1$</span>:</strong> הכדור שלו הוא הקמור של <span>$2d$</span> נקודות בלבד, ולכן המקסימום <span>$M$</span> סופי בלי להניח דבר על <span>$f$</span>. כל הנורמות שקולות, ולכן הרציפות לא תלויה בבחירה. (3) <span>$M\ge0$</span>: מקמירות, <span>$f(x)$</span> לא גדול מהממוצע של <span>$f(x+re_i)$</span> ו־<span>$f(x-re_i)$</span>, ולכן אחד מהם לפחות <span>$f(x)$</span>.</div>
+
+<h3 id="w6-sub">§א6. תת־גרדיאנטים <span class="qz">קמירות: לא בבוחן</span></h3>
+<div class="box"><span class="k">הגדרה (תת־גרדיאנט).</span> תהי <span>$f:C\to\mathbb{R}$</span> קמורה ו־<span>$x\in C^\circ$</span>. וקטור <span>$g\in\mathbb{R}^d$</span> הוא <em>תת־גרדיאנט</em> (sub-gradient) של <span>$f$</span> ב־<span>$x$</span> אם $$\boxed{\forall y\in C:\quad f(y)\ge f(x)+\langle g,y-x\rangle.}$$</div>
+<p><strong>במילים:</strong> יש פונקציה <em>לינארית</em> (ועוד קבוע) שנוגעת ב־<span>$f$</span> בנקודה <span>$x$</span> ונמצאת כולה מתחתיה. כשהגרף חלק זה פשוט המשיק, כלומר הגרדיאנט. בנקודה חדה, כמו של <span>$|\cdot|$</span> ב־0, יש הרבה תת־גרדיאנטים.</p>
+<figure class="fig2 wide">
+<svg viewBox="0 0 400 205" role="img" aria-label="הגרף של ערך מוחלט ושלושה ישרים שעוברים דרך הראשית מתחתיו">
+<line class="ax" x1="40" y1="130" x2="360" y2="130"/><line class="ax" x1="200" y1="15" x2="200" y2="195"/>
+<line class="c2" x1="80" y1="190" x2="320" y2="70"/><line class="l2" x1="80" y1="94" x2="320" y2="166"/>
+<polyline class="c1" points="90,20 200,130 310,20"/><circle class="pt" cx="200" cy="130" r="4"/>
+<text class="tk" x="316" y="24">f(y) = |y|</text><text class="tk" x="326" y="72">g = 0.5</text><text class="tk" x="326" y="171">g = −0.3</text><text class="tk" x="326" y="125">g = 0</text>
+</svg>
+<figcaption>איור 3: כל ישר דרך הראשית ששיפועו בין <span>$-1$</span> ל־1 נמצא מתחת ל־<span>$|y|$</span>.</figcaption>
+</figure>
+<div class="box mine"><span class="k">דוגמה (שלי).</span> <span>$f(y)=|y|$</span> ב־<span>$x=0$</span>. התנאי הוא <span>$|y|\ge gy$</span> לכל <span>$y$</span>. מציבים <span>$y=\pm1$</span> ומקבלים <span>$|g|\le1$</span>; ולהפך, אם <span>$|g|\le1$</span> אז <span>$gy\le|g||y|\le|y|$</span>. לכן קבוצת התת־גרדיאנטים ב־0 היא <span>$[-1,1]$</span>. עבור <span>$x\gt0$</span> יש רק אחד, <span>$g=1$</span>, ועבור <span>$x\lt0$</span> רק <span>$g=-1$</span>.</div>
+<div class="box thm"><span class="k">משפט (קיום).</span> אם <span>$f:C\to\mathbb{R}$</span> קמורה ו־<span>$x\in C^\circ$</span>, אז יש ל־<span>$f$</span> תת־גרדיאנט ב־<span>$x$</span>.</div>
+<div class="proof"><span class="k">הוכחה (שלי; בהרצאה הושארה כתרגיל).</span> <strong>רעיון:</strong> על־מישור תומך לקבוצה שמעל הגרף. נסתכל על <em>האפיגרף</em> $$E=\{(y,s):y\in C,\ s\ge f(y)\}\subseteq\mathbb{R}^{d+1}.$$
+<strong>הכנה.</strong> <span>$E$</span> קמורה: אם <span>$s_i\ge f(y_i)$</span>, אז $$\lambda s_1+(1-\lambda)s_2\ge\lambda f(y_1)+(1-\lambda)f(y_2)\ge f(\lambda y_1+(1-\lambda)y_2).$$ לכן גם הסגור <span>$\overline E$</span> קמור. הנקודה <span>$(x,f(x))$</span> נמצאת על השפה של <span>$\overline E$</span>: <span>$f$</span> רציפה ב־<span>$x$</span> (§א5), ולכן עבור <span>$\varepsilon\gt0$</span> כל הנקודות הקרובות מספיק ל־<span>$(x,f(x)-\varepsilon)$</span> נמצאות מתחת לגרף, ולכן <span>$(x,f(x)-\varepsilon)\notin\overline E$</span>.
+<br><strong>על־מישור תומך.</strong> לפי §א3 יש <span>$(u,\beta)\neq(0,0)$</span>, <span>$u\in\mathbb{R}^d$</span>, <span>$\beta\in\mathbb{R}$</span>, כך ש־ $$\langle y,u\rangle+\beta s\le\langle x,u\rangle+\beta f(x)\qquad\forall(y,s)\in E.$$
+<strong><span>$\beta\lt0$</span>.</strong> אם <span>$\beta\gt0$</span>, משאיפים <span>$s\to\infty$</span> ומקבלים סתירה. אם <span>$\beta=0$</span>, אז <span>$u\neq0$</span> ו־<span>$\langle y-x,u\rangle\le0$</span> לכל <span>$y\in C$</span>; אבל <span>$x\in C^\circ$</span>, ולכן <span>$y=x+\varepsilon u\in C$</span> עבור <span>$\varepsilon$</span> קטן, ומקבלים <span>$\varepsilon\|u\|^2\le0$</span>, סתירה.
+<br><strong>סיום.</strong> מציבים <span>$s=f(y)$</span>, מחלקים ב־<span>$|\beta|$</span> ומסמנים <span>$g=\frac{u}{|\beta|}$</span>: $$\langle y,g\rangle-f(y)\le\langle x,g\rangle-f(x),$$ כלומר <span>$f(y)\ge f(x)+\langle g,y-x\rangle$</span>. <span>$\blacksquare$</span></div>
+<div class="box thm"><span class="k">טענה (הגרדיאנט הוא תת־גרדיאנט).</span> אם <span>$f:C\to\mathbb{R}$</span> קמורה וגזירה ברציפות ו־<span>$x\in C^\circ$</span>, אז <span>$\nabla f(x)$</span> הוא תת־גרדיאנט של <span>$f$</span> ב־<span>$x$</span>.</div>
+<div class="proof"><span class="k">הוכחה.</span> יהי <span>$y\in C$</span>, <span>$y\neq x$</span>, ונכתוב <span>$y=x+\alpha v$</span> עם <span>$v\in S^{d-1}$</span> ו־<span>$\alpha=\|y-x\|\gt0$</span>. עבור <span>$0\lt t\lt\alpha$</span>, הנקודה <span>$x+tv$</span> על הקטע בין <span>$x$</span> ל־<span>$y$</span>: $$x+tv=(1-\lambda)x+\lambda y=x+\lambda\alpha v\ \Rightarrow\ \lambda=\frac t\alpha.$$ מקמירות: $$f(x+tv)\le\Big(1-\frac t\alpha\Big)f(x)+\frac t\alpha f(y)\ \Rightarrow\ \frac{f(x+tv)-f(x)}{t}\le\frac1\alpha\big(f(y)-f(x)\big).$$ משאיפים <span>$t\to0^+$</span>. צד שמאל שואף לנגזרת הכיוונית <span>$\langle v,\nabla f(x)\rangle$</span>, ולכן $$f(y)\ge f(x)+\alpha\langle v,\nabla f(x)\rangle=f(x)+\langle y-x,\nabla f(x)\rangle.\ \blacksquare$$</div>
+<p>זו אותה תוצאה כמו מסקנה 3.6 ב<a href="#w5-conv">תרגול 5</a>: פונקציה קמורה נמצאת מעל כל משיק שלה.</p>
+<div class="box thm"><span class="k">משפט (יחידות).</span> אם <span>$f:C\to\mathbb{R}$</span> קמורה, <span>$x\in C^\circ$</span> ו־<span>$\nabla f(x)$</span> קיים, אז <span>$\nabla f(x)$</span> הוא התת־גרדיאנט <strong>היחיד</strong> של <span>$f$</span> ב־<span>$x$</span>.</div>
+<div class="proof"><span class="k">הוכחה.</span> יהי <span>$g$</span> תת־גרדיאנט ויהי <span>$i\in[d]$</span>. לכל <span>$t$</span> קטן בערכו המוחלט: $$f(x+te_i)\ge f(x)+\langle g,x+te_i-x\rangle=f(x)+tg_i\ \Rightarrow\ f(x+te_i)-f(x)\ge tg_i.$$ מחלקים ב־<span>$t$</span>; כשהוא שלילי הסימן מתהפך: $$t\gt0:\ \frac{f(x+te_i)-f(x)}{t}\ge g_i\ \xrightarrow{t\to0^+}\ \frac{\partial f}{\partial x_i}(x)\ge g_i,$$ $$t\lt0:\ \frac{f(x+te_i)-f(x)}{t}\le g_i\ \xrightarrow{t\to0^-}\ \frac{\partial f}{\partial x_i}(x)\le g_i.$$ לכן <span>$g_i=\frac{\partial f}{\partial x_i}(x)$</span> לכל <span>$i$</span>. <span>$\blacksquare$</span></div>
+<div class="box mine"><span class="k">הערות שלי.</span> (1) ההוכחה הזו משתמשת רק ב<em>קיום</em> הנגזרות החלקיות. יחד עם משפט הקיום מקבלים: אם <span>$f$</span> קמורה וכל הנגזרות החלקיות שלה קיימות ב־<span>$x$</span>, אז <span>$\nabla f(x)$</span> הוא תת־גרדיאנט, גם בלי להניח <span>$C^1$</span>. (2) <strong>הכיוון ההפוך:</strong> אם ל־<span>$f$</span> יש תת־גרדיאנט בכל נקודה של קבוצה קמורה ופתוחה, אז <span>$f$</span> קמורה. נסמן <span>$z=\lambda x+(1-\lambda)y$</span> ו־<span>$g$</span> תת־גרדיאנט ב־<span>$z$</span>; כופלים את <span>$f(x)\ge f(z)+\langle g,x-z\rangle$</span> ב־<span>$\lambda$</span>, את <span>$f(y)\ge f(z)+\langle g,y-z\rangle$</span> ב־<span>$1-\lambda$</span>, ומחברים. האיברים הלינאריים מתבטלים.</div>
+
+<h3 id="w6-opt">§א7. אופטימיזציה קמורה בלי אילוצים <span class="qz">קמירות: לא בבוחן</span></h3>
+<p>זה הנושא של השבוע הבא, וכאן רק ההתחלה. נתונה <span>$f:\mathbb{R}^d\to\mathbb{R}$</span> קמורה, והמטרה היא למצוא <span>$x^*\in\mathbb{R}^d$</span> עם <span>$f(x)\ge f(x^*)$</span> לכל <span>$x\in\mathbb{R}^d$</span>.</p>
+<div class="box thm"><span class="k">למה.</span> <span>$x^*$</span> מביאה את <span>$f$</span> למינימום אם ורק אם <span>$0\in\mathbb{R}^d$</span> הוא תת־גרדיאנט של <span>$f$</span> ב־<span>$x^*$</span>. בפרט, אם <span>$f\in C^1(\mathbb{R}^d)$</span>: $$\boxed{x^*\text{ מינימום}\iff\nabla f(x^*)=0.}$$</div>
+<div class="proof"><span class="k">הוכחה.</span> לכל <span>$y$</span>: $$f(y)\ge f(x^*)\iff f(y)\ge f(x^*)+\langle0,y-x^*\rangle.$$ צד ימין, לכל <span>$y$</span>, הוא בדיוק ההגדרה ש־0 תת־גרדיאנט. אם <span>$f\in C^1$</span>, התת־גרדיאנט היחיד הוא <span>$\nabla f(x^*)$</span> (§א6), ולכן 0 תת־גרדיאנט אם ורק אם <span>$\nabla f(x^*)=0$</span>. <span>$\blacksquare$</span></div>
+<p><strong>מה מיוחד בקמירות (תוספת שלי):</strong> לכל פונקציה גזירה, מינימום גורר <span>$\nabla f=0$</span>. הכיוון ההפוך הוא זה שדורש קמירות: <span>$x^3$</span> מאפסת את הנגזרת ב־0 בלי מינימום.</p>
+<div class="box"><span class="k">דוגמה (רגרסיה לינארית עם רגולריזציה).</span> נתונים <span>$x_1,\dots,x_n\in\mathbb{R}^d$</span>, <span>$y_1,\dots,y_n\in\mathbb{R}$</span> ו־<span>$\lambda\gt0$</span>. מחפשים <span>$w\in\mathbb{R}^d$</span> שמביא למינימום את $$f(w)=\frac1n\sum_{i=1}^n\big(\langle w,x_i\rangle-y_i\big)^2+\lambda\|w\|^2.$$ <strong>גוזרים.</strong> נסמן ב־<span>$x_{i,(j)}$</span> את הקואורדינטה ה־<span>$j$</span> של <span>$x_i$</span>: $$\frac{\partial f}{\partial w_j}(w)=\frac1n\sum_{i=1}^n2\big(\langle w,x_i\rangle-y_i\big)x_{i,(j)}+2\lambda w_j,$$ $$\nabla f(w)=\frac1n\sum_{i=1}^n2\big(\langle w,x_i\rangle-y_i\big)x_i+2\lambda w.$$ <strong>משווים ל־0.</strong> עם וקטורי עמודה, <span>$\langle w,x_i\rangle x_i=x_ix_i^Tw$</span>, ולכן $$\Big(\frac1n\sum_{i=1}^nx_ix_i^T+\lambda I\Big)w=\frac1n\sum_{i=1}^ny_ix_i\quad\Rightarrow\quad\boxed{w=\Big(\frac1n\sum_{i=1}^nx_ix_i^T+\lambda I\Big)^{-1}\Big(\frac1n\sum_{i=1}^ny_ix_i\Big).}$$</div>
+<div class="box mine"><span class="k">השלמות שלי.</span> (1) <strong>למה המטריצה הפיכה:</strong> לכל <span>$v\neq0$</span>, $$v^T\big(\frac1n\sum x_ix_i^T+\lambda I\big)v=\frac1n\sum\langle v,x_i\rangle^2+\lambda\|v\|^2\gt0,$$ ולכן הגרעין הוא <span>$\{0\}$</span>. כאן משתמשים ב־<span>$\lambda\gt0$</span>. (2) <strong>למה זה מינימום:</strong> $$\nabla^2f=\frac2n\sum x_ix_i^T+2\lambda I\succ0,$$ ולכן <span>$f$</span> קמורה (<a href="#w5-conv">קריטריון ההסיאן</a>) והלמה חלה. הפתרון יחיד. (3) <strong>בכתיב מטריציוני:</strong> אם <span>$X$</span> היא מטריצת <span>$n\times d$</span> ששורותיה <span>$x_i^T$</span>, אז $$w=\big(\frac1nX^TX+\lambda I\big)^{-1}\frac1nX^Ty.$$</div>
+<div class="box mine"><span class="k">דוגמה מספרית (שלי).</span> <span>$d=1$</span>, <span>$n=2$</span>, <span>$(x_1,y_1)=(1,1)$</span>, <span>$(x_2,y_2)=(2,1)$</span>. אז <span>$\frac1n\sum x_i^2=\frac52$</span> ו־<span>$\frac1n\sum y_ix_i=\frac32$</span>, ולכן $$w=\frac{3/2}{5/2+\lambda}=\frac{3}{5+2\lambda}.$$ בדיקה ישירה: $$f'(w)=(w-1)+2(2w-1)+2\lambda w=(5+2\lambda)w-3.$$ ככל ש־<span>$\lambda$</span> גדל, <span>$w$</span> מתקרב ל־0: זה תפקיד הרגולריזציה.</div>
+
+<h2 id="w6-projx">ב. היטלים בפועל — השלמה במקום תרגול 6 <span class="qz">קמירות: לא בבוחן</span></h2>
+<p class="src">התרגול של 18.11 בוטל ואין לו קובץ. כל הפרק הזה הוא תוספת שלי, לפי מה שתרגיל 6 צריך.</p>
+<h3 id="w6-char">§ב1. איך מוכיחים ש־<span>$y$</span> הוא ההיטל</h3>
+<div class="box thm"><span class="k">האפיון (נתון בתרגיל, מותר בלי הוכחה).</span> תהי <span>$C\subseteq\mathbb{R}^d$</span> לא ריקה, סגורה וקמורה. לכל <span>$x\in\mathbb{R}^d$</span>: $$\boxed{y=P_C(x)\iff y\in C\ \wedge\ \forall z\in C:\ \langle x-y,z-y\rangle\le0.}$$</div>
+<p>ההוכחה נמצאת ב<a href="#w5-char">שבוע 5, §א6</a>. שם הנחנו <span>$x\notin C$</span>; אם <span>$x\in C$</span> אז <span>$P_C(x)=x$</span>, והתנאי מתקיים כי <span>$x-y=0$</span>.</p>
+<p><strong>המתכון:</strong></p>
+<ol>
+<li><strong>לנחש</strong> את <span>$y$</span> (מציור, או כי הוא נתון בשאלה).</li>
+<li>לבדוק ש־<strong><span>$y\in C$</span></strong>. זה תנאי נפרד, וקל לשכוח אותו.</li>
+<li>לקחת <span>$z\in C$</span> <strong>כללי</strong>, לחשב את <span>$x-y$</span> ואת <span>$z-y$</span>, ולהראות שהמכפלה הפנימית אי־חיובית.</li>
+</ol>
+<p>היתרון: לא צריך להוכיח מינימום ולא צריך לגזור. הקיום והיחידות כבר ידועים מהמשפט.</p>
+<h3 id="w6-half">§ב2. דוגמה פתורה: היטל על חצי מרחב</h3>
+<div class="box"><span class="k">דוגמה.</span> <span>$C=\{z:\langle z,u\rangle\le\alpha\}$</span> עם <span>$\|u\|=1$</span>, ו־<span>$x\notin C$</span>. טענה: $$P_C(x)=x-\big(\langle x,u\rangle-\alpha\big)u.$$</div>
+<div class="proof"><span class="k">פתרון.</span> נסמן <span>$c=\langle x,u\rangle-\alpha$</span>. <span>$x\notin C$</span>, ולכן <span>$c\gt0$</span>. נסמן <span>$y=x-cu$</span>. <strong><span>$y\in C$</span>:</strong> <span>$\langle y,u\rangle=\langle x,u\rangle-c\|u\|^2=\alpha$</span>. <strong>התנאי:</strong> <span>$x-y=cu$</span>, ולכן לכל <span>$z\in C$</span>: $$\langle x-y,z-y\rangle=c\big(\langle z,u\rangle-\langle y,u\rangle\big)=\underbrace{c}_{\gt0}\big(\underbrace{\langle z,u\rangle-\alpha}_{\le0}\big)\le0.\ \blacksquare$$</div>
+<p><strong>במספרים:</strong> <span>$u=(0.6,\,0.8)$</span>, <span>$\alpha=1$</span>, <span>$x=(3,4)$</span>. אז <span>$\langle x,u\rangle=5$</span>, <span>$c=4$</span>, ולכן $$y=(3,4)-4\cdot(0.6,\,0.8)=(0.6,\,0.8).$$ בדיקה: <span>$\langle y,u\rangle=0.36+0.64=1=\alpha$</span>.</p>
+
+<h2 id="w6-tools">ג. כלים משלימים שתרגיל 6 מניח</h2>
+<p>גם כאן הכול תוספות שלי.</p>
+<div class="box mine"><span class="k">ג1. מזעור קואורדינטה אחרי קואורדינטה.</span> אם <span>$F(z)=\sum_{i=1}^d\varphi_i(z_i)$</span> והאילוץ על כל <span>$z_i$</span> <strong>נפרד</strong> (<span>$z_i\in I_i$</span>, בלי קשר לקואורדינטות האחרות), אז ממזערים כל <span>$\varphi_i$</span> לבד: אם <span>$y_i$</span> ממזער את <span>$\varphi_i$</span> על <span>$I_i$</span> לכל <span>$i$</span>, אז לכל <span>$z$</span> מותר $$F(z)=\sum\varphi_i(z_i)\ge\sum\varphi_i(y_i)=F(y).$$ <strong>מתי זה לא עובד:</strong> כשהקואורדינטות קשורות, למשל <span>$z_1+z_2=1$</span>. אז אי אפשר לבחור אותן בנפרד.</div>
+<div class="box mine"><span class="k">ג2. פרבולה על קטע סגור.</span> <span>$q(t)=at^2+bt+c$</span> עם <span>$a\gt0$</span> יורדת עד הקודקוד <span>$t_0=-\frac{b}{2a}$</span> ועולה אחריו. לכן המינימום על <span>$[\alpha,\beta]$</span> מתקבל ב־<span>$t_0$</span> אם הוא בקטע, ואחרת <strong>בקצה הקרוב אליו</strong>: ב־<span>$\alpha$</span> אם <span>$t_0\lt\alpha$</span>, וב־<span>$\beta$</span> אם <span>$t_0\gt\beta$</span>. למשל <span>$q(t)=t^2+(t-3)^2=2t^2-6t+9$</span> על <span>$[0,1]$</span>: <span>$t_0=1.5$</span> מחוץ לקטע, ולכן המינימום ב־<span>$t=1$</span>, אף על פי ש־<span>$q'(1)\neq0$</span>.</div>
+<div class="box mine"><span class="k">ג3. ישר וקטע בעזרת פרמטר.</span> ישר דרך <span>$p$</span> בכיוון <span>$v\neq0$</span> הוא <span>$\{p+tv:t\in\mathbb{R}\}$</span>. הפרש של שתי נקודות על הישר הוא תמיד כפולה של <span>$v$</span>: <span>$(p+tv)-(p+sv)=(t-s)v$</span>. הקטע בין <span>$a$</span> ל־<span>$b$</span> הוא <span>$\{a+t(b-a):0\le t\le1\}$</span>. כך מציאת היטל הופכת לבעיה ב<em>משתנה אחד</em>. בסוף לחזור מ־<span>$t$</span> אל <strong>הנקודה</strong>.</div>
+<div class="box mine"><span class="k">ג4. ממזערים את ריבוע המרחק.</span> <span>$s\mapsto s^2$</span> עולה ממש עבור <span>$s\ge0$</span>, ולכן <span>$\|x-z\|$</span> ו־<span>$\|x-z\|^2$</span> מקבלות מינימום באותה נקודה. הריבוע נוח יותר כי אין בו שורש.</div>
+
+<h2 id="w6-guide">ד. מדריך לתרגיל 6 — מה צריך לכל סעיף</h2>
+<p>לכל סעיף: איזה חומר צריך, ורמז קצר. בלי פתרונות מלאים, כדי שיהיה אפשר לפתור לבד.</p>
+<div id="w6-qlist"></div>
+<div class="box warn"><span class="k">נקודות שקל לפספס.</span> (1) ב־1(a) מבקשים <strong>שלושה</strong> דברים: <span>$y\in L$</span>, הניצבות, והמסקנה לגבי ההיטל. (2) האפיון דורש <span>$z$</span> <strong>כללי</strong> בקבוצה; לא מספיק לבדוק נקודה אחת. (3) ב־2(a) לטפל בנפרד ב־<span>$x_i\ge0$</span> וב־<span>$x_i\lt0$</span>. (4) ב־3(b) לא לעצור בנקודה שבה <span>$q'(t)=0$</span> בלי לבדוק שהיא ב־<span>$[0,1]$</span>. (5) התשובה לשאלה 3 היא נקודה ב־<span>$\mathbb{R}^2$</span>, לא הערך של <span>$t$</span>.</div>
+
+<h2 id="w6-notes">ה. הערות על המקורות</h2>
+<ul>
+<li><b>מקורות השבוע:</b> הרצאה 6 מסוכמת מסיכום הסטודנט (אין קובץ רשמי להרצאה). אין תרגול 6, ולכן פרקים ב ו־ג הם תוספת שלי. תרגיל 6 מהקובץ הרשמי במודל.</li>
+<li><b>תיקונים לסיכום ההרצאה:</b>
+<ul>
+<li><b>הנוסחה האחרונה ברגרסיה שגויה:</b> כתוב שם <span>$x_i^{(-1)T}x_i^{-1}$</span> בתוך ההופכי, אבל לווקטור אין הופכי. בשורה שלפניה המטריצה נכונה, והופכים את כולה. בסיכום <span>$x_i$</span> הוא וקטור שורה; כאן הכול בווקטורי עמודה.</li>
+<li>בהוכחת הרציפות כתוב <span>$f(x)\le\frac{f(y)-f(y')}{2}$</span>; צריך פלוס. <span>$M$</span> צריך להיות מקסימום על שני הסימנים.</li>
+<li>בהוכחה שהגרדיאנט הוא תת־גרדיאנט: באי־שוויון הקמירות כתוב <span>$\frac t\alpha f(x)$</span> במקום <span>$\frac t\alpha f(y)$</span>, ובגבול <span>$\langle r,\nabla f(x)\rangle$</span> במקום <span>$\langle v,\nabla f(x)\rangle$</span>.</li>
+<li>בינסן כתוב <span>$f:C\to\mathbb{R}^d$</span>; צריך <span>$\mathbb{R}$</span>. בתזכורת על ההיטל כתוב <span>$C\subseteq\mathbb{R}$</span>; צריך <span>$\mathbb{R}^d$</span>.</li>
+<li>בלמה על המינימום כתוב <span>$C(\mathbb{R}^d)$</span>; כדי לדבר על <span>$\nabla f$</span> צריך <span>$C^1(\mathbb{R}^d)$</span>.</li>
+<li>שוב כתוב complex combination במקום convex combination (צירוף קמור).</li>
+<li>בהשערת רימן ובמודל הצעצוע כתוב <span>$o(\cdot)$</span>; כתבתי <span>$O(\cdot)$</span>, שהוא הניסוח המקובל. עם polylog לא מוגדר זה לא משנה.</li>
+</ul></li>
+<li><b>מה הוספתי:</b> הוכחת אי־שוויון ינסן, הוכחת הקיום של תת־גרדיאנט (שתיהן הושארו כתרגיל), ההוכחות לדוגמאות, הדוגמאות של <span>$|x|$</span> ושל הרגרסיה במספרים, והאיורים. התוספות מסומנות ״שלי״.</li>
+<li><b>תרגיל 6:</b> שלוש שאלות, הגשה עד 28.11. כולן על היטלים, וזה מתאים להודעה במודל שהנושא יתורגל בתרגיל במקום בתרגול שבוטל.</li>
+</ul>
+<footer>מקורות: מודל הקורס 67865 (Homework 6, הודעות הקורס) וסיכום הסטודנט להרצאה 6 (mathematical-tools.pages.dev). הסיכום, התיקונים והתוספות המסומנות ״שלי״ נכתבו בעזרת Claude.</footer>
+</main>
+<script>
+{
+const D=2,O=1;
+const rows=[
+["1(a)",[D,O,0,0,O]],["1(b)",[0,0,0,0,D]],
+["2(a)",[O,0,D,O,0]],["2(b)",[0,0,D,0,0]],
+["3(a)",[0,0,0,D,D]],["3(b)",[O,0,0,D,D]]];
+const mark=v=>v===D?'<i class="d" aria-label="מרכזי"></i>':v===O?'<i class="o" aria-label="עזר"></i>':'';
+document.getElementById('w6-mapbody').innerHTML=rows.map((r,i)=>`<tr class="${i&&r[0][0]!==rows[i-1][0][0]?'gap':''}"><th>${r[0]}</th>${r[1].map(v=>`<td>${mark(v)}</td>`).join('')}</tr>`).join('');
+
+const qs=[
+["שאלה 1 — היטל על ישר $L=\\{p+tv:t\\in\\mathbb{R}\\}$",[
+["(a) $y=p+\\frac{\\langle x-p,v\\rangle}{\\|v\\|^2}v$ הוא ההיטל","§ב1, ג3","איזה ערך של $t$ נותן את $y$? לניצבות: להציב את $y$ ב־$\\langle x-y,v\\rangle$ ולפתוח לפי לינאריות. למסקנה: לקחת $z\\in L$ כללי. מה הצורה של $z-y$ (ג3), ומה זה אומר על $\\langle x-y,z-y\\rangle$?"],
+["(b) $P_L((3,2))$ עבור $L=\\{(t,1):t\\in\\mathbb{R}\\}$","סעיף (a), ג3","לזהות $p$ ו־$v$ מתאימים (יש יותר מבחירה אחת) ולהציב בנוסחה. לבדוק מול ציור: הישר אופקי."]]],
+["שאלה 2 — היטל על $C=\\mathbb{R}^d_+$",[
+["(a) $P_C(x)=(\\max\\{x_1,0\\},\\dots,\\max\\{x_d,0\\})$","ג1, ג2, ג4","האילוץ $z_i\\ge0$ נפרד לכל קואורדינטה, ולכן ממזערים כל $(x_i-z_i)^2$ לבד. מה המינימום כש־$x_i\\ge0$, ומה כש־$x_i\\lt0$? דרך אחרת: לבדוק את האפיון (§ב1) ולראות שכל מחובר במכפלה הפנימית אי־חיובי."],
+["(b) $P_C((-2,3,-1))$","סעיף (a)","הצבה ישירה. לבדוק שהתוצאה ב־$C$."]]],
+["שאלה 3 — היטל על הקטע $\\Delta=\\{(t,1-t):0\\le t\\le1\\}$",[
+["(a) $P_\\Delta((1,1))$","ג2, ג3","להציב $x$ ב־$q(t)$, לפתוח ולמצוא את הקודקוד. האם הוא ב־$[0,1]$? לחזור מ־$t$ אל הנקודה. הציור סימטרי, וזו בדיקה טובה."],
+["(b) $P_\\Delta((2,-1))$","ג2, ג3, §ב1 לבדיקה","אותו חישוב. איפה הקודקוד הפעם, ומה עושים כשהוא מחוץ לקטע (ג2)? אפשר לאמת עם האפיון: לחשב את $\\langle x-y,z-y\\rangle$ עבור $z=(t,1-t)$ ולבדוק את הסימן."]]]];
+document.getElementById('w6-qlist').innerHTML=qs.map(([t,items])=>`<h3>${t}</h3>`+items.map(([h,use,hint])=>`<div class="q"><h4>${h}</h4><div class="use">חומר: ${use}</div><p>${hint}</p></div>`).join('')).join('');
 }
 </script>
 </section>
