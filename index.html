@@ -104,7 +104,7 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-
 </head>
 <body>
 <div class="course"><div class="in"><div class="name">כלים מתמטיים במדעי המחשב<small>67865 · סיכומים לקראת הבוחן (15.12)</small></div>
-<nav class="weeks" aria-label="שבועות"><a href="#week-1" data-w="1" aria-current="page">שבוע 1</a><a href="#week-2" data-w="2">שבוע 2</a><a href="#week-3" data-w="3">שבוע 3</a><a href="#week-4" data-w="4">שבוע 4</a><a href="#week-5" data-w="5">שבוע 5</a><a href="#week-6" data-w="6">שבוע 6</a><a href="#week-7" data-w="7">שבוע 7</a><span title="שבוע 8: יתווסף בהמשך">שבוע 8</span></nav></div></div>
+<nav class="weeks" aria-label="שבועות"><a href="#week-1" data-w="1" aria-current="page">שבוע 1</a><a href="#week-2" data-w="2">שבוע 2</a><a href="#week-3" data-w="3">שבוע 3</a><a href="#week-4" data-w="4">שבוע 4</a><a href="#week-5" data-w="5">שבוע 5</a><a href="#week-6" data-w="6">שבוע 6</a><a href="#week-7" data-w="7">שבוע 7</a><a href="#week-8" data-w="8">שבוע 8</a></nav></div></div>
 <section class="week" id="week-1" data-w="1">
 <header class="band top">
 <div class="wrap hero">
@@ -1748,6 +1748,161 @@ const qs=[
 ["(b) $F$ רציפה ו־$F(\\Delta_{m-1})=\\mathrm{conv}(S)$","ג5, §ב3 (הגדרה 3.1)","רציפות: $F$ לינארית. השוויון: להשוות בין ההגדרה של תמונה לבין ההגדרה של הקמור. לשים לב שצירוף קמור שמשתמש רק בחלק מהנקודות הוא עדיין מהצורה הנדרשת; אילו מקדמים נותנים לשאר?"],
 ["(c) תמונה רציפה של קומפקטית היא קומפקטית","ג6, רציפות לפי היינה (שבוע 3, §א4), תרגול 4 §ב1","להתחיל מסדרה $y_n\\in F(K)$, ולא מסדרה ב־$K$. מה אפשר לומר על כל $y_n$ בנפרד? איפה משתמשים בקומפקטיות של $K$, ואיפה ברציפות? למה הגבול נמצא ב־$F(K)$? למסקנה: לחבר עם (a) ו־(b)."]]]];
 document.getElementById('w7-qlist').innerHTML=qs.map(([t,items])=>`<h3>${t}</h3>`+items.map(([h,use,hint])=>`<div class="q"><h4>${h}</h4><div class="use">חומר: ${use}</div><p>${hint}</p></div>`).join('')).join('');
+}
+</script>
+</section>
+<section class="week" id="week-8" data-w="8" hidden>
+<header class="band top">
+<div class="wrap hero">
+<div>
+<h1>כלים מתמטיים במדעי המחשב — סיכום שבוע 8</h1>
+<p class="lede">כל החומר של השבוע השמיני: תרגול 8 (בעיות אופטימיזציה, הנגזרת כהעתקה לינארית, הגרדיאנט ותנאי מסדר ראשון), בלי להשמיט דבר מהחומר הכתוב, ועוד מפה שמראה איזה חומר צריך לכל סעיף בתרגיל 8.</p>
+<div class="facts">
+<div class="fact"><b>מה מהשבוע הזה נכנס לבוחן</b>לפי הודעת המתרגל (9.12) <strong>לא תופיע בבוחן שאלה על קמירות</strong>, ושאר הנושאים כן רלוונטיים. <strong>§א2 (גזירוּת, נגזרות כיווניות וגרדיאנט) חשוב לבוחן</strong>: הוא מסדר מחדש את החומר של שאלות 2 ו־3 בתרגיל 5. גם §א3 ושאלות 1 ו־2 בתרגיל 8 הן תרגול קצר וטוב. החלקים על קמירות מסומנים <span class="qz">קמירות: לא בבוחן</span>. החלוקה היא פרשנות שלי להודעה.</div>
+<div class="fact"><b>מה תרגיל 8 באמת צריך</b>הקשר בין <strong>נגזרת לאורך ישר</strong> לבין הדיפרנציאל (§א2), ומשפטי המינימום של <strong>משתנה אחד</strong> (§ב). שאלה 3 צריכה גם <a href="#w6-func">פונקציות קמורות משבוע 6</a>.</div>
+<div class="fact"><b>תאריכים</b>תרגיל 8 נפתח ב־3.12, ההגשה <strong>עד 19.12</strong> (אחרי חנוכה). הבוחן: יום שלישי 15.12, בתחילת השיעור. לא מצאתי סיכום להרצאה 8, ולכן השבוע הזה מבוסס על התרגול בלבד.</div>
+</div>
+</div>
+<div class="mapbox" id="w8-map">
+<h2>מפת התרגיל: סעיף ← חומר</h2>
+<p>עמודות = נושאי השבוע (מספרים לפי הסעיפים למטה).</p>
+<div class="scroll">
+<table class="map">
+<thead><tr><th></th><th title="הגדרת מינימום מקומי וגלובלי">מינימום<br>§א1</th><th title="הקשר בין הדיפרנציאל לנגזרת כיוונית">כיוונית<br>§א2</th><th title="הגרדיאנט כווקטור שמייצג את הדיפרנציאל">גרדיאנט<br>§א2</th><th title="תנאים הכרחיים למינימום במשתנה אחד">משתנה אחד<br>ב1–ב2</th><th title="לפלסיאן ונגזרות שניות">לפלסיאן<br>ב3</th><th title="פונקציות קמורות ומינימום גלובלי">קמירות<br>§א1, ב4</th></tr></thead>
+<tbody id="w8-mapbody"></tbody>
+</table>
+</div>
+<div class="legend"><span><i class="d"></i>כלי מרכזי</span><span><i class="o"></i>כלי עזר</span></div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="ניווט שבוע 8">
+<div class="scroll">
+<a href="#w8-rec8">א. תרגול 8</a><a href="#w8-prob">א1. בעיית האופטימיזציה</a><a href="#w8-diff">א2. הדיפרנציאל</a><a href="#w8-ex">דוגמה נגדית</a><a href="#w8-grad">הגרדיאנט</a><a href="#w8-c1">C¹</a><a href="#w8-table">טבלת השוואה</a><a href="#w8-first">א3. תנאי מסדר ראשון</a><a href="#w8-tools">ב. כלים משלימים</a><a href="#w8-guide">ג. מדריך לתרגיל</a><a href="#w8-notes">ד. הערות על המקורות</a>
+</div>
+</nav>
+
+<main>
+
+<h2 id="w8-rec8">א. תרגול 8 — קמירות, דיפרנציאלים ותנאי אופטימליות</h2>
+<p class="src">מקור: Recitation: Convexity, Differentials, and First-Order Optimality (מודל)</p>
+<p>בכל התרגול <span>$\langle u,v\rangle=\sum_iu_iv_i$</span> היא המכפלה הפנימית הסטנדרטית ו־<span>$\|u\|=\sqrt{\langle u,u\rangle}$</span>.</p>
+
+<h3 id="w8-prob">§א1. בעיית האופטימיזציה: קודם הגדרות</h3>
+<div class="box"><span class="k">הגדרה 1.1 (קבוצה מותרת ופונקציית מטרה).</span> <em>בעיית אופטימיזציה</em> מורכבת מקבוצה לא ריקה <span>$C\subseteq\mathbb{R}^d$</span> ומפונקציה <span>$f:C\to\mathbb{R}$</span>. מחפשים נקודה שבה <span>$f$</span> מקבלת את הערך הקטן ביותר. <span>$C$</span> היא <em>הקבוצה המותרת</em> (feasible set), איבריה הם <em>נקודות מותרות</em>, ו־<span>$f$</span> היא <em>פונקציית המטרה</em>. אם <span>$C=\mathbb{R}^d$</span> הבעיה <em>בלי אילוצים</em>; אחרת היא <em>עם אילוצים</em>.</div>
+<div class="box"><span class="k">הגדרה 1.2 (מינימום גלובלי וערך המינימום).</span> <span>$x^*\in C$</span> היא <em>נקודת מינימום גלובלי של <span>$f$</span> על <span>$C$</span></em> אם $$\boxed{\forall z\in C:\quad f(x^*)\le f(z).}$$ אם יש נקודה כזו, המספר <span>$f(x^*)$</span> הוא <em>ערך המינימום</em>, <span>$\min_{x\in C}f(x)$</span>. <strong>הנקודה</strong> <span>$x^*$</span> ו<strong>המספר</strong> <span>$f(x^*)$</span> הם שני דברים שונים.</div>
+<div class="box"><span class="k">הגדרה 1.3 (המשמעות של argmin).</span> זו <em>קבוצת כל נקודות המינימום הגלובלי</em>: $$\boxed{\operatorname*{arg\,min}_{x\in C}f(x)=\{x^*\in C:\ f(x^*)\le f(z)\ \ \forall z\in C\}.}$$ זו קבוצה של <strong>נקודות</strong>, לא ערך המינימום. היא יכולה להכיל נקודה אחת, כמה נקודות, או להיות ריקה אם המינימום לא מתקבל.</div>
+<div class="box"><span class="k">הגדרה 1.4 (מינימום מקומי, ביחס לקבוצה המותרת).</span> <span>$x^*\in C$</span> היא <em>נקודת מינימום מקומי של <span>$f$</span> על <span>$C$</span></em> אם יש רדיוס <span>$r\gt0$</span> כך ש־ $$\boxed{\forall z\in C,\ \|z-x^*\|\lt r:\quad f(x^*)\le f(z).}$$ כלומר משווים את <span>$x^*$</span> רק ל<em>נקודות מותרות קרובות</em>. מינימום גלובלי הוא תמיד מקומי; ההפך לא נכון באופן כללי. בנקודת שפה של <span>$C$</span>, הסביבה היא <em>ביחס ל־<span>$C$</span></em>.</div>
+<div class="box"><span class="k">דוגמה 1.5 (שלוש הבחנות שכדאי לזכור).</span>
+<ol><li><strong>נקודה לעומת ערך:</strong> <span>$f(x)=(x-1)^2$</span> על <span>$C=[0,2]$</span>. <span>$\operatorname{arg\,min}f=\{1\}$</span>, אבל <span>$\min f=0$</span>.</li>
+<li><strong>אינפימום בלי מינימום:</strong> <span>$f(x)=x$</span> על <span>$C=(0,1)$</span>. האינפימום הוא 0 אבל הוא לא מתקבל, ולכן <span>$\operatorname{arg\,min}f=\emptyset$</span>.</li>
+<li><strong>מקומי לעומת גלובלי:</strong> <span>$g(x)=\min\{(x+1)^2+1,\,(x-1)^2\}$</span> על <span>$\mathbb{R}$</span>. יש לה מינימום מקומי ב־<span>$-1$</span> (ערך 1), אבל המינימום הגלובלי הוא ב־1 (ערך 0).</li></ol>
+קמירות היא מה שמונע את התופעה השלישית.</div>
+<figure class="fig2">
+<svg viewBox="0 0 300 215" role="img" aria-label="הגרף של g עם מינימום מקומי במינוס 1 ומינימום גלובלי ב־1">
+<line class="ax" x1="20" y1="180" x2="290" y2="180"/><line class="ax" x1="150" y1="205" x2="150" y2="25"/>
+<path class="c1" d="M40 58 Q88.75 175 137.5 101.9"/><path class="c1" d="M137.5 101.9 Q208.75 280 280 52"/>
+<circle class="limo" cx="100" cy="130" r="5"/><circle class="limf" cx="200" cy="180" r="5"/>
+<text class="tk" x="66" y="150">מקומי</text><text class="tk" x="183" y="200">גלובלי</text><text class="tk ttl" x="262" y="48">g</text>
+</svg>
+<figcaption>איור 1: <span>$g$</span> מדוגמה 1.5. העיגול החלול הוא מינימום מקומי בלבד, והמלא הוא המינימום הגלובלי.</figcaption>
+</figure>
+<div class="box mine"><span class="k">הקשר לקומפקטיות (שלי).</span> בדוגמה 2 הקבוצה <span>$(0,1)$</span> לא סגורה. אם <span>$C$</span> לא ריקה <strong>וקומפקטית</strong> ו־<span>$f$</span> רציפה, המינימום תמיד מתקבל (<a href="#w3-evt">משפט ויירשטראס, שבוע 3</a>), ולכן <span>$\operatorname{arg\,min}$</span> לא ריקה.</div>
+<div class="box"><span class="k">הגדרה 1.6 (קבוצה קמורה ופונקציה קמורה).</span> <span class="qz">קמירות: לא בבוחן</span> <span>$C\subseteq\mathbb{R}^d$</span> קמורה אם <span>$(1-t)x+ty\in C$</span> לכל <span>$x,y\in C$</span> ו־<span>$t\in[0,1]$</span>. פונקציה <span>$f:C\to\mathbb{R}$</span> על קבוצה קמורה היא קמורה אם $$f((1-t)x+ty)\le(1-t)f(x)+tf(y)\qquad(x,y\in C,\ 0\le t\le1).$$ היא <em>קמורה ממש</em> (strictly convex) אם אי־השוויון חזק כש־<span>$x\neq y$</span> ו־<span>$0\lt t\lt1$</span>.</div>
+<div class="box thm"><span class="k">משפט 1.7 (מינימום מקומי הופך לגלובלי).</span> <span class="qz">קמירות: לא בבוחן</span> אם <span>$C\subseteq\mathbb{R}^d$</span> קמורה ו־<span>$f:C\to\mathbb{R}$</span> קמורה, אז כל מינימום מקומי של <span>$f$</span> על <span>$C$</span> הוא מינימום גלובלי.</div>
+<div class="proof"><span class="k">הוכחה.</span> יהי <span>$x^*$</span> מינימום מקומי עם רדיוס <span>$r\gt0$</span>. נניח בשלילה שיש <span>$y\in C$</span> עם <span>$f(y)\lt f(x^*)$</span>, ונגדיר <span>$x_t=(1-t)x^*+ty$</span> עבור <span>$0\lt t\lt1$</span>. <span>$C$</span> קמורה, ולכן <span>$x_t$</span> מותרת. <span>$f$</span> קמורה, ולכן $$f(x_t)\le(1-t)f(x^*)+tf(y)\lt f(x^*).$$ אבל <span>$\|x_t-x^*\|=t\|y-x^*\|$</span>, וזה קטן מ־<span>$r$</span> כאשר $$0\lt t\lt\min\Big\{1,\frac{r}{\|y-x^*\|}\Big\}.$$ קיבלנו נקודות קרובות כרצוננו ל־<span>$x^*$</span> עם ערך קטן יותר, בסתירה למינימום מקומי. <span>$\square$</span></div>
+<div class="box"><span class="k">הערה 1.8.</span> קמירות ה<em>קבוצה</em> משאירה את הקטע בתוך הקבוצה המותרת. קמירות ה<em>פונקציה</em> מכריחה ירידה לאורכו. אי אפשר פשוט לוותר על אחת מהן.</div>
+<div class="box mine"><span class="k">דוגמאות ותוספת (שלי).</span> <strong>בלי קמירות הקבוצה:</strong> <span>$f(x)=x$</span> על <span>$C=[0,1]\cup[2,3]$</span>. ב־2 יש מינימום מקומי, אבל הגלובלי ב־0. <strong>בלי קמירות הפונקציה:</strong> <span>$g$</span> מדוגמה 1.5. <strong>קמורה ממש ⇒ לכל היותר נקודת מינימום אחת:</strong> אם <span>$x\neq y$</span> שתיהן עם ערך המינימום <span>$m$</span>, אז <span>$f\big(\frac{x+y}2\big)\lt\frac{m+m}{2}=m$</span>, סתירה.</div>
+
+<h3 id="w8-diff">§א2. נגזרות: קודם העתקה לינארית, אחר כך גרדיאנט</h3>
+<div class="box"><span class="k">הגדרה 2.1 (הנגזרת השלמה כהעתקה לינארית).</span> תהי <span>$U\subseteq\mathbb{R}^d$</span> <em>פתוחה</em>, <span>$f:U\to\mathbb{R}$</span> ו־<span>$x\in U$</span>. <span>$f$</span> <em>גזירה ב־<span>$x$</span></em> אם יש <em>העתקה לינארית</em> <span>$Df(x):\mathbb{R}^d\to\mathbb{R}$</span> כך שלכל <span>$h\in\mathbb{R}^d$</span> קטן מספיק: $$\boxed{f(x+h)=f(x)+Df(x)[h]+r_x(h),\qquad\lim_{h\to0}\frac{|r_x(h)|}{\|h\|}=0.}\tag{1}$$ <span>$Df(x)$</span> היא <em>הנגזרת השלמה</em> (total derivative), או <em>הדיפרנציאל</em>. היא מקבלת הזזה <span>$h$</span> ומחזירה את השינוי מסדר ראשון ב־<span>$f$</span>. עבור פונקציה עם ערכים מספריים המטריצה שלה היא וקטור שורה <span>$1\times d$</span>.</div>
+<div class="box thm"><span class="k">ההעתקה יחידה.</span> אם <span>$L$</span> ו־<span>$L'$</span> מקיימות שתיהן את (1), מציבים <span>$h=tv$</span>, מחלקים ב־<span>$t$</span> ומשאיפים <span>$t\to0$</span>. מקבלים <span>$L[v]=L'[v]$</span> לכל <span>$v$</span>.</div>
+<div class="box mine"><span class="k">הפירוט (שלי).</span> מחסרים את שני הפיתוחים עם <span>$h=tv$</span>, <span>$v\neq0$</span>: $$t\big(L[v]-L'[v]\big)=r'(tv)-r(tv)\quad\Rightarrow\quad|L[v]-L'[v]|\le\|v\|\cdot\frac{|r'(tv)|+|r(tv)|}{\|tv\|}\xrightarrow[t\to0]{}0.$$ צד שמאל לא תלוי ב־<span>$t$</span>, ולכן הוא 0.</div>
+<div class="box"><span class="k">הגדרה 2.2 (נגזרת כיוונית).</span> עבור <span>$v\in\mathbb{R}^d$</span>, כשהגבול קיים: $$\partial_vf(x)=\lim_{t\to0}\frac{f(x+tv)-f(x)}{t}.$$ הנגזרת החלקית <span>$\partial_if(x)$</span> היא הנגזרת הכיוונית לאורך וקטור הבסיס <span>$e_i$</span>.</div>
+<div class="box thm" id="w8-dir"><span class="k">טענה 2.3 (הנגזרת השלמה קובעת כל נגזרת כיוונית).</span> אם <span>$f$</span> גזירה ב־<span>$x$</span>, אז כל <span>$\partial_vf(x)$</span> קיימת, ו־ $$\boxed{\forall v\in\mathbb{R}^d:\quad\partial_vf(x)=Df(x)[v].}$$</div>
+<div class="proof"><span class="k">הוכחה.</span> עבור <span>$v=0$</span> שני הצדדים 0. אם <span>$v\neq0$</span>, מציבים <span>$h=tv$</span> ב־(1). מלינאריות <span>$Df(x)[tv]=t\,Df(x)[v]$</span>, ולכן $$\frac{f(x+tv)-f(x)}{t}=Df(x)[v]+\frac{r_x(tv)}{t}.$$ והשארית נעלמת: עבור <span>$t\neq0$</span>, $$\Big|\frac{r_x(tv)}{t}\Big|=\|v\|\,\frac{|r_x(tv)|}{\|tv\|}\xrightarrow[t\to0]{}0.$$ לוקחים גבול ומקבלים את הטענה. <span>$\square$</span></div>
+<div class="box"><span class="k">הערה 2.4 (הכיוון הלוגי של טענה 2.3).</span> <em>אם הנגזרת השלמה קיימת</em>, אז כל נגזרת כיוונית קיימת, והשתיים <em>חייבות</em> להסכים. לא ייתכן ששתיהן קיימות ושונות. ההפך לא נכון: גם אם כל הנגזרות הכיווניות ידועות, ייתכן שאין נגזרת שלמה. במקרה כזה הביטוי <span>$Df(x)[v]$</span> פשוט <em>לא מוגדר</em>.</div>
+<div class="box" id="w8-ex"><span class="k">דוגמה 2.5 (כל הנגזרות הכיווניות קיימות, אבל אין נגזרת שלמה).</span> $$f(s,t)=\begin{cases}\dfrac{s^3}{s^2+t^2}&(s,t)\neq(0,0),\\0&(s,t)=(0,0).\end{cases}$$</div>
+<div class="proof"><span class="k">פתרון.</span> לכל כיוון <span>$v=(a,b)\neq0$</span>, בהצבה ישירה: $$\partial_vf(0,0)=\lim_{\lambda\to0}\frac{f(\lambda a,\lambda b)-f(0,0)}{\lambda}=\lim_{\lambda\to0}\frac{\lambda^3a^3}{\lambda(\lambda^2a^2+\lambda^2b^2)}=\frac{a^3}{a^2+b^2}.$$ בכיוון <span>$v=0$</span> הנגזרת 0. בפרט $$\partial_{e_1}f(0,0)=1,\qquad\partial_{e_2}f(0,0)=0,\qquad\partial_{e_1+e_2}f(0,0)=\tfrac12.$$ אם <span>$Df(0,0)$</span> הייתה קיימת, טענה 2.3 ולינאריות היו מכריחות $$\partial_{e_1+e_2}f(0,0)=Df(0,0)[e_1]+Df(0,0)[e_2]=1+0=1,$$ בסתירה ל־<span>$\frac12$</span>. לכן <span>$f$</span> <strong>לא גזירה בראשית</strong>, אף על פי שכל הנגזרות הכיווניות קיימות שם. למעשה <span>$v\mapsto\partial_vf(0,0)$</span> רציפה (הערך המוחלט שלה לכל היותר <span>$\|v\|$</span>), אבל <em>לא לינארית</em>. רציפות לבדה לא מחליפה לינאריות. <span>$\square$</span></div>
+<div class="box mine"><span class="k">אותה מסקנה דרך השארית (שלי).</span> אם <span>$f$</span> הייתה גזירה, <span>$Df(0,0)$</span> הייתה נקבעת לפי הנגזרות החלקיות: <span>$Df(0,0)[(s,t)]=s$</span>. השארית היא $$r(s,t)=\frac{s^3}{s^2+t^2}-s=\frac{-st^2}{s^2+t^2}.$$ על האלכסון <span>$s=t$</span>: $$\frac{|r(s,s)|}{\|(s,s)\|}=\frac{|s|/2}{\sqrt2\,|s|}=\frac{1}{2\sqrt2}\not\to0.$$ <strong>זו השיטה הכללית להפריך גזירוּת:</strong> הנגזרות החלקיות קובעות את המועמד היחיד, ומספיק מסלול אחד שבו השארית לא קטנה מספיק. שימו לב ש־<span>$f$</span> כאן <strong>רציפה</strong> (<span>$|f(s,t)|\le|s|$</span>), ולכן אי אפשר להשתמש בנימוק ״לא רציפה ולכן לא גזירה״ כמו ב<a href="#w5-diff">תרגיל 1.3 משבוע 5</a>.</div>
+
+<h4 id="w8-grad">הגרדיאנט</h4>
+<div class="box thm"><span class="k">טענה 2.6 (דואליות אוקלידית והגרדיאנט).</span> לכל העתקה לינארית <span>$L:\mathbb{R}^d\to\mathbb{R}$</span> יש וקטור <em>יחיד</em> <span>$g\in\mathbb{R}^d$</span> כך ש־ $$\boxed{\forall h\in\mathbb{R}^d:\quad L(h)=\langle g,h\rangle.}$$ לכן, עבור <span>$f$</span> גזירה, <em>מגדירים</em> את הגרדיאנט לפי הזהות $$\boxed{Df(x)[h]=\langle\nabla f(x),h\rangle,\qquad\nabla f(x)=(\partial_1f(x),\dots,\partial_df(x)).}$$</div>
+<div class="proof"><span class="k">הוכחה.</span> נגדיר <span>$g_i=L(e_i)$</span>. כותבים <span>$h=\sum_{i=1}^dh_ie_i$</span> ומשתמשים בלינאריות: $$L(h)=\sum_{i=1}^dh_iL(e_i)=\sum_{i=1}^dg_ih_i=\langle g,h\rangle.$$ אם וקטור אחר מייצג את <span>$L$</span>, הצבה של כל <span>$e_i$</span> נותנת את אותן קואורדינטות. עבור <span>$L=Df(x)$</span>, טענה 2.3 נותנת <span>$g_i=Df(x)[e_i]=\partial_if(x)$</span>. <span>$\square$</span></div>
+<div class="box"><span class="k">הערה 2.7 (שני הייצוגים אינם שתי נגזרות שונות).</span> <span>$Df(x)$</span> היא <em>העתקה</em> מווקטורים למספרים. <span>$\nabla f(x)$</span> הוא <em>הווקטור המייצג</em> אותה, אחרי שבחרנו את המכפלה הפנימית הסטנדרטית. כש־<span>$f$</span> גזירה ב־<span>$x$</span>: $$\partial_vf(x)=Df(x)[v]=\langle\nabla f(x),v\rangle.$$</div>
+<div class="box mine"><span class="k">דוגמה מספרית (שלי).</span> <span>$f(x,y)=x^2y$</span> בנקודה <span>$(1,2)$</span> ובכיוון <span>$v=(3,4)$</span>. <span>$\nabla f=(2xy,\,x^2)$</span>, ולכן <span>$\nabla f(1,2)=(4,1)$</span> ו־ $$\partial_vf(1,2)=\langle(4,1),(3,4)\rangle=16.$$ בדיקה לאורך הישר: <span>$g(t)=f(1+3t,\,2+4t)=(1+3t)^2(2+4t)$</span>, ו־<span>$g'(0)=6\cdot2+4=16$</span>.</div>
+<div class="box thm"><span class="k">טענה 2.8 (רציפות ביחס לכיוון).</span> נקבע <span>$x$</span> שבה <span>$f$</span> גזירה. אז <span>$v\mapsto Df(x)[v]=\partial_vf(x)$</span> היא העתקה לינארית <em>רציפה</em>, ואפילו ליפשיץ: לכל <span>$v,w\in\mathbb{R}^d$</span>, $$|\partial_vf(x)-\partial_wf(x)|=|\langle\nabla f(x),v-w\rangle|\le\|\nabla f(x)\|\,\|v-w\|.$$</div>
+<p>זה נובע מקושי–שוורץ. הרציפות היא <em>בכיוון <span>$v$</span></em>, כשנקודת הבסיס <span>$x$</span> קבועה. בממד סופי כל העתקה לינארית למספרים רציפה; הדואליות האוקלידית נותנת גם את החסם המפורש.</p>
+
+<h4 id="w8-c1">גזירוּת ברציפות</h4>
+<div class="box"><span class="k">הגדרה 2.9 (<span>$C^1$</span>).</span> תהי <span>$U\subseteq\mathbb{R}^d$</span> פתוחה. <span>$f:U\to\mathbb{R}$</span> <em>גזירה ברציפות</em>, <span>$f\in C^1(U)$</span>, אם היא גזירה בכל <span>$x\in U$</span> וההעתקה <span>$x\mapsto\nabla f(x)$</span> רציפה. לפי הדואליות זה שקול לרציפות של <span>$x\mapsto Df(x)$</span> כהעתקה אל המרחב הדואלי <span>$(\mathbb{R}^d)^*$</span>, שהוא מממד סופי. עבור פונקציה שגזירה בכל <span>$U$</span>, זה שקול גם לרציפות של כל נגזרת חלקית <span>$x\mapsto\partial_if(x)$</span>.</div>
+<div class="box mine"><span class="k">איך זה מסתדר עם ההגדרה משבוע 5 (שלי).</span> ב<a href="#w5-hess">תרגול 5</a> <span>$C^1$</span> הוגדר כך: כל הנגזרות החלקיות קיימות ורציפות, <em>בלי</em> לדרוש גזירוּת. כאן דורשים גם גזירוּת. ההגדרות שקולות, כי נגזרות חלקיות רציפות <strong>גוררות</strong> גזירוּת (<a href="#w5-lin">קירוב לינארי, שבוע 5</a>). לכן כדי להוכיח <span>$f\in C^1$</span> מספיק לבדוק את הנגזרות החלקיות.</div>
+<div class="box"><span class="k">הערה 2.10 (שתי טענות רציפות שונות: <span>$v$</span> לעומת <span>$x$</span>).</span> טענה 2.3 צריכה גזירוּת רק <em>בנקודה עצמה</em>, לא <span>$C^1$</span>. גזירוּת בנקודה אחת מבטיחה רציפות של <span>$v\mapsto\partial_vf(x)$</span> (טענה 2.8), אבל <em>לא</em> מבטיחה רציפות של <span>$x\mapsto Df(x)$</span>. זו הדרישה הנוספת של <span>$C^1$</span>. בפרט, אם <span>$f\in C^1(U)$</span>, <span>$x_n\to x$</span> ו־<span>$v_n\to v$</span>, אז $$|\partial_{v_n}f(x_n)-\partial_vf(x)|\le\|\nabla f(x_n)-\nabla f(x)\|\,\|v_n\|+\|\nabla f(x)\|\,\|v_n-v\|\to0$$ (הסדרה <span>$v_n$</span> חסומה). לכן עבור פונקציות <span>$C^1$</span> הנגזרת הכיוונית רציפה <em>בנקודה ובכיוון יחד</em>. זו מסקנה חזקה יותר מטענה 2.3.</div>
+<div class="box mine"><span class="k">מאיפה אי־השוויון (שלי).</span> מוסיפים ומחסרים <span>$\langle\nabla f(x),v_n\rangle$</span>: $$\langle\nabla f(x_n),v_n\rangle-\langle\nabla f(x),v\rangle=\langle\nabla f(x_n)-\nabla f(x),\,v_n\rangle+\langle\nabla f(x),\,v_n-v\rangle,$$ ואז אי־שוויון המשולש וקושי–שוורץ. אותו טריק של ״להוסיף ולחסר״ מופיע בכל פעם ששני גורמים משתנים יחד.</div>
+<h4 id="w8-table">טבלת השוואה: מה גורר מה (שלי)</h4>
+<p>כל הפונקציות מוגדרות כ־0 בראשית, והבדיקה היא <strong>בראשית</strong>. הטבלה מרכזת את הדוגמאות הנגדיות מהקורס ועוד כמה.</p>
+<div class="scroll"><table class="data">
+<thead><tr><th>הפונקציה</th><th>רציפה</th><th>חלקיות קיימות</th><th>כל הכיווניות קיימות</th><th>גזירה</th><th>נגזרת רציפה</th></tr></thead>
+<tbody>
+<tr><td><span>$\frac{xy}{x^2+y^2}$</span></td><td>לא</td><td>כן</td><td>לא</td><td>לא</td><td>לא</td></tr>
+<tr><td><span>$\sqrt{x^2+y^2}$</span></td><td>כן</td><td>לא</td><td>לא</td><td>לא</td><td>לא</td></tr>
+<tr><td><span>$\frac{x^3}{x^2+y^2}$</span></td><td>כן</td><td>כן</td><td>כן</td><td>לא</td><td>לא</td></tr>
+<tr><td><span>$x^2\sin\frac1x$</span> (משתנה אחד)</td><td>כן</td><td>כן</td><td>כן</td><td>כן</td><td>לא</td></tr>
+<tr><td><span>$\frac{x^2y^2}{x^2+y^2}$</span></td><td>כן</td><td>כן</td><td>כן</td><td>כן</td><td>כן</td></tr>
+</tbody></table></div>
+<div class="box mine"><span class="k">למה (שלי).</span> <strong>שורה 1:</strong> על האלכסון הערך הוא <span>$\frac12$</span>, ובכיוון <span>$(1,1)$</span> המנה היא <span>$\frac{1}{2t}$</span>, בלי גבול. <strong>שורה 2:</strong> לאורך כל כיוון <span>$v\neq0$</span> המנה היא <span>$\frac{|t|\,\|v\|}{t}$</span>, והגבולות משני הצדדים שונים. <strong>שורה 3:</strong> דוגמה 2.5. <strong>שורה 4:</strong> <span>$\big|\frac{f(t)}{t}\big|\le|t|\to0$</span>, אז <span>$f'(0)=0$</span>; אבל <span>$f'(x)=2x\sin\frac1x-\cos\frac1x$</span> בלי גבול ב־0. <strong>שורה 5:</strong> <span>$0\le f\le x^2+y^2$</span> נותן גזירוּת, והנגזרת החלקית <span>$\frac{2xy^4}{(x^2+y^2)^2}$</span> חסומה על ידי <span>$2|x|$</span> (ובאופן סימטרי השנייה), ולכן שואפת ל־0.</div>
+
+<h3 id="w8-first">§א3. תנאי מסדר ראשון לאופטימליות</h3>
+<div class="box thm"><span class="k">משפט 3.1 (תנאי הכרחי מסדר ראשון במינימום מקומי).</span> תהי <span>$U\subseteq\mathbb{R}^d$</span> פתוחה ו־<span>$f:U\to\mathbb{R}$</span>. אם <span>$x^*\in U$</span> מינימום מקומי של <span>$f$</span> על <span>$U$</span>, ו־<span>$f$</span> גזירה ב־<span>$x^*$</span>, אז $$\forall v\in\mathbb{R}^d:\ \ \partial_vf(x^*)=Df(x^*)[v]=0,\qquad\text{ולכן}\qquad\boxed{\nabla f(x^*)=0.}$$</div>
+<div class="box"><span class="k">הערה 3.2 (ההוכחה היא תרגיל).</span> הטיעון הוא התנאי ההכרחי מסדר ראשון של משתנה אחד, שמופעל על הפונקציות <span>$t\mapsto f(x^*+tv)$</span>. ההוכחה המלאה היא <strong>שאלה 1 בתרגיל 8</strong>. לשים לב שהפתיחוּת של התחום חשובה: במינימום על השפה הגרדיאנט לא חייב להתאפס.</div>
+<div class="box mine"><span class="k">דוגמה למינימום על השפה (שלי).</span> <span>$f(x)=x$</span> על <span>$[0,1]$</span>. המינימום ב־0, אבל הנגזרת היא 1. הסיבה: מ־0 אפשר לזוז רק ימינה, ולכן אין מידע מהצד השמאלי.</div>
+<div class="box warn"><span class="k">הכיוון של המשפט.</span> המשפט אומר: מינימום ⇒ גרדיאנט אפס. הוא <strong>לא</strong> אומר שכל נקודה עם גרדיאנט אפס היא מינימום. עם קמירות גם הכיוון ההפוך נכון (<a href="#w6-opt">שבוע 6, §א7</a>). בלי קמירות צריך לבדוק בדרך אחרת.</div>
+
+<h2 id="w8-tools">ב. כלים משלימים שתרגיל 8 מניח</h2>
+<p>כולם תוספות שלי. ב1–ב2 הם משפטים מאינפי 1 שהתרגיל מצטט.</p>
+<div class="box mine"><span class="k">ב1. תנאי מסדר ראשון במשתנה אחד (פרמה).</span> אם <span>$g$</span> מוגדרת בסביבה של 0, גזירה ב־0, ויש לה שם מינימום מקומי, אז <span>$g'(0)=0$</span>. <strong>למה:</strong> עבור <span>$t$</span> קטן <span>$g(t)-g(0)\ge0$</span>. לכן המנה <span>$\frac{g(t)-g(0)}{t}$</span> אי־שלילית כש־<span>$t\gt0$</span> ואי־חיובית כש־<span>$t\lt0$</span>. הגבול הוא אותו גבול משני הצדדים, ולכן הוא 0.</div>
+<div class="box mine"><span class="k">ב2. תנאי מסדר שני במשתנה אחד.</span> אם <span>$g\in C^2$</span> בסביבה של 0 ויש לה שם מינימום מקומי, אז <span>$g''(0)\ge0$</span>. <strong>למה:</strong> <span>$g'(0)=0$</span>, ולפי טיילור יש <span>$\theta_t$</span> בין 0 ל־<span>$t$</span> עם $$0\le g(t)-g(0)=\tfrac12t^2g''(\theta_t).$$ מחלקים ב־<span>$\frac12t^2$</span> ומשאיפים <span>$t\to0$</span>; <span>$g''$</span> רציפה, ולכן <span>$g''(0)\ge0$</span>. <strong>זהירות:</strong> התוצאה היא <span>$\ge0$</span> ולא <span>$\gt0$</span>. ל־<span>$t^4$</span> יש מינימום ב־0 עם <span>$g''(0)=0$</span>.</div>
+<div class="box mine"><span class="k">ב3. הלפלסיאן.</span> <span>$\Delta h=\frac{\partial^2h}{\partial x^2}+\frac{\partial^2h}{\partial y^2}$</span> הוא סכום הנגזרות השניות לאורך הצירים, כלומר <strong>העקבה של <a href="#w5-hess">ההסיאן</a></strong>: <span>$\Delta h=\operatorname{tr}(\nabla^2h)$</span>. הנגזרות המעורבות לא משתתפות בו. הוא <strong>מספר</strong> בכל נקודה, בשונה מהגרדיאנט שהוא וקטור. דוגמה: עבור <span>$h(x,y)=x^3y$</span> מקבלים <span>$\Delta h=6xy+0=6xy$</span>.</div>
+<div class="box mine"><span class="k">ב4. איך מראים קמירות בלי לחשב הסיאן.</span> <span class="qz">קמירות: לא בבוחן</span> מפרקים לחלקים: (1) הרכבה של פונקציה קמורה עם העתקה אפינית היא קמורה (שאלה 1(b) בתרגיל 5); (2) סכום של פונקציות קמורות קמור (<a href="#w6-func">שבוע 6, §א4</a>). אחר כך, אם <span>$\nabla f(x^*)=0$</span> ו־<span>$f$</span> קמורה, <span>$x^*$</span> מינימום <strong>גלובלי</strong>.</div>
+
+<h2 id="w8-guide">ג. מדריך לתרגיל 8 — מה צריך לכל סעיף</h2>
+<p>לכל סעיף: איזה חומר צריך, ורמז קצר. בלי פתרונות מלאים, כדי שיהיה אפשר לפתור לבד. לקראת הבוחן להתמקד בשאלות 1 ו־2.</p>
+<div id="w8-qlist"></div>
+<div class="box warn"><span class="k">נקודות שקל לפספס.</span> (1) ב־1(a) לתרגם את הרדיוס <span>$r$</span> מ־<span>$\mathbb{R}^d$</span> לתנאי על <span>$t$</span>, ולטפל ב־<span>$v=0$</span>. (2) ב־1(b) יש <strong>שתי</strong> שאלות: למה <span>$g'(0)=0$</span>, ולמה <span>$g'(0)=Df(a)[v]$</span>. (3) <span>$f$</span> נתונה <strong>גזירה</strong>, לא <span>$C^1$</span>; טענה 2.3 צריכה רק גזירוּת. (4) ב־2(a) מבקשים גם את הערכים <strong>במינימום</strong>. (5) ב־2(b) התוצאה היא <span>$\ge0$</span>, לא <span>$\gt0$</span>. (6) ב־3(b) מבקשים שלושה דברים: גרדיאנט, נקודה וערך, ולנמק למה המינימום <strong>גלובלי</strong>.</div>
+
+<h2 id="w8-notes">ד. הערות על המקורות</h2>
+<ul>
+<li><b>מקורות השבוע:</b> תרגול 8 מסוכם מהקובץ הרשמי במודל (ארבעה עמודים). באתר של סיכומי הסטודנט מופיעות רק הרצאות 1–7, ולכן אין כאן פרק הרצאה. אם יתפרסם סיכום להרצאה 8, אפשר יהיה להוסיף אותו.</li>
+<li><b>תרגיל 8:</b> נפתח 3.12, הגשה עד 19.12. שלוש שאלות, ואף סעיף לא מסומן כרשות. בהודעה במודל (2.12) הוא מתואר כתרגיל קצר על החומר של השבוע האחרון. <strong>ההגשה עדיין פתוחה, ולכן יש כאן רק רמזים.</strong></li>
+<li><b>מה הוספתי:</b> הפירוט של יחידות הדיפרנציאל, הפרכת הגזירוּת דרך השארית, הדוגמה המספרית, ההשוואה בין שתי ההגדרות של <span>$C^1$</span>, טבלת ההשוואה, הדוגמאות להערה 1.8, פרק ב והאיור. התוספות מסומנות ״שלי״.</li>
+<li><b>הבדל בסימון:</b> בשבוע 5 כתבנו <span>$Df(x)h$</span>, וכאן <span>$Df(x)[h]$</span>. זה אותו דבר: ההעתקה <span>$Df(x)$</span> מופעלת על הווקטור <span>$h$</span>.</li>
+</ul>
+<footer>מקורות: מודל הקורס 67865 (Recitation 8, Homework 8, הודעות הקורס). הסיכום והתוספות המסומנות ״שלי״ נכתבו בעזרת Claude.</footer>
+</main>
+<script>
+{
+const D=2,O=1;
+const rows=[
+["1(a)",[D,0,0,0,0,0]],["1(b)",[0,D,0,D,0,0]],["1(c)",[0,O,D,0,0,0]],["1(d)",[D,0,0,0,0,0]],
+["2(a)",[0,0,D,0,D,0]],["2(b)",[O,0,0,D,D,0]],
+["3(a)",[0,0,0,0,0,D]],["3(b)",[O,0,D,0,0,D]]];
+const mark=v=>v===D?'<i class="d" aria-label="מרכזי"></i>':v===O?'<i class="o" aria-label="עזר"></i>':'';
+document.getElementById('w8-mapbody').innerHTML=rows.map((r,i)=>`<tr class="${i&&r[0][0]!==rows[i-1][0][0]?'gap':''}"><th>${r[0]}</th>${r[1].map(v=>`<td>${mark(v)}</td>`).join('')}</tr>`).join('');
+
+const qs=[
+["שאלה 1 — במינימום מקומי הגרדיאנט מתאפס (רלוונטי לבוחן)",[
+["(a) למה ל־$g(t)=f(a+tv)$ יש מינימום מקומי ב־$t=0$?","§א1 (הגדרה 1.4)","לכתוב מה נתון על $a$, עם רדיוס $r$. מה המרחק בין $a+tv$ לבין $a$? לאילו $t$ הוא קטן מ־$r$?"],
+["(b) $g'(0)=0$, ולמה $g'(0)=Df(a)[v]$?","ב1, §א2 (טענה 2.3)","לחלק הראשון: המשפט של משתנה אחד. לחלק השני: לכתוב את $g'(0)$ כגבול לפי ההגדרה. איזו נגזרת של $f$ זו? למה $g$ בכלל גזירה ב־0?"],
+["(c) $Df(a)=0$ ו־$\\nabla f(a)=0$","§א2 (טענה 2.6)","מה זה אומר שהעתקה לינארית שווה ל־0? אחר כך לבחור $v$ מתאים כדי לקרוא את הקואורדינטות של הגרדיאנט."],
+["(d) ההפך לא נכון: $p(t)=t^3$","§א1 (הגדרה 1.4)","לחשב את $p'(0)$. כדי להפריך מינימום מקומי צריך, לכל רדיוס $r$, נקודה קרובה עם ערך קטן יותר. באיזה צד של 0 לחפש?"]]],
+["שאלה 2 — הלפלסיאן (רלוונטי לבוחן)",[
+["(a) $h(x,y)=x^2+y^2$","§א2, ב3","לגזור פעמיים לפי כל משתנה. איפה המינימום, ולמה? להציב שם גם ב־$\\nabla h$ וגם ב־$\\Delta h$."],
+["(b) מינימום מקומי ב־$(a,b)$ ⇒ $\\Delta h(a,b)\\ge0$","ב2, ב3, 1(a)","להגדיר שתי פונקציות של משתנה אחד, אחת לכל ציר. למה לכל אחת יש מינימום מקומי ב־$t=0$? מה הנגזרת השנייה שלה ב־0, במונחים של $h$? לחבר."]]],
+["שאלה 3 — קמירות ומזעור (קמירות: לא בבוחן)",[
+["(a) $q(x,y)=(x-1)^2+(y+2)^2$ קמורה","ב4, §א1 (הגדרה 1.6)","להשתמש ברמז: $t\\mapsto t^2$ קמורה. כל מחובר הוא הרכבה שלה עם מה? ואז סכום. אפשר גם דרך ההסיאן (שבוע 5, משפט 3.5)."],
+["(b) $\\nabla q$, נקודת המינימום וערך המינימום","§א2, ב4","להשוות את הגרדיאנט ל־0 ולפתור. למה (a) מבטיח שהנקודה גלובלית? אפשר לאמת גם ישירות: סכום של ריבועים תמיד אי־שלילי."]]]];
+document.getElementById('w8-qlist').innerHTML=qs.map(([t,items])=>`<h3>${t}</h3>`+items.map(([h,use,hint])=>`<div class="q"><h4>${h}</h4><div class="use">חומר: ${use}</div><p>${hint}</p></div>`).join('')).join('');
 }
 </script>
 </section>
