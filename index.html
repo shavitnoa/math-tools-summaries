@@ -104,7 +104,7 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-
 </head>
 <body>
 <div class="course"><div class="in"><div class="name">כלים מתמטיים במדעי המחשב<small>67865 · סיכומים לקראת הבוחן (15.12)</small></div>
-<nav class="weeks" aria-label="שבועות"><a href="#week-1" data-w="1" aria-current="page">שבוע 1</a><a href="#week-2" data-w="2">שבוע 2</a><a href="#week-3" data-w="3">שבוע 3</a><a href="#week-4" data-w="4">שבוע 4</a><a href="#week-5" data-w="5">שבוע 5</a><a href="#week-6" data-w="6">שבוע 6</a><span title="שבוע 7: יתווסף בהמשך">שבוע 7</span><span title="שבוע 8: יתווסף בהמשך">שבוע 8</span></nav></div></div>
+<nav class="weeks" aria-label="שבועות"><a href="#week-1" data-w="1" aria-current="page">שבוע 1</a><a href="#week-2" data-w="2">שבוע 2</a><a href="#week-3" data-w="3">שבוע 3</a><a href="#week-4" data-w="4">שבוע 4</a><a href="#week-5" data-w="5">שבוע 5</a><a href="#week-6" data-w="6">שבוע 6</a><a href="#week-7" data-w="7">שבוע 7</a><span title="שבוע 8: יתווסף בהמשך">שבוע 8</span></nav></div></div>
 <section class="week" id="week-1" data-w="1">
 <header class="band top">
 <div class="wrap hero">
@@ -1526,6 +1526,228 @@ const qs=[
 ["(a) $P_\\Delta((1,1))$","ג2, ג3","להציב $x$ ב־$q(t)$, לפתוח ולמצוא את הקודקוד. האם הוא ב־$[0,1]$? לחזור מ־$t$ אל הנקודה. הציור סימטרי, וזו בדיקה טובה."],
 ["(b) $P_\\Delta((2,-1))$","ג2, ג3, §ב1 לבדיקה","אותו חישוב. איפה הקודקוד הפעם, ומה עושים כשהוא מחוץ לקטע (ג2)? אפשר לאמת עם האפיון: לחשב את $\\langle x-y,z-y\\rangle$ עבור $z=(t,1-t)$ ולבדוק את הסימן."]]]];
 document.getElementById('w6-qlist').innerHTML=qs.map(([t,items])=>`<h3>${t}</h3>`+items.map(([h,use,hint])=>`<div class="q"><h4>${h}</h4><div class="use">חומר: ${use}</div><p>${hint}</p></div>`).join('')).join('');
+}
+</script>
+</section>
+<section class="week" id="week-7" data-w="7" hidden>
+<header class="band top">
+<div class="wrap hero">
+<div>
+<h1>כלים מתמטיים במדעי המחשב — סיכום שבוע 7</h1>
+<p class="lede">כל החומר של השבוע השביעי: הרצאה 7 (1.12, ירידת גרדיאנט, תכנון לינארי ואופטימיזציה עם אילוצים) ותרגול 7 (סימפלקסים, נקודות קיצון וקמור), בלי להשמיט דבר מהחומר הכתוב, ועוד מפה שמראה איזה חומר צריך לכל סעיף בתרגיל 7.</p>
+<div class="facts">
+<div class="fact"><b>מה מהשבוע הזה נכנס לבוחן</b>לפי הודעת המתרגל (9.12) <strong>לא תופיע בבוחן שאלה על קמירות</strong>, וכמעט כל השבוע הזה עוסק בה. יוצאת מן הכלל <strong>שאלה 4 בתרגיל</strong>: סגירות, חסימות, רציפות ותמונה של קבוצה קומפקטית הם נושאים מהרצאה 3 ומתרגול 4, וכדאי לתרגל אותה. החלוקה היא פרשנות שלי להודעה.</div>
+<div class="fact"><b>מה תרגיל 7 באמת צריך</b>תרגיל 7 נשען על <strong>תרגול 7</strong> (צירופים קמורים, נקודות קיצון, קמור) ועל <a href="#w3-sets">הקומפקטיות מהרצאה 3</a>. <strong>ירידת הגרדיאנט מהרצאה 7 לא מופיעה בו.</strong></div>
+<div class="fact"><b>תאריכים</b>תרגיל 7 נפתח ב־25.11, ההגשה עד 5.12. הבוחן: יום שלישי 15.12, בתחילת השיעור.</div>
+</div>
+</div>
+<div class="mapbox" id="w7-map">
+<h2>מפת התרגיל: סעיף ← חומר</h2>
+<p>עמודות = נושאי השבוע (מספרים לפי הסעיפים למטה).</p>
+<div class="scroll">
+<table class="map">
+<thead><tr><th></th><th title="צירוף קמור וקואורדינטות בריצנטריות">צירוף קמור<br>§ב1–2</th><th title="נקודת קיצון, הזזה לשני הכיוונים">קיצון<br>§ב2</th><th title="הקמור של קבוצה סופית">קמור<br>§ב3</th><th title="ממוצע משוקלל לעומת המקסימום">ממוצע<br>ג2</th><th title="סגורה וחסומה, היינה–בורל, תמונה רציפה">קומפקטיות<br>שבוע 3</th><th title="כלים משלימים">השלמות<br>§ג</th></tr></thead>
+<tbody id="w7-mapbody"></tbody>
+</table>
+</div>
+<div class="legend"><span><i class="d"></i>כלי מרכזי</span><span><i class="o"></i>כלי עזר</span></div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="ניווט שבוע 7">
+<div class="scroll">
+<a href="#w7-lec7">א. הרצאה 7</a><a href="#w7-gd">א2. ירידת גרדיאנט</a><a href="#w7-conv">א3. התכנסות</a><a href="#w7-low">א4. חסם תחתון</a><a href="#w7-lp">א5. תכנון לינארי</a><a href="#w7-cgd">א6. עם אילוצים</a><a href="#w7-rec7">ב. תרגול 7</a><a href="#w7-ext">ב2. נקודות קיצון</a><a href="#w7-hull">ב3. קמור</a><a href="#w7-car">ב4. קרתאודורי</a><a href="#w7-tools">ג. כלים משלימים</a><a href="#w7-guide">ד. מדריך לתרגיל</a><a href="#w7-notes">ה. הערות על המקורות</a>
+</div>
+</nav>
+
+<main>
+
+<h2 id="w7-lec7">א. הרצאה 7 — אופטימיזציה קמורה <span class="qz">קמירות: לא בבוחן</span></h2>
+<p class="src">מקור: סיכום הסטודנט Lecture 7 - Optimisation, 1.12.2026</p>
+
+<h3>§א1. הבעיה</h3>
+<p>נתונה פונקציה קמורה <span>$f:\mathbb{R}^d\to\mathbb{R}$</span>, בלי אילוצים על הקלט. מחפשים <span>$x^*\in\mathbb{R}^d$</span> שמביא אותה למינימום: <span>$f(x^*)\le f(x)$</span> לכל <span>$x\in\mathbb{R}^d$</span>.</p>
+<p><strong>תזכורת:</strong> אם <span>$f$</span> גזירה ברציפות, אז <span>$\nabla f(x^*)=0$</span> (<a href="#w6-opt">שבוע 6, §א7</a>). לפעמים אפשר לפתור את המשוואה הזו ישירות, כמו ברגרסיה. כשאי אפשר, משתמשים באלגוריתם איטרטיבי.</p>
+<p><strong>המטרה החדשה</strong> היא קירוב: נתון <span>$\varepsilon\gt0$</span>, ומחפשים <span>$x$</span> עם $$f(x)\le f(x^*)+\varepsilon.$$</p>
+
+<h3 id="w7-gd">§א2. ירידת גרדיאנט (Gradient Descent)</h3>
+<p>אלגוריתם חמדני וטבעי: מתחילים בנקודה כלשהי (כאן 0), מחשבים בה תת־גרדיאנט <span>$g$</span>, עושים צעד <em>קטן</em> בכיוון <span>$-g$</span>, וחוזרים על זה. הניתוח כאן הוא לפונקציות קמורות שהן <span>$L$</span>־ליפשיץ.</p>
+<div class="box"><span class="k">הגדרה.</span> <span>$f:\mathbb{R}^d\to\mathbb{R}$</span> היא <span>$L$</span>־ליפשיץ אם לכל <span>$x,y\in\mathbb{R}^d$</span>: $$|f(x)-f(y)|\le L\cdot\|x-y\|.$$</div>
+<div class="box thm"><span class="k">תרגיל (תת־גרדיאנט חסום).</span> אם <span>$f$</span> קמורה ו־<span>$L$</span>־ליפשיץ ו־<span>$g$</span> תת־גרדיאנט של <span>$f$</span> ב־<span>$x$</span>, אז <span>$\|g\|\le L$</span>.</div>
+<div class="proof"><span class="k">הוכחה (שלי; בהרצאה הושארה כתרגיל).</span> מציבים בהגדרת התת־גרדיאנט את <span>$y=x+g$</span>, ומשתמשים בליפשיץ: $$L\|g\|\ge f(x+g)-f(x)\ge\langle g,(x+g)-x\rangle=\|g\|^2.$$ אם <span>$g\neq0$</span> מחלקים ב־<span>$\|g\|$</span>. אם <span>$g=0$</span> אין מה להוכיח. <span>$\blacksquare$</span></div>
+<p>זו הגרסה של שאלה 3 בתרגיל 5 (ליפשיץ גורר <span>$\|\nabla f\|\le L$</span>) לפונקציות קמורות שלא בהכרח גזירות.</p>
+<div class="box"><span class="k">האלגוריתם.</span> קלט: <span>$f$</span> קמורה ו־<span>$L$</span>־ליפשיץ, <span>$\varepsilon\gt0$</span>. פרמטרים: $$\eta=\frac{\varepsilon}{L^2}\ \text{ (גודל הצעד)},\qquad T=\frac{L^2\|x^*\|^2}{\varepsilon^2}\ \text{ (מספר הנקודות)}.$$
+<ol><li>מתחילים ב־<span>$x_1=0\in\mathbb{R}^d$</span>.</li>
+<li>לכל <span>$1\le t\le T-1$</span>:
+<ol type="a"><li>מוצאים תת־גרדיאנט <span>$g_t$</span> של <span>$f$</span> ב־<span>$x_t$</span>.</li><li>מגדירים <span>$x_{t+1}=x_t-\eta\,g_t$</span>.</li></ol></li>
+<li>מחזירים את הנקודה <span>$x_i$</span>, <span>$1\le i\le T$</span>, שבה <span>$f(x_i)$</span> הקטן ביותר.</li></ol></div>
+<p><strong>למה מחזירים את הטובה ביותר ולא את האחרונה (תוספת שלי):</strong> צעד בכיוון <span>$-g$</span> לא חייב להקטין את <span>$f$</span>. מה שכן קטן בכל צעד הוא <em>המרחק מ־<span>$x^*$</span></em>, וזה התוכן של הלמה הבאה.</p>
+
+<h3 id="w7-conv">§א3. הוכחת ההתכנסות</h3>
+<div class="box thm"><span class="k">למה (כל צעד מתקרב ל־<span>$x^*$</span>).</span> תהי <span>$f$</span> קמורה ו־<span>$L$</span>־ליפשיץ, ו־<span>$\eta=\frac{\varepsilon}{L^2}$</span>. אם <span>$f(x)\gt f(x^*)+\varepsilon$</span> ו־<span>$g$</span> תת־גרדיאנט של <span>$f$</span> ב־<span>$x$</span>, אז $$\boxed{\|x-\eta g-x^*\|^2\lt\|x-x^*\|^2-\frac{\varepsilon^2}{L^2}.}$$</div>
+<div class="proof"><span class="k">הוכחה.</span> <strong>שלב 1: הצעד בכיוון הנכון.</strong> <span>$g$</span> תת־גרדיאנט, ולכן $$f(x)-\varepsilon\gt f(x^*)\ge f(x)+\langle g,x^*-x\rangle\quad\Rightarrow\quad\langle g,x-x^*\rangle\gt\varepsilon.$$
+<strong>שלב 2: פותחים את ריבוע המרחק.</strong> $$\|(x-x^*)-\eta g\|^2=\|x-x^*\|^2-2\eta\underbrace{\langle x-x^*,g\rangle}_{\gt\varepsilon}+\eta^2\underbrace{\|g\|^2}_{\le L^2}\lt\|x-x^*\|^2-2\eta\varepsilon+\eta^2L^2.$$
+<strong>שלב 3: בוחרים את <span>$\eta$</span> הטוב ביותר.</strong> גוזרים לפי <span>$\eta$</span> ומשווים ל־0: $$\frac{d}{d\eta}\big(-2\eta\varepsilon+\eta^2L^2\big)=-2\varepsilon+2\eta L^2=0\quad\Rightarrow\quad\eta=\frac{\varepsilon}{L^2}.$$ מציבים ומקבלים <span>$-\frac{2\varepsilon^2}{L^2}+\frac{\varepsilon^2}{L^2}=-\frac{\varepsilon^2}{L^2}$</span>. <span>$\blacksquare$</span></div>
+<div class="box mine"><span class="k">הערות שלי.</span> (1) <strong>למה הצעד חייב להיות קטן:</strong> האיבר <span>$-2\eta\varepsilon$</span> הוא הרווח, והאיבר <span>$\eta^2L^2$</span> הוא המחיר. כש־<span>$\eta$</span> גדול מדי (מעל <span>$\frac{2\varepsilon}{L^2}$</span>) המחיר עולה על הרווח והחסם חסר ערך. (2) ההוכחה לא משתמשת בכך ש־<span>$x^*$</span> מינימום, רק ב־<span>$f(x)\gt f(x^*)+\varepsilon$</span>. לכן היא נכונה <strong>לכל נקודה</strong> במקום <span>$x^*$</span>, וזה מה שיאפשר את הגרסה עם האילוצים ב־§א6.</div>
+<div class="box thm"><span class="k">משפט.</span> תהי <span>$f$</span> קמורה ו־<span>$L$</span>־ליפשיץ עם מינימום ב־<span>$x^*$</span>. עם <span>$\eta=\frac{\varepsilon}{L^2}$</span> ו־<span>$T=\frac{L^2\|x^*\|^2}{\varepsilon^2}$</span>, הפלט <span>$x$</span> של האלגוריתם מקיים <span>$f(x)\le f(x^*)+\varepsilon$</span>.</div>
+<div class="proof"><span class="k">הוכחה.</span> נניח בשלילה שלא. הפלט הוא הנקודה הטובה ביותר, ולכן <span>$f(x_t)\gt f(x^*)+\varepsilon$</span> <strong>לכל</strong> <span>$1\le t\le T$</span>. נגדיר גם <span>$x_{T+1}=x_T-\eta g_T$</span> (רק לצורך ההוכחה). לפי הלמה, לכל <span>$1\le t\le T$</span>: $$\|x_{t+1}-x^*\|^2\lt\|x_t-x^*\|^2-\frac{\varepsilon^2}{L^2}.$$ מחברים את כל <span>$T$</span> אי־השוויונות (אינדוקציה על <span>$t$</span>), ומשתמשים ב־<span>$x_1=0$</span>: $$\|x_{T+1}-x^*\|^2\lt\|x^*\|^2-T\cdot\frac{\varepsilon^2}{L^2}=\|x^*\|^2-\frac{L^2\|x^*\|^2}{\varepsilon^2}\cdot\frac{\varepsilon^2}{L^2}=0.$$ ריבוע של נורמה לא יכול להיות שלילי. סתירה. <span>$\blacksquare$</span></div>
+<p><strong>איך אפשר לבחור <span>$T$</span> לפי <span>$x^*$</span>, אם <span>$x^*$</span> הוא מה שמחפשים?</strong> לפעמים אפשר לחסום את <span>$\|x^*\|$</span> בלי לדעת את <span>$x^*$</span>, ואז מציבים את החסם במקום <span>$\|x^*\|$</span>. בהרצאה נאמר שיש מקרים כאלה, בלי דוגמה.</p>
+<div class="box mine"><span class="k">דוגמה לחסם כזה (שלי).</span> ברגרסיה עם רגולריזציה מ<a href="#w6-opt">שבוע 6</a>, <span>$f(w)=\frac1n\sum_i(\langle w,x_i\rangle-y_i)^2+\lambda\|w\|^2$</span>. המחובר הראשון אי־שלילי ו־<span>$w^*$</span> לא גרוע מ־<span>$w=0$</span>, ולכן $$\lambda\|w^*\|^2\le f(w^*)\le f(0)=\frac1n\sum_{i=1}^ny_i^2\quad\Rightarrow\quad\|w^*\|^2\le\frac{1}{\lambda n}\sum_{i=1}^ny_i^2.$$ (הפונקציה הזו ליפשיץ רק על קבוצות חסומות, אז כדי להפעיל עליה את המשפט צריך עוד עבודה. הדוגמה מראה רק איך חוסמים את <span>$\|w^*\|$</span>.)</div>
+<div class="box mine"><span class="k">הרצה לדוגמה (שלי).</span> <span>$f(x)=|x-3|$</span> ב־<span>$\mathbb{R}$</span>: <span>$L=1$</span>, <span>$x^*=3$</span>, ונבחר <span>$\varepsilon=\frac12$</span>. אז <span>$\eta=\frac12$</span> ו־<span>$T=\frac{1\cdot9}{1/4}=36$</span>. משמאל ל־3 התת־גרדיאנט הוא <span>$-1$</span>, ולכן הנקודות הן $$0,\ 0.5,\ 1,\ 1.5,\ 2,\ 2.5,\ \dots$$ וכבר <span>$x_6=2.5$</span> מקיימת <span>$f(x_6)=\frac12=\varepsilon$</span>. החסם <span>$T=36$</span> הוא למקרה הגרוע ביותר, ובדרך כלל מספיק פחות.</div>
+
+<h3 id="w7-low">§א4. אי אפשר לשפר את <span>$T$</span> באופן כללי</h3>
+<p>יש פונקציה קמורה ו־<span>$L$</span>־ליפשיץ שעליה האלגוריתם באמת צריך בערך <span>$\frac{L^2\|x^*\|^2}{\varepsilon^2}$</span> צעדים.</p>
+<div class="box"><span class="k">הדוגמה.</span> <span>$f:\mathbb{R}^d\to\mathbb{R}$</span>, עם <span>$\vec1=(1,\dots,1)$</span>: $$f(x)=L\cdot\Big\|x-\frac\varepsilon L\vec1\Big\|_\infty=\max_{1\le i\le d}|Lx_i-\varepsilon|.$$ הגרף נראה כמו פירמידה הפוכה. העובדות:
+<ol><li><span>$f$</span> קמורה ו־<span>$L$</span>־ליפשיץ.</li>
+<li><span>$x^*=\frac\varepsilon L\vec1$</span> הוא המינימום, ו־<span>$f(x^*)=0$</span>.</li>
+<li>לכל <span>$x$</span> יש <span>$i$</span> כך ש־<span>$g=Le_i$</span> או <span>$g=-Le_i$</span> הוא תת־גרדיאנט. רמז מההרצאה: לקחת את ה־<span>$i$</span> שממקסם את <span>$|Lx_i-\varepsilon|$</span>.</li></ol></div>
+<div class="proof"><span class="k">המסקנה.</span> נניח שבכל צעד נבחר תת־גרדיאנט מהצורה <span>$g_t=\pm Le_i$</span>. אז כל צעד משנה <strong>קואורדינטה אחת בלבד</strong>. מתחילים ב־0, ולכן כל עוד עשינו פחות מ־<span>$d$</span> צעדים יש <span>$j$</span> עם <span>$(x_t)_j=0$</span>, ומכאן $$f(x_t)\ge|L\cdot(x_t)_j-\varepsilon|=\varepsilon.$$ לכן דרושים לפחות <span>$d$</span> צעדים. ומצד שני <span>$\|x^*\|^2=\frac{\varepsilon^2}{L^2}d$</span>, כלומר $$d=\frac{L^2\|x^*\|^2}{\varepsilon^2},$$ בדיוק החסם מהמשפט. <span>$\blacksquare$</span></div>
+<div class="box warn"><span class="k">פרט שצריך לתקן.</span> כמו שהדוגמה כתובה, <span>$f(x_1)=f(0)=\varepsilon=f(x^*)+\varepsilon$</span>, ולכן כבר נקודת ההתחלה מקיימת <span>$f(x)\le f(x^*)+\varepsilon$</span>. כדי שהטיעון יעבוד מגדירים את <span>$f$</span> עם <span>$\varepsilon'=(1+\delta)\varepsilon$</span> במקום <span>$\varepsilon$</span>, עבור <span>$\delta\gt0$</span> קטן. אז <span>$f(x_t)\ge\varepsilon'\gt\varepsilon$</span> כל עוד יש קואורדינטה שלא נגענו בה, והחסם מהמשפט הוא <span>$(1+\delta)^2d$</span>, קרוב כרצוננו ל־<span>$d$</span>.</div>
+<div class="box mine"><span class="k">הוכחת העובדות (שלי).</span> <strong>(1)</strong> נורמה היא קמורה, והזזה וכפל ב־<span>$L\gt0$</span> שומרים על קמירות. ליפשיץ: <span>$|f(x)-f(y)|\le L\|x-y\|_\infty\le L\|x-y\|_2$</span>. <strong>(2)</strong> <span>$f\ge0$</span> ו־<span>$f(x^*)=0$</span>. <strong>(3)</strong> יהי <span>$i$</span> הממקסם, ונבחר <span>$s=\pm1$</span> כך ש־<span>$f(x)=s(Lx_i-\varepsilon)$</span>. אז לכל <span>$y$</span>: $$f(y)\ge s(Ly_i-\varepsilon)=s(Lx_i-\varepsilon)+sL(y_i-x_i)=f(x)+\langle sLe_i,\,y-x\rangle.$$</div>
+
+<h3 id="w7-lp">§א5. אופטימיזציה עם אילוצים ותכנון לינארי</h3>
+<p>נתונות קבוצה קמורה <span>$C\subseteq\mathbb{R}^d$</span> ופונקציה קמורה <span>$f:C\to\mathbb{R}$</span>, ומחפשים את <span>$\min_{x\in C}f(x)$</span>. בדרך כלל <span>$C$</span> נתונה על ידי אילוצים: <span>$f,f_1,\dots,f_m:\mathbb{R}^d\to\mathbb{R}$</span> קמורות, ורוצים $$\min f(x)\quad\text{כך ש־}\quad f_i(x)\le0\ \ \forall i\in[m],\qquad\text{כלומר}\qquad C=\{x\in\mathbb{R}^d:f_i(x)\le0\ \ \forall i\in[m]\}.$$</p>
+<div class="box mine"><span class="k">למה <span>$C$</span> קמורה (שלי).</span> אם <span>$f_i(x),f_i(y)\le0$</span>, אז <span>$f_i(\lambda x+(1-\lambda)y)\le\lambda f_i(x)+(1-\lambda)f_i(y)\le0$</span>. ו־<span>$C$</span> היא חיתוך של <span>$m$</span> קבוצות כאלה.</div>
+<div class="box"><span class="k">הגדרה (תכנון לינארי, LP).</span> נתונים <span>$c\in\mathbb{R}^n$</span>, <span>$A\in M_{m\times n}(\mathbb{R})$</span>, <span>$b\in\mathbb{R}^m$</span>: $$\min\langle c,x\rangle\quad\text{כך ש־}\quad Ax\ge b.$$ אי־השוויון הוא קואורדינטה־קואורדינטה: <span>$(Ax)_i\ge b_i$</span> לכל <span>$i\in[m]$</span>. בדרך כלל דורשים גם <span>$x\ge0$</span>.</div>
+<p><strong>מעבר בין צורות (תוספת שלי):</strong> <span>$\max\langle c,x\rangle=-\min\langle-c,x\rangle$</span>, ו־<span>$Ax\le b\iff-Ax\ge-b$</span>. לכן גם בעיות מקסימום עם <span>$\le$</span> הן תכנון לינארי. זה מקרה פרטי של הבעיה הקמורה, עם <span>$f_i(x)=b_i-(Ax)_i$</span>.</p>
+<div class="box"><span class="k">דוגמה 1 (תרמיל שברי, Fractional Knapsack).</span> במחסן יש <span>$m$</span> סוגי פריטים, ולתרמיל יש קיבולת <span>$C$</span>. לסוג <span>$i$</span> יש ערך <span>$v_i$</span>, משקל <span>$w_i$</span> ו־<span>$l_i$</span> יחידות במלאי, ומותר לקחת חלקי פריטים (למשל חצי). רוצים $$\max\sum_{i=1}^mv_ix_i\quad\text{כך ש־}\quad x\ge0,\quad\sum_{i=1}^mw_ix_i\le C,\quad x_i\le l_i\ \ \forall i\in[m].$$ לא לוקחים יותר ממה שיש, ולא חורגים מהקיבולת. בקורס אלגוריתמים ראינו אלגוריתם חמדן פשוט ואופטימלי לבעיה, אבל היא גם תכנון לינארי.</div>
+<div class="box"><span class="k">דוגמה 2 (מפעל).</span> מפעל מייצר <span>$n$</span> מוצרים מ־<span>$m$</span> משאבים. <span>$A_{i,j}$</span> היא הכמות ממשאב <span>$i$</span> שדרושה ליחידה אחת של מוצר <span>$j$</span>. יש <span>$b_i$</span> יחידות ממשאב <span>$i$</span>, והערך של יחידה ממוצר <span>$j$</span> הוא <span>$c_j$</span>. רוצים $$\max_{x\in\mathbb{R}^n,\ x\ge0}\langle c,x\rangle\quad\text{כך ש־}\quad Ax\le b.$$</div>
+<div class="box mine"><span class="k">דוגמה מספרית (שלי).</span> <span>$\max\,(x_1+2x_2)$</span> כך ש־<span>$x\ge0$</span>, <span>$x_1+x_2\le4$</span>, <span>$x_2\le3$</span>. הקבוצה המותרת היא מרובע עם הקודקודים <span>$(0,0)$</span>, <span>$(4,0)$</span>, <span>$(1,3)$</span>, <span>$(0,3)$</span>. ערכי המטרה בהם: 0, 4, 7, 6. המקסימום 7 מתקבל בקודקוד <span>$(1,3)$</span>. הסיבה שמספיק לבדוק קודקודים היא בדיוק שאלה 3(a) בתרגיל.</div>
+<figure class="fig2">
+<svg viewBox="0 0 300 215" role="img" aria-label="הקבוצה המותרת בתכנון לינארי ושני קווי גובה של פונקציית המטרה, אחד מהם נוגע בקודקוד 1,3">
+<polygon class="cset" points="60,180 200,180 95,75 60,75"/>
+<line class="ax" x1="30" y1="180" x2="270" y2="180"/><line class="ax" x1="60" y1="205" x2="60" y2="30"/>
+<line class="grd" x1="30" y1="95" x2="230" y2="195"/><line class="lim" x1="25" y1="40" x2="245" y2="150"/>
+<circle class="pt" cx="60" cy="180" r="4"/><circle class="pt" cx="200" cy="180" r="4"/><circle class="pt" cx="95" cy="75" r="4"/><circle class="pt" cx="60" cy="75" r="4"/>
+<text class="tk" x="100" y="66">(1,3)</text><text class="tk" x="204" y="174">(4,0)</text><text class="tk" x="28" y="79">(0,3)</text><text class="tk" x="205" y="122">x₁+2x₂ = 7</text>
+</svg>
+<figcaption>איור 1: באדום קו הגובה של הערך המקסימלי. הוא נוגע בקבוצה בקודקוד. המקווקו הוא קו הגובה של הערך 4.</figcaption>
+</figure>
+
+<h3 id="w7-cgd">§א6. ירידת גרדיאנט עם אילוצים</h3>
+<p><strong>המטרה:</strong> <span>$f,f_1,\dots,f_m:\mathbb{R}^d\to\mathbb{R}$</span> קמורות ו־<span>$L$</span>־ליפשיץ, <span>$\varepsilon\gt0$</span>, ו־<span>$x^*$</span> הוא הפתרון האופטימלי שמקיים את האילוצים (<span>$f_i(x^*)\le0$</span> לכל <span>$i$</span>). מחפשים <span>$x$</span> עם $$f(x)\le f(x^*)+\varepsilon\qquad\text{וגם}\qquad f_i(x)\le\varepsilon\ \ \forall i\in[m].$$ כלומר גם המטרה וגם האילוצים מתקיימים עד כדי <span>$\varepsilon$</span>.</p>
+<div class="box"><span class="k">האלגוריתם.</span> <span>$\eta=\frac{\varepsilon}{L^2}$</span>, <span>$T=\frac{L^2}{\varepsilon^2}\|x^*\|^2$</span>.
+<ol><li><span>$x_1=0\in\mathbb{R}^d$</span>.</li>
+<li>לכל <span>$1\le t\le T$</span>:
+<ol type="a"><li>אם <span>$f_i(x_t)\le\varepsilon$</span> <strong>לכל</strong> <span>$i$</span>: לוקחים <span>$g_t$</span> תת־גרדיאנט של <strong><span>$f$</span></strong> ב־<span>$x_t$</span>.</li>
+<li>אחרת: בוחרים <span>$i$</span> עם <span>$f_i(x_t)\gt\varepsilon$</span>, ולוקחים <span>$g_t$</span> תת־גרדיאנט של <strong><span>$f_i$</span></strong> ב־<span>$x_t$</span>.</li></ol>
+בשני המקרים <span>$x_{t+1}=x_t-\eta g_t$</span>.</li>
+<li>מבין הנקודות <span>$x_t$</span>, <span>$t\in[T]$</span>, שמקיימות <span>$f_i(x_t)\le\varepsilon$</span> לכל <span>$i$</span>, מחזירים את זו שבה <span>$f(x_t)$</span> הקטן ביותר.</li></ol></div>
+<p><strong>במילים:</strong> אם אילוץ מופר, קודם מתקנים אותו. אם לא, משפרים את המטרה.</p>
+<div class="box thm"><span class="k">טענה.</span> בשלב 3 יש נקודה <span>$x_t$</span> שמקיימת את האילוצים עד כדי <span>$\varepsilon$</span> וגם <span>$f(x_t)\le f(x^*)+\varepsilon$</span>.</div>
+<div class="proof"><span class="k">הוכחה.</span> נניח בשלילה שאין כזו. נראה שבכל צעד <span>$1\le t\le T$</span> המרחק מ־<span>$x^*$</span> קטן כמו בלמה.
+<ul><li><strong>מקרה (a):</strong> <span>$x_t$</span> מקיימת את האילוצים עד כדי <span>$\varepsilon$</span>, ולכן לפי הנחת השלילה <span>$f(x_t)\gt f(x^*)+\varepsilon$</span>. הלמה עם <span>$f$</span>.</li>
+<li><strong>מקרה (b):</strong> <span>$f_i(x_t)\gt\varepsilon\ge f_i(x^*)+\varepsilon$</span>, כי <span>$f_i(x^*)\le0$</span>. הלמה עם <span>$f_i$</span> במקום <span>$f$</span>, ועם אותה נקודה <span>$x^*$</span>.</li></ul>
+בשני המקרים $$\|x_{t+1}-x^*\|^2\lt\|x_t-x^*\|^2-\frac{\varepsilon^2}{L^2},$$ ואחרי <span>$T$</span> צעדים <span>$\|x_{T+1}-x^*\|^2\lt\|x^*\|^2-T\frac{\varepsilon^2}{L^2}=0$</span>. סתירה. <span>$\blacksquare$</span></div>
+<div class="box mine"><span class="k">הנקודה העדינה (שלי).</span> במקרה (b), <span>$x^*$</span> הוא <strong>לא</strong> המינימום של <span>$f_i$</span>. הלמה עובדת בכל זאת, כי ההוכחה שלה השתמשה רק בפער <span>$f_i(x_t)\gt f_i(x^*)+\varepsilon$</span> (הערה 2 אחרי הלמה ב־§א3). לכן אותה נקודה <span>$x^*$</span> משמשת יעד משותף לכל הפונקציות.</div>
+
+<h2 id="w7-rec7">ב. תרגול 7 — קבוצות קמורות, סימפלקסים ונקודות קיצון <span class="qz">קמירות: לא בבוחן</span></h2>
+<p class="src">מקור: Recitation Notes: Convex Sets, Simplices, and Extreme Points (מודל)</p>
+
+<h3 id="w7-comb">§ב1. קבוצות קמורות וצירופים קמורים</h3>
+<div class="box"><span class="k">הגדרה 1.1 (קבוצה קמורה).</span> <span>$C\subseteq\mathbb{R}^d$</span> קמורה אם לכל <span>$x,y\in C$</span> ולכל <span>$t\in[0,1]$</span>: <span>$(1-t)x+ty\in C$</span>. באופן שקול, הקטע בין כל שתי נקודות של <span>$C$</span> מוכל כולו ב־<span>$C$</span>.</div>
+<div class="box"><span class="k">הגדרה 1.2 (צירוף קמור).</span> צירוף קמור של <span>$v_1,\dots,v_m\in\mathbb{R}^d$</span> הוא וקטור מהצורה $$x=\sum_{i=1}^m\lambda_iv_i,\qquad\lambda_i\ge0,\quad\sum_{i=1}^m\lambda_i=1.$$ המספרים <span>$\lambda_i$</span> הם <em>המקדמים</em> (או <em>המשקלים</em>).</div>
+<p>המשקלים אי־שליליים ומסתכמים ל־1, ולכן צירוף קמור הוא <strong>ממוצע משוקלל</strong>, ולא צירוף לינארי כלשהו. הפעלה חוזרת של ההגדרה מראה שכל צירוף קמור של נקודות בקבוצה קמורה נשאר בקבוצה (ההוכחה ב<a href="#w5-sets">שבוע 5, §א4</a>).</p>
+
+<h3 id="w7-ext">§ב2. סימפלקסים ונקודות קיצון</h3>
+<div class="box"><span class="k">הגדרה 2.1 (סימפלקס).</span> הנקודות <span>$v_0,\dots,v_k\in\mathbb{R}^d$</span> <em>בלתי תלויות אפינית</em> אם הווקטורים <span>$v_1-v_0,\dots,v_k-v_0$</span> בלתי תלויים לינארית. <em>הסימפלקס</em> ה־<span>$k$</span>־ממדי שאלה קודקודיו הוא $$S=\Big\{\sum_{i=0}^k\lambda_iv_i:\ \lambda_i\ge0,\ \sum_{i=0}^k\lambda_i=1\Big\}.$$ 1־סימפלקס הוא קטע, 2־סימפלקס הוא משולש, ו־3־סימפלקס הוא ארבעון (טטראדר). המקדמים נקראים <em>קואורדינטות בריצנטריות</em>.</div>
+<div class="box mine"><span class="k">למה הקואורדינטות יחידות (שלי).</span> נניח <span>$\sum_i\lambda_iv_i=\sum_i\mu_iv_i$</span>, ושני הסכומים של המקדמים הם 1. נסמן <span>$\delta_i=\lambda_i-\mu_i$</span>. אז <span>$\sum_i\delta_i=0$</span>, כלומר <span>$\delta_0=-\sum_{i\ge1}\delta_i$</span>, ולכן $$0=\sum_{i=0}^k\delta_iv_i=\sum_{i=1}^k\delta_i(v_i-v_0).$$ מאי־תלות לינארית <span>$\delta_1=\dots=\delta_k=0$</span>, ואז גם <span>$\delta_0=0$</span>. בלי אי־תלות אפינית זה נכשל: מרכז הריבוע הוא האמצע של שני האלכסונים, שתי הצגות שונות.</div>
+<div class="box"><span class="k">הגדרה 2.2 (נקודת קיצון).</span> תהי <span>$C\subseteq\mathbb{R}^d$</span> קמורה. <span>$p\in C$</span> היא <em>נקודת קיצון</em> (extreme point) אם בכל פעם ש־ $$p=(1-t)x+ty,\qquad x,y\in C,\quad0\lt t\lt1,$$ בהכרח <span>$x=y=p$</span>. כלומר, נקודת קיצון לא יכולה להימצא ממש בין שתי נקודות שונות של <span>$C$</span>.</div>
+<figure class="fig2">
+<svg viewBox="0 0 300 205" role="img" aria-label="משולש ABC, נקודה פנימית p באמצע קטע בין שתי נקודות במשולש">
+<polygon class="cset" points="60,170 230,170 60,30"/>
+<line class="vec" x1="80" y1="105" x2="140" y2="155"/>
+<circle class="limf" cx="60" cy="170" r="5"/><circle class="limf" cx="230" cy="170" r="5"/><circle class="limf" cx="60" cy="30" r="5"/>
+<circle class="pt" cx="110" cy="130" r="4"/><circle class="pt" cx="80" cy="105" r="3"/><circle class="pt" cx="140" cy="155" r="3"/>
+<text class="tk ttl" x="42" y="186">A</text><text class="tk ttl" x="236" y="186">B</text><text class="tk ttl" x="42" y="30">C</text><text class="tk ttl" x="116" y="124">p</text>
+</svg>
+<figcaption>איור 2: באדום נקודות הקיצון של המשולש. הנקודה <span>$p$</span> היא אמצע של קטע שכולו במשולש, ולכן היא לא נקודת קיצון.</figcaption>
+</figure>
+<div class="box"><span class="k">דוגמה 2.3 (נקודות הקיצון של משולש).</span> <span>$T=\operatorname{conv}\{A,B,C\}$</span>, עם <span>$A=(0,0)$</span>, <span>$B=(1,0)$</span>, <span>$C=(0,1)$</span>. נראה ש־<span>$\operatorname{ext}(T)=\{A,B,C\}$</span>.</div>
+<div class="proof"><span class="k">פתרון.</span> <strong><span>$A$</span> נקודת קיצון.</strong> נניח <span>$A=(1-t)x+ty$</span> עם <span>$x,y\in T$</span> ו־<span>$0\lt t\lt1$</span>. לכל נקודה ב־<span>$T$</span> קואורדינטות אי־שליליות, ולכן השוויון $$(0,0)=(1-t)(x_1,x_2)+t(y_1,y_2)$$ מכריח <span>$x_1=x_2=y_1=y_2=0$</span>, כלומר <span>$x=y=A$</span>.
+<br><strong><span>$B$</span> נקודת קיצון.</strong> לכל <span>$z=(z_1,z_2)\in T$</span> מתקיים <span>$z_1\le1$</span>. אם <span>$B=(1-t)x+ty$</span>, אז $$1=(1-t)x_1+ty_1\le(1-t)\cdot1+t\cdot1=1.$$ יש שוויון ו־<span>$0\lt t\lt1$</span>, ולכן <span>$x_1=y_1=1$</span>. מכיוון ש־<span>$x_1+x_2\le1$</span> ו־<span>$y_1+y_2\le1$</span> (והקואורדינטות אי־שליליות), <span>$x_2=y_2=0$</span>, ושתי הנקודות שוות ל־<span>$B$</span>. החלפת הקואורדינטות נותנת את <span>$C$</span>.
+<br><strong>אין אחרות.</strong> אם לנקודה יש לפחות שני מקדמים בריצנטריים חיוביים, מעבירים כמות קטנה מאחד לשני, פעם בכל כיוון, ומקבלים אותה כאמצע של שתי נקודות שונות ב־<span>$T$</span>. <span>$\blacksquare$</span></div>
+<div class="box mine"><span class="k">הפירוט של הצעד האחרון (שלי).</span> נניח <span>$p=\sum_i\lambda_iv_i$</span> עם <span>$\lambda_a,\lambda_b\gt0$</span>, <span>$a\neq b$</span>. נבחר <span>$\delta=\min\{\lambda_a,\lambda_b\}\gt0$</span> ונגדיר $$x=p+\delta(v_a-v_b),\qquad y=p-\delta(v_a-v_b).$$ ב־<span>$x$</span> המקדמים של <span>$v_a,v_b$</span> הם <span>$\lambda_a+\delta$</span> ו־<span>$\lambda_b-\delta\ge0$</span>, והסכום נשאר 1, ולכן <span>$x\in T$</span>. באותו אופן <span>$y\in T$</span>. <span>$x\neq y$</span> כי <span>$v_a\neq v_b$</span>, ו־<span>$p=\frac{x+y}2$</span>.</div>
+<div class="box mine"><span class="k">עוד דוגמאות (שלי).</span> בכדור הסגור <strong>כל</strong> נקודות הספירה הן נקודות קיצון, כלומר יש אינסוף. לחצי מרחב ול־<span>$\mathbb{R}^d$</span> <strong>אין</strong> נקודות קיצון (מ־<span>$d=2$</span> לחצי מרחב). גם לכדור פתוח אין.</div>
+
+<h3 id="w7-hull">§ב3. קמור וקומפקטיות</h3>
+<div class="box"><span class="k">הגדרה 3.1 (קמור).</span> <em>הקמור</em> <span>$\operatorname{conv}(S)$</span> של קבוצה <span>$S\subseteq\mathbb{R}^d$</span> הוא אוסף כל הצירופים הקמורים ה<em>סופיים</em> של נקודות ב־<span>$S$</span>. באופן שקול, זו הקבוצה הקמורה הקטנה ביותר שמכילה את <span>$S$</span>.</div>
+<div class="box mine"><span class="k">למה שתי ההגדרות שקולות (שלי).</span> <span>$\operatorname{conv}(S)$</span> מכילה את <span>$S$</span> (משקל 1 לנקודה אחת) והיא קמורה (כמו בהוכחה למטה). ואם <span>$D\supseteq S$</span> קמורה, היא מכילה כל צירוף קמור של נקודות ב־<span>$S$</span> (§ב1), ולכן <span>$\operatorname{conv}(S)\subseteq D$</span>.</div>
+<p>עבור קבוצה סופית <span>$S=\{v_1,\dots,v_m\}$</span> שאלה שימושית היא האם <span>$\operatorname{conv}(S)$</span> קומפקטית. כאן מוכיחים קמירות וחסימות, והקומפקטיות היא שאלה 4 בתרגיל.</p>
+<div class="box thm"><span class="k">טענה 3.2.</span> לכל <span>$v_1,\dots,v_m\in\mathbb{R}^d$</span>, הקמור <span>$K=\operatorname{conv}\{v_1,\dots,v_m\}$</span> קמור וקומפקטי (ולכן חסום וסגור).</div>
+<div class="proof"><span class="k">הוכחה.</span> <strong>קמירות.</strong> אם <span>$x=\sum_i\lambda_iv_i$</span> ו־<span>$y=\sum_i\mu_iv_i$</span> ב־<span>$K$</span>, אז עבור <span>$t\in[0,1]$</span>: $$(1-t)x+ty=\sum_{i=1}^m\big((1-t)\lambda_i+t\mu_i\big)v_i.$$ המקדמים החדשים אי־שליליים ומסתכמים ל־<span>$(1-t)+t=1$</span>, ולכן <span>$(1-t)x+ty\in K$</span>.
+<br><strong>חסימות (הוכחה ישירה).</strong> נסמן <span>$M=\max_{1\le i\le m}\|v_i\|$</span>. לכל <span>$x=\sum_i\lambda_iv_i\in K$</span>, לפי אי־שוויון המשולש: $$\|x\|\le\sum_{i=1}^m\lambda_i\|v_i\|\le M\sum_{i=1}^m\lambda_i=M.$$ לכן <span>$K$</span> מוכלת בכדור הסגור ברדיוס <span>$M$</span>. <span>$\square$</span></div>
+<div class="box"><span class="k">הערה 3.3 (קומפקטיות: תרגיל 7, שאלה 4).</span> החלק של הקומפקטיות עוד לא הוכח. בתרגיל מציגים את הקמור כתמונה רציפה של סימפלקס המקדמים, ומוכיחים שתמונה רציפה של קבוצה קומפקטית היא קומפקטית.</div>
+<div class="box mine"><span class="k">למה צריך <span>$S$</span> סופית (שלי).</span> אם <span>$S$</span> אינסופית הקמור לא חייב להיות סגור, גם כש־<span>$S$</span> סגורה. למשל $$S=\{(0,1)\}\cup\{(s,0):s\in\mathbb{R}\}.$$ הקמור הוא הרצועה <span>$0\le y\lt1$</span> ועוד הנקודה <span>$(0,1)$</span>, והנקודה <span>$(1,1)$</span> היא גבול שלו שלא שייך אליו.</div>
+
+<h3 id="w7-car">§ב4. משפט שהוזכר בסוף: קרתאודורי</h3>
+<div class="box thm"><span class="k">משפט 4.1 (קרתאודורי).</span> אם <span>$x\in\operatorname{conv}(S)$</span> עבור <span>$S\subseteq\mathbb{R}^d$</span>, אז אפשר לכתוב את <span>$x$</span> כצירוף קמור של לכל היותר <span>$d+1$</span> נקודות של <span>$S$</span>.</div>
+<div class="proof"><span class="k">הוכחה (שלי; בתרגול המשפט רק הוזכר).</span> נבחר הצגה <span>$x=\sum_{i=1}^m\lambda_iv_i$</span> עם <span>$m$</span> <strong>קטן ככל האפשר</strong>; אז כל <span>$\lambda_i\gt0$</span>. נניח בשלילה <span>$m\gt d+1$</span>. הווקטורים <span>$v_2-v_1,\dots,v_m-v_1$</span> הם <span>$m-1\gt d$</span> וקטורים ב־<span>$\mathbb{R}^d$</span>, ולכן תלויים לינארית. מכאן שיש <span>$\mu_1,\dots,\mu_m$</span>, לא כולם 0, עם $$\sum_{i=1}^m\mu_iv_i=0,\qquad\sum_{i=1}^m\mu_i=0.$$ (<span>$\mu_2,\dots,\mu_m$</span> הם מקדמי התלות, ו־<span>$\mu_1=-\sum_{i\ge2}\mu_i$</span>.) הסכום 0, ולכן יש <span>$\mu_i\gt0$</span>. נגדיר $$\tau=\min\Big\{\frac{\lambda_i}{\mu_i}:\mu_i\gt0\Big\},\qquad\lambda_i'=\lambda_i-\tau\mu_i.$$ אז <span>$\lambda_i'\ge0$</span>, <span>$\sum_i\lambda_i'=1$</span>, <span>$\sum_i\lambda_i'v_i=x$</span>, ולפחות אחד מה־<span>$\lambda_i'$</span> הוא 0. קיבלנו הצגה עם פחות נקודות, סתירה. <span>$\blacksquare$</span></div>
+<div class="box"><span class="k">הערה 4.2 (נקודות קיצון לעומת נקודות יוצרות).</span> המשפט מדבר על נקודות של <span>$S$</span>, ולא אוטומטית על נקודות קיצון. תוצאה נפרדת בממד סופי (משפט מינקובסקי) אומרת שכל קבוצה קמורה, קומפקטית ולא ריקה <span>$C\subseteq\mathbb{R}^d$</span> היא הקמור של נקודות הקיצון שלה. משתי התוצאות יחד: כל נקודה ב־<span>$C$</span> כזו היא צירוף קמור של לכל היותר <span>$d+1$</span> נקודות קיצון. בסימפלקס הקודקודים הם בדיוק נקודות הקיצון, ולכן שם ההצגה הזו מיידית.</div>
+<p><strong>דוגמה (תוספת שלי):</strong> ב־<span>$\mathbb{R}^2$</span> כל נקודה במצולע קמור, גם עם 100 קודקודים, נמצאת במשולש של שלושה מהם.</p>
+
+<h2 id="w7-tools">ג. כלים משלימים שתרגיל 7 מניח</h2>
+<p>כולם תוספות שלי. ג4–ג6 חשובים גם לבוחן.</p>
+<div class="box mine"><span class="k">ג1. ״ממש בין״ שקול ל״אמצע״.</span> <span>$p$</span> לא נקודת קיצון אם ורק אם היא <strong>אמצע</strong> של שתי נקודות שונות ב־<span>$C$</span>. כיוון אחד הוא <span>$t=\frac12$</span>. בכיוון השני, אם <span>$p=(1-t)x+ty$</span> עם <span>$x\neq y$</span>, לוקחים <span>$\delta=\min\{t,1-t\}$</span>, והנקודות <span>$p\pm\delta(y-x)$</span> עדיין על הקטע. <strong>לכן:</strong> כדי להראות ש־<span>$p$</span> לא קיצונית מחפשים כיוון <span>$w\neq0$</span> שאפשר לזוז בו קצת לשני הצדדים, <span>$p\pm\delta w\in C$</span>.</div>
+<div class="box mine"><span class="k">ג2. ממוצע משוקלל לא עובר את המקסימום.</span> אם <span>$\lambda_i\ge0$</span> ו־<span>$\sum\lambda_i=1$</span>, אז $$\min_ic_i\le\sum_i\lambda_ic_i\le\max_ic_i.$$ שוויון מימין מתקיים אם ורק אם כל המשקל נמצא על אינדקסים שבהם <span>$c_i$</span> מקסימלי. <strong>מקרה פרטי שימושי:</strong> אם <span>$a,b\le1$</span>, <span>$0\lt t\lt1$</span> ו־<span>$(1-t)a+tb=1$</span>, אז <span>$a=b=1$</span>. אותו דבר עם <span>$a,b\ge0$</span> וסכום 0.</div>
+<div class="box mine"><span class="k">ג3. שוויון בין קבוצות = שתי הכלות.</span> כדי להראות <span>$A=B$</span> לוקחים איבר כללי ב־<span>$A$</span> ומראים שהוא ב־<span>$B$</span>, ולהפך. כשצריך לכתוב נקודה כצירוף קמור, <strong>כל</strong> המשקלים חייבים להסתכם ל־1. אם הסכום קטן מ־1, שווה לבדוק אם יש נקודה (למשל 0) שיכולה לקבל את המשקל שנשאר.</div>
+<div class="box mine"><span class="k">ג4. איך מראים שקבוצה סגורה וחסומה.</span> <strong>סגורה:</strong> לוקחים סדרה בקבוצה שמתכנסת ל־<span>$x$</span>, ומראים שכל תנאי עובר לגבול (שוויונות ואי־שוויונות <strong>חלשים</strong> נשמרים; חזקים לא). הדוגמה של חצי המרחב ב<a href="#w3-sets">שבוע 3</a> היא בדיוק זה. <strong>חסומה:</strong> מוצאים מספר שחוסם את הנורמה של כל איבר, למשל דרך חסם על כל קואורדינטה. ביחד, ב־<span>$\mathbb{R}^d$</span>, <a href="#w3-hb">היינה–בורל</a> נותן קומפקטיות.</div>
+<div class="box mine"><span class="k">ג5. העתקה לינארית רציפה.</span> <span>$F(\lambda)=\sum_i\lambda_iv_i$</span> היא כפל במטריצה שעמודותיה <span>$v_1,\dots,v_m$</span>, ולכל מטריצה <span>$\|V\lambda-V\mu\|\le\|V\|_{op}\|\lambda-\mu\|$</span> (<a href="#w2-op">נורמת אופרטור</a>). לכן היא ליפשיץ, ובפרט רציפה. אפשר גם ישירות: כל קואורדינטה היא סכום סופי של מכפלות בקבועים.</div>
+<div class="box mine"><span class="k">ג6. קומפקטיות לפי סדרות.</span> <span>$K$</span> קומפקטית אם לכל סדרה ב־<span>$K$</span> יש תת־סדרה שמתכנסת <strong>לנקודה של <span>$K$</span></strong>. המבנה של הוכחה כזו תמיד זהה: לקחת סדרה <strong>כללית</strong> בקבוצה שרוצים להוכיח עליה, להעביר אותה לקבוצה שכבר ידוע שהיא קומפקטית, לבחור שם תת־סדרה מתכנסת, ולחזור בעזרת רציפות (<a href="#w3-cont">היינה</a>).</div>
+
+<h2 id="w7-guide">ד. מדריך לתרגיל 7 — מה צריך לכל סעיף</h2>
+<p>לכל סעיף: איזה חומר צריך, ורמז קצר. בלי פתרונות מלאים, כדי שיהיה אפשר לפתור לבד. לקראת הבוחן להתמקד בשאלה 4.</p>
+<div id="w7-qlist"></div>
+<div class="box warn"><span class="k">נקודות שקל לפספס.</span> (1) ב־1(a) צריך <strong>שתי</strong> הכלות, והמשקל של <span>$v_0$</span> נקבע מהאחרים. (2) ב־1(c) לבדוק ששתי הנקודות שנבחרו באמת ב־<span>$T$</span>. (3) ב־2(c) צריך את (a) <strong>וגם</strong> את (b): אחד מראה שאין אחרות, והשני שכל אלה אכן קיצוניות. (4) ב־3(b) מבקשים את <strong>כל</strong> הממקסמים, לא רק אחד. (5) ב־4(b) צריך גם רציפות וגם שוויון קבוצות. (6) ב־4(c) מבקשים במפורש את ההגדרה <strong>לפי סדרות</strong>, ולכן לא להתחיל מ״סגורה וחסומה״, ולא להניח מראש שהסדרה המקורית מתכנסת.</div>
+
+<h2 id="w7-notes">ה. הערות על המקורות</h2>
+<ul>
+<li><b>מקורות השבוע:</b> הרצאה 7 מסוכמת מסיכום הסטודנט (אין קובץ רשמי להרצאה). תרגול 7 מסוכם מהקובץ הרשמי במודל.</li>
+<li><b>תיקונים לסיכום ההרצאה:</b>
+<ul>
+<li>בלמה נשאר TODO במקום הירידה במרחק; לפי ההוכחה ולפי הציטוט החוזר בהמשך זה <span>$\frac{\varepsilon^2}{L^2}$</span>. גם הערך של <span>$T$</span> חסר בתיאור האלגוריתם, והוא מופיע במשפט.</li>
+<li>בהוכחת המשפט חסרים ריבועים על הנורמות, וכתוב <span>$\|x\|^2$</span> במקום <span>$\|x^*\|^2$</span>.</li>
+<li><b>ספירת הצעדים:</b> מ־<span>$x_1$</span> ל־<span>$x_T$</span> יש רק <span>$T-1$</span> צעדים, ולכן מקבלים <span>$\|x_T-x^*\|^2\lt\frac{\varepsilon^2}{L^2}$</span> ולא 0, וזו לא סתירה. הוספתי צעד אחד <span>$x_{T+1}$</span> לצורך ההוכחה. אם <span>$T$</span> לא שלם, מעגלים למעלה.</li>
+<li><b>החסם התחתון:</b> כמו שהוא כתוב, נקודת ההתחלה כבר מקיימת את הדרישה. התיקון ב־§א4.</li>
+<li>הכותרת של החלק השני היא Unconstrained; הכוונה Constrained (עם אילוצים). שוב Complex במקום Convex.</li>
+<li>בתכנון לינארי כתוב <span>$c\in\mathbb{R}^d$</span> ו־<span>$A\in M_{m\times n}$</span>; צריך <span>$c\in\mathbb{R}^n$</span>.</li>
+<li>הלמה באלגוריתם עם האילוצים מצוטטת רק עבור <span>$f$</span>; פירטתי למה היא חלה גם על <span>$f_i$</span>.</li>
+<li>״ירידת גרדיאנט עובדת רק על פונקציות קמורות וליפשיץ״: הניתוח <em>כאן</em> מניח את זה. משתמשים בה גם במקרים אחרים, עם ערבויות אחרות.</li>
+</ul></li>
+<li><b>מה הוספתי:</b> ההוכחה ש־<span>$\|g\|\le L$</span>, הוכחת העובדות בחסם התחתון, יחידות הקואורדינטות הבריצנטריות, השקילות בהגדרת הקמור, הוכחת משפט קרתאודורי, הדוגמאות המספריות והאיורים. התוספות מסומנות ״שלי״. משפט מינקובסקי מופיע בלי הוכחה, כמו בתרגול.</li>
+<li><b>תרגיל 7:</b> נפתח 25.11, הגשה עד 5.12. ארבע שאלות, ואף סעיף לא מסומן כרשות.</li>
+</ul>
+<footer>מקורות: מודל הקורס 67865 (Recitation 7, Homework 7, הודעות הקורס) וסיכום הסטודנט להרצאה 7 (mathematical-tools.pages.dev). הסיכום, התיקונים והתוספות המסומנות ״שלי״ נכתבו בעזרת Claude.</footer>
+</main>
+<script>
+{
+const D=2,O=1;
+const rows=[
+["1(a)",[D,0,O,0,0,D]],["1(b)",[D,0,0,0,0,0]],["1(c)",[O,D,0,0,0,O]],
+["2(a)",[0,D,0,0,0,D]],["2(b)",[0,D,0,D,0,0]],["2(c)",[0,D,0,0,0,0]],
+["3(a)",[O,0,D,D,0,0]],["3(b)",[0,0,0,D,0,O]],
+["4(a)",[0,0,0,0,D,D]],["4(b)",[O,0,D,0,O,D]],["4(c)",[0,0,O,0,D,D]]];
+const mark=v=>v===D?'<i class="d" aria-label="מרכזי"></i>':v===O?'<i class="o" aria-label="עזר"></i>':'';
+document.getElementById('w7-mapbody').innerHTML=rows.map((r,i)=>`<tr class="${i&&r[0][0]!==rows[i-1][0][0]?'gap':''}"><th>${r[0]}</th>${r[1].map(v=>`<td>${mark(v)}</td>`).join('')}</tr>`).join('');
+
+const qs=[
+["שאלה 1 — קואורדינטות בריצנטריות בארבעון (קמירות: לא בבוחן)",[
+["(a) $T=\\{(x,y,z):x,y,z\\ge0,\\ x+y+z\\le1\\}$","§ב2 (הגדרה 2.1), ג3","לכתוב את $\\sum_{i=0}^3\\lambda_iv_i$ בקואורדינטות. מה הקשר בין $\\lambda_1,\\lambda_2,\\lambda_3$ לבין $x,y,z$? ומה נשאר ל־$\\lambda_0$? התנאי $x+y+z\\le1$ הוא בדיוק מה שמבטיח שהוא אי־שלילי."],
+["(b) המקדמים של $p=(\\frac14,\\frac14,\\frac14)$","סעיף (a), §ב2 (יחידות)","לקרוא את המקדמים מהקשר שנמצא ב־(a), ולא לשכוח את $\\lambda_0$. לבדוק שהסכום 1."],
+["(c) $p$ לא נקודת קיצון","§ב2 (דוגמה 2.3), ג1","להעביר משקל בין שני קודקודים, פעם בכל כיוון. לתת שתי נקודות במספרים ולוודא ששתיהן מקיימות את התנאים מ־(a)."]]],
+["שאלה 2 — נקודות הקיצון של הקובייה $Q=[0,1]^d$ (קמירות: לא בבוחן)",[
+["(a) $0\\lt x_j\\lt1$ ⇒ $x$ לא קיצונית","ג1","באיזה כיוון אפשר לזוז קצת לשני הצדדים בלי לצאת מהקובייה? כמה קטן צריך להיות הצעד, לפי $x_j$?"],
+["(b) כל $v\\in\\{0,1\\}^d$ קיצונית","§ב2 (דוגמה 2.3), ג2","להניח $v=(1-t)x+ty$ ולהסתכל על קואורדינטה אחת. להפריד בין $v_i=0$ ל־$v_i=1$, ובכל מקרה להשתמש במקרה הפרטי מ־ג2."],
+["(c) בדיוק $2^d$ נקודות קיצון","סעיפים (a), (b)","נקודה ב־$Q$ שאין לה קואורדינטה ממש בין 0 ל־1: איך היא נראית? כמה כאלה יש?"]]],
+["שאלה 3 — איפה פונקציה לינארית מקסימלית? (קמירות: לא בבוחן)",[
+["(a) $\\max_{x\\in K}\\langle a,x\\rangle=\\max_i\\langle a,v_i\\rangle$","§ב3, ג2","להוכיח שני אי־שוויונות. לכיוון אחד: ה־$v_i$ עצמם ב־$K$. לכיוון השני: לכתוב $x=\\sum\\lambda_iv_i$, להשתמש בלינאריות ואז ב־ג2. מזה גם נובע שהמקסימום באמת מתקבל."],
+["(b) כל הממקסמים ב־$[0,1]^2$","ג2 (מתי יש שוויון)","לחשב את $\\langle a,x\\rangle$ במפורש לכל $a$. אילו קואורדינטות משפיעות על הערך, ואילו חופשיות? לצייר קווי גובה (כמו באיור 1): מתי קו הגובה מקביל לצלע?"]]],
+["שאלה 4 — קמור כתמונה רציפה (רלוונטי לבוחן)",[
+["(a) $\\Delta_{m-1}$ קומפקטית","ג4, היינה–בורל (שבוע 3)","חסימות: בין אילו ערכים נמצא כל $\\lambda_i$? מה זה אומר על הנורמה? סגירות: סדרה $\\lambda^{(n)}\\to\\lambda$, ולבדוק כל אחד מהתנאים בגבול. הסכום סופי, ולכן מותר להחליף סכום וגבול."],
+["(b) $F$ רציפה ו־$F(\\Delta_{m-1})=\\mathrm{conv}(S)$","ג5, §ב3 (הגדרה 3.1)","רציפות: $F$ לינארית. השוויון: להשוות בין ההגדרה של תמונה לבין ההגדרה של הקמור. לשים לב שצירוף קמור שמשתמש רק בחלק מהנקודות הוא עדיין מהצורה הנדרשת; אילו מקדמים נותנים לשאר?"],
+["(c) תמונה רציפה של קומפקטית היא קומפקטית","ג6, רציפות לפי היינה (שבוע 3, §א4), תרגול 4 §ב1","להתחיל מסדרה $y_n\\in F(K)$, ולא מסדרה ב־$K$. מה אפשר לומר על כל $y_n$ בנפרד? איפה משתמשים בקומפקטיות של $K$, ואיפה ברציפות? למה הגבול נמצא ב־$F(K)$? למסקנה: לחבר עם (a) ו־(b)."]]]];
+document.getElementById('w7-qlist').innerHTML=qs.map(([t,items])=>`<h3>${t}</h3>`+items.map(([h,use,hint])=>`<div class="q"><h4>${h}</h4><div class="use">חומר: ${use}</div><p>${hint}</p></div>`).join('')).join('');
 }
 </script>
 </section>
